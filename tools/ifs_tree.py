@@ -93,6 +93,11 @@ def script_text(s):
         elif kind == 4:
             src = cstr(b, 4)
             lines.append(f"procmgr_symlink {quote(src)} {quote(cstr(b, 4 + len(src) + 1))}")
+        elif kind == 5:
+            budget = b[5]
+            critical = b[6] | b[7] << 8
+            pname = cstr(b, 9)
+            lines.append(f"sched_aps {quote(pname)} {budget}" + (f" {critical}" if critical else ""))
         else:
             sys.exit(f"script: unsupported command type {kind}")
         pos += size

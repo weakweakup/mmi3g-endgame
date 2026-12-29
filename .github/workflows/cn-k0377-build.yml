@@ -5,6 +5,7 @@ on:
     branches: [lite-bt-cn]
     paths:
       - '.github/workflows/cn-k0377-build.yml'
+      - 'tools/ifs_tree.py'
       - 'emu/mkhdd.py'
       - 'layout/mme-becker.pinned'
       - 'layout/io-media-nvidia.pinned'
@@ -56,7 +57,7 @@ jobs:
           nix build --out-link .cache/qemu-mmi3g .#qemu-mmi3g
           .cache/qemu-mmi3g/bin/qemu-system-sh4 --version
 
-      - name: Prepare CN HNav_CN_K0377 stock tree & build metadata
+      - name: Prepare CN HNav_CN_K0377 stock tree & override hnav layout
         run: |
           mkdir -p "$RUNNER_TEMP/cn-stock"
           curl -sSfL --retry 5 --retry-all-errors \
@@ -64,28 +65,28 @@ jobs:
             "https://github.com/weakweakup/mmi3g-endgame/releases/download/stock-cn-zx/HNav_CN_K0377_restore_candidate.zip"
           unzip -q "$RUNNER_TEMP/cn-stock.zip" -d "$RUNNER_TEMP/cn-stock"
 
-          cat > version-hnav-cn.txt << 'VEOF'
+          cat > version-hnav.txt << 'VEOF'
           release=endgame-cn-lite
           ifs-root=2005
           efs-system=2005
           VEOF
 
-          cat > layout/hnav_cn.fw << 'FEOF'
+          cat > layout/hnav.fw << 'FEOF'
           FW_NAME=HNav_CN_K0377
           FW_TREE=3gh-k0377/0377---MU9308_
           FW_MU=MU9308
           FW_CARD=MU9307,MU9308
-          FW_PKG_LINK=fw-cn
-          FW_PKG_SUMS=layout/hnav_cn.fw.sha256
-          FW_SUMS=layout/hnav_cn.firmware.sha256
-          FW_OUT=out/build-hnav-cn
-          FW_VERSION=version-hnav-cn.txt
+          FW_PKG_LINK=fw
+          FW_PKG_SUMS=layout/hnav.fw.sha256
+          FW_SUMS=layout/hnav.firmware.sha256
+          FW_OUT=out/build-hnav
+          FW_VERSION=version-hnav.txt
           MLDR_DATE='Aug  6 2011'
           MLDR_TIME=19:41:07
           FW_MACHINE=mmi3g
           FEOF
 
-          (cd "$RUNNER_TEMP/cn-stock" && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs sha256sum) > layout/hnav_cn.fw.sha256
+          (cd "$RUNNER_TEMP/cn-stock" && find . -type f | sed 's|^\./||' | LC_ALL=C sort | xargs sha256sum) > layout/hnav.fw.sha256
 
           mkdir -p firmware/3gh-k0377
           for part in ifs-root:ifs ifs-emg:ifs efs-system:efs; do
@@ -95,15 +96,16 @@ jobs:
               "firmware/3gh-k0377/0377---MU9308_${name}_41" > /dev/null
           done
 
-          (cd firmware && find -L 3gh-k0377 -type f | LC_ALL=C sort | xargs sha256sum) > layout/hnav_cn.firmware.sha256
-          cp layout/hnav.place layout/hnav_cn.place
+          (cd firmware && find -L 3gh-k0377 -type f | LC_ALL=C sort | xargs sha256sum) > layout/hnav.firmware.sha256
 
+          # Preserve CN Asia Exclusive Options in lsd.sh + enable BT media
           cp "firmware/3gh-k0377/0377---MU9308_efs-system_41/lsd/lsd.sh" out/cn-bt/lsd.sh
           if ! grep -q "media.config.bt" out/cn-bt/lsd.sh; then
             sed -i '/^j9 /i VMOPTIONS="$VMOPTIONS -Dmedia.config.bt=installed"' out/cn-bt/lsd.sh
           fi
           chmod 0755 out/cn-bt/lsd.sh
 
+          # Enable /dev/wms/player1 in CN mme_data.sql (no /dev/aad/player)
           cp "firmware/3gh-k0377/0377---MU9308_efs-system_41/mme/db/mme_data.sql" out/cn-bt/mme_data.sql
           sed -i "s|^--\(INSERT INTO slots.*'/dev/wms/player1'.*\)|\1|" out/cn-bt/mme_data.sql
 
@@ -118,20 +120,18 @@ jobs:
           REPORT="out/cn-bt/cn_build_report.txt"
           echo "=== CN HNav_CN_K0377 LITE-BT COMPILE REPORT ===" > "$REPORT"
 
-          sed -i 's/^fw = "hnav"/fw = "hnav hnav_cn"/' src/io-media-nvidia/build.py
-
           echo "--- [1/3] Building PSSBSSProcess ---" | tee -a "$REPORT"
-          nix develop -c make -j4 PSSBSSProcess hnav_cn FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_pssbss.log
+          nix develop -c make -j4 PSSBSSProcess hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_pssbss.log
           RC_PSS=${PIPESTATUS[0]}
           echo "PSSBSSProcess rc=$RC_PSS" | tee -a "$REPORT"
 
           echo "--- [2/3] Building mme-becker (pinned) ---" | tee -a "$REPORT"
-          nix develop -c make -j4 mme-becker hnav_cn FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_mme.log
+          nix develop -c make -j4 mme-becker hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_mme.log
           RC_MME=${PIPESTATUS[0]}
           echo "mme-becker rc=$RC_MME" | tee -a "$REPORT"
 
           echo "--- [3/3] Building io-media-nvidia (pinned) ---" | tee -a "$REPORT"
-          nix develop -c make -j4 io-media-nvidia hnav_cn FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_iomedia.log
+          nix develop -c make -j4 io-media-nvidia hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_iomedia.log
           RC_IO=${PIPESTATUS[0]}
           echo "io-media-nvidia rc=$RC_IO" | tee -a "$REPORT"
 
@@ -142,15 +142,16 @@ jobs:
             "efs+:etc/pss.cfg=out/cn-bt/pss.cfg"
             "efs+:etc/pss_aac.cfg=out/cn-bt/pss_aac.cfg"
           )
-          [ "$RC_PSS" -eq 0 ] && [ -f out/build-hnav-cn/PSSBSSProcess/PSSBSSProcess ] && \
-            PACK_ARGS+=("ifs:mnt/ifs-root/usr/bin/PSSBSSProcess=out/build-hnav-cn/PSSBSSProcess/PSSBSSProcess")
-          [ "$RC_MME" -eq 0 ] && [ -f out/build-hnav-cn/mme-becker/mme-becker ] && \
-            PACK_ARGS+=("ifs:mnt/ifs-root/sbin/mme-becker=out/build-hnav-cn/mme-becker/mme-becker")
-          [ "$RC_IO" -eq 0 ] && [ -f out/build-hnav-cn/io-media-nvidia/io-media-nvidia ] && \
-            PACK_ARGS+=("ifs:mnt/ifs-root/sbin/io-media-nvidia=out/build-hnav-cn/io-media-nvidia/io-media-nvidia")
+          [ "$RC_PSS" -eq 0 ] && [ -f out/build-hnav/PSSBSSProcess/PSSBSSProcess ] && \
+            PACK_ARGS+=("ifs:mnt/ifs-root/usr/bin/PSSBSSProcess=out/build-hnav/PSSBSSProcess/PSSBSSProcess")
+          [ "$RC_MME" -eq 0 ] && [ -f out/build-hnav/mme-becker/mme-becker ] && \
+            PACK_ARGS+=("ifs:mnt/ifs-root/sbin/mme-becker=out/build-hnav/mme-becker/mme-becker")
+          [ "$RC_IO" -eq 0 ] && [ -f out/build-hnav/io-media-nvidia/io-media-nvidia ] && \
+            PACK_ARGS+=("ifs:mnt/ifs-root/sbin/io-media-nvidia=out/build-hnav/io-media-nvidia/io-media-nvidia")
 
+          ls -lh out/build-hnav/PSSBSSProcess/PSSBSSProcess out/build-hnav/mme-becker/mme-becker out/build-hnav/io-media-nvidia/io-media-nvidia 2>&1 | tee -a "$REPORT"
           echo "PACK_ARGS: ${PACK_ARGS[*]}" | tee -a "$REPORT"
-          nix develop -c tools/pack_fw.sh "$RUNNER_TEMP/cn-stock" "$PWD/out/cn-bt/fw" hnav_cn "${PACK_ARGS[@]}" 2>&1 | tee out/cn-bt/pack.log
+          nix develop -c tools/pack_fw.sh "$RUNNER_TEMP/cn-stock" "$PWD/out/cn-bt/fw" hnav "${PACK_ARGS[@]}" 2>&1 | tee out/cn-bt/pack.log
           RC_PACK=${PIPESTATUS[0]}
           echo "pack_fw rc=$RC_PACK" | tee -a "$REPORT"
 
@@ -217,7 +218,7 @@ jobs:
           txt = log_path.read_text("utf-8", "replace") if log_path.exists() else ""
           checks = {
               "boot_log_nonempty": len(txt) > 500,
-              "PSSBSSProcess_aac": "pss_aac.cfg" in txt or "PSSBSSProcess" in txt,
+              "PSSBSSProcess_aac": "pss_aac.cfg" in txt,
               "io-media-nvidia": "io-media-nvidia" in txt or "io-media" in txt,
               "mme": "mme" in txt,
               "MMI3GApplication": "MMI3GApplication" in txt,
