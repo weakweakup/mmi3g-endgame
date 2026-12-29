@@ -137,22 +137,25 @@ static void mmi3g_reset(void *opaque)
     cpu_reset(CPU(b->cpu));
     if (b->flash) {
         g_autofree uint8_t *img = NULL;
-        uint32_t paddr, stored;
+        uint32_t paddr, stored, flash_off = b->ifs_root, startup_size;
         gsize len;
 
-        img = flash_ifs(b->flash, b->ifs_root, &len);
+        img = flash_ifs(b->flash, flash_off, &len);
         if (!img) {
-            img = flash_ifs(b->flash, FLASH_IFS_EMG, &len);
+            flash_off = FLASH_IFS_EMG;
+            img = flash_ifs(b->flash, flash_off, &len);
         }
         if (!img) {
             error_report("mmi3g: no bootable IFS in flash");
             exit(1);
         }
         b->entry = prepare_ifs(img, len, &paddr, &stored);
+        /* Decompress directly from NOR flash (29-bit space) so large CN IFS (>100MB)
+           does not collide with a RAM copy in LOW_BASE..LOW_BASE+LOW_SIZE. */
+        startup_size = ldl_le_p(img + 0x20);
+        stl_le_p(img + 0x28, flash_off + startup_size);
         address_space_write(&address_space_memory, paddr,
-                            MEMTXATTRS_UNSPECIFIED, img, len);
-        address_space_write(&address_space_memory, stored,
-                            MEMTXATTRS_UNSPECIFIED, img, len);
+                            MEMTXATTRS_UNSPECIFIED, img, startup_size);
     }
     b->cpu->env.pc = b->entry;
 }
