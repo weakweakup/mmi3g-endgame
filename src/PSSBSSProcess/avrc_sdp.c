@@ -1,5 +1,4 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-#include "sdpde.h"
 #include "dlist.h"
 
 struct avrc_attr {
@@ -24,44 +23,21 @@ struct avrc_sdp {
     unsigned char f62[2];
 };
 
-struct avrc_sdp avrc_sdp[2] __asm__("d_083d5ea8");
+extern struct avrc_sdp avrc_sdp[2] __asm__("d_083d5ea8");
+extern const struct avrc_attr avrc_sdpAttrs[5] __asm__("d_08390c6c");
+extern const unsigned char avrc_tgClass[] __asm__("d_08390ca8");
+extern const unsigned char avrc_ctClass[] __asm__("d_08390cdc");
+extern const unsigned char avrc_protos[] __asm__("d_08390cc8");
+extern const unsigned char avrc_browseGroup[] __asm__("d_08390cc0");
+static const unsigned char avrc_profileDesc[] = { 0x35, 0x08, 0x35, 0x06, 0x19, 0x11, 0x0e, 0x09, 0x01, 0x04 };
+static const unsigned char avrc_features[] = { 0x09, 0x00, 0x03 };
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
-unsigned char sppch_sdpAdd(struct avrc_rec *r) __asm__("FUN_081fa20c");
-unsigned char sppch_sdpRemove(struct avrc_rec *r) __asm__("FUN_081fa124");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
+unsigned char sppch_sdpAdd(struct avrc_rec *r) __asm__("FUN_081fa050");
+unsigned char sppch_sdpRemove(struct avrc_rec *r) __asm__("FUN_081f9f68");
 
-int avrc_sdpAdd(unsigned short *uuid) __asm__("FUN_08222720");
-int avrc_sdpRemove(unsigned short *uuid) __asm__("FUN_08222850");
-
-const struct avrc_attr avrc_sdpAttrs[5] __asm__("d_08390c6c") = {
-    { 1, 4 },
-    { 4, 4 },
-    { 5, 4 },
-    { 9, 4 },
-    { 785, 4 },
-};
-
-const unsigned char avrc_tgClass[] __asm__("d_08390ca8") = {
-    SDP_SEQ(3), SDP_UUID16(0x110c)
-};
-
-const unsigned char avrc_features[4] __asm__("d_08390cb0") = { 9, 0, 3 };
-
-const unsigned char avrc_profileDesc[] __asm__("d_08390cb4") = {
-    SDP_SEQ(8), SDP_SEQ(6), SDP_UUID16(0x110e), SDP_U16(0x0104)
-};
-
-const unsigned char avrc_browseGroup[] __asm__("d_08390cc0") = {
-    SDP_SEQ(3), SDP_UUID16(0x1002)
-};
-
-const unsigned char avrc_protos[] __asm__("d_08390cc8") = {
-    SDP_SEQ(16), SDP_SEQ(6), SDP_UUID16(0x0100), SDP_U16(0x0017), SDP_SEQ(6), SDP_UUID16(0x0017), SDP_U16(0x0100)
-};
-
-const unsigned char avrc_ctClass[] __asm__("d_08390cdc") = {
-    SDP_SEQ(3), SDP_UUID16(0x110e)
-};
+int avrc_sdpAdd(unsigned short *uuid) __asm__("FUN_08222564");
+int avrc_sdpRemove(unsigned short *uuid) __asm__("FUN_08222694");
 
 int avrc_sdpAdd(unsigned short *uuid)
 {

@@ -1,8 +1,8 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avct.h"
 
-int avct_txKick(struct avct_chan *c) __asm__("FUN_0821b7d8");
-int avct_send(struct avct_chan *c, struct dl *b) __asm__("FUN_0821b2cc");
+int avct_txKick(struct avct_chan *c) __asm__("FUN_0821b61c");
+int avct_send(struct avct_chan *c, struct dl *b) __asm__("FUN_0821b110");
 
 int avct_send(struct avct_chan *c, struct dl *b)
 {

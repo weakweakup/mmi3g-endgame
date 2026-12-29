@@ -48,19 +48,19 @@ struct wms {
     void *graph;
 };
 
-extern const char msg_select[] __asm__("s_082a2bf8");
-extern const char msg_thread_exit[] __asm__("s_082a2a94");
-extern const char msg_stream[] __asm__("s_082a2c20");
-extern const char msg_position[] __asm__("s_082a2c48");
-extern const char msg_command[] __asm__("s_082a2c74");
-extern const char msg_track[] __asm__("s_082a2c9c");
-extern const char msg_connect[] __asm__("s_082a2cc4");
-extern const char msg_media[] __asm__("s_082a2cec");
-extern const char msg_battery[] __asm__("s_082a2d14");
-extern const char msg_battery_err[] __asm__("s_082a2d3c");
-extern const char msg_system[] __asm__("s_082a2d6c");
-extern const char msg_params[] __asm__("s_082a2d94");
-extern const char msg_not_set[] __asm__("s_082a2dc8");
+extern const char msg_select[] __asm__("s_082a3080");
+extern const char msg_thread_exit[] __asm__("s_082a2f1c");
+extern const char msg_stream[] __asm__("s_082a30a8");
+extern const char msg_position[] __asm__("s_082a30d0");
+extern const char msg_command[] __asm__("s_082a30fc");
+extern const char msg_track[] __asm__("s_082a3124");
+extern const char msg_connect[] __asm__("s_082a314c");
+extern const char msg_media[] __asm__("s_082a3174");
+extern const char msg_battery[] __asm__("s_082a319c");
+extern const char msg_battery_err[] __asm__("s_082a31c4");
+extern const char msg_system[] __asm__("s_082a31f4");
+extern const char msg_params[] __asm__("s_082a321c");
+extern const char msg_not_set[] __asm__("s_082a3250");
 
 void *memset(void *p, int c, unsigned n);
 void AoLog(int level, const char *fmt, ...);
@@ -70,9 +70,9 @@ int TimerTimeout(int id, int flags, const void *notify, const unsigned long long
 int *__get_errno_ptr(void);
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
-int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088b60");
-void wms_notify(struct wms *h, int ev, int a, int b) __asm__("FUN_08088dc0");
-int wms_get_params(void *graph, int *params) __asm__("FUN_080959e0");
+int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088f40");
+void wms_notify(struct wms *h, int ev, int a, int b) __asm__("FUN_080891a0");
+int wms_get_params(void *graph, int *params) __asm__("FUN_08095dc0");
 void a2dp_flush_request(void *c, int reason);
 void a2dp_phone_plays(void);
 void a2dp_phone_pauses(void);
@@ -173,7 +173,7 @@ int a2dp_phone_time(void *filter, long long *pos, long long *dur)
     return 0;
 }
 
-void *wms_poller(struct wms *h) __asm__("FUN_0808a020");
+void *wms_poller(struct wms *h) __asm__("FUN_0808a400");
 
 void *wms_poller(struct wms *h)
 {

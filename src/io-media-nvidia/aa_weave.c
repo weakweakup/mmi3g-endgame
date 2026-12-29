@@ -181,7 +181,7 @@ void aa_wait_end(void)
         rs.waitmax = d;
 }
 
-int nv_parse_id(void *self, unsigned *a, unsigned *b, unsigned *c) __asm__("FUN_080a0400");
+int nv_parse_id(void *self, unsigned *a, unsigned *b, unsigned *c) __asm__("FUN_080a07e0");
 
 static struct {
     unsigned at[64];

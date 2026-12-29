@@ -5,11 +5,11 @@ struct MediaRm_ocb {
     struct MediaRm_dev *attr;
 };
 
-int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
-int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
-int iofunc_notify(struct resmgr_context *ctp, void *msg, void *nop, int trig, const int *counts, int *armed) __asm__("iofunc_notify");
+int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
+int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
+int iofunc_notify(struct resmgr_context *ctp, void *msg, void *nop, int trig, const int *counts, int *armed) __asm__("FUN_08047cf0");
 
-int MediaRm_io_notify(struct resmgr_context *ctp, void *msg, struct MediaRm_ocb *ocb) __asm__("FUN_081ff7f4");
+int MediaRm_io_notify(struct resmgr_context *ctp, void *msg, struct MediaRm_ocb *ocb) __asm__("FUN_081ff638");
 
 int MediaRm_io_notify(struct resmgr_context *ctp, void *msg, struct MediaRm_ocb *ocb)
 {

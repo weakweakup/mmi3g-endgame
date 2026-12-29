@@ -40,36 +40,60 @@ struct MCtrl_svcConnect {
     int handle;             /* 0x98 */
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
-int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
-int StarRec_PAL_MutexWait(void *mutex) __asm__("StarRec_PAL_MutexWait");
-int StarRec_PAL_MutexSignal(void *mutex) __asm__("StarRec_PAL_MutexSignal");
-char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("StarRec_PAL_strcpy");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
-int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("StarRec_PAL_sprintf");
-void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendWarning2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int StarRec_PAL_MutexWait(void *mutex) __asm__("FUN_08046ca4");
+int StarRec_PAL_MutexSignal(void *mutex) __asm__("FUN_08048b7c");
+char *StarRec_PAL_strcpy(char *dst, const char *src) __asm__("FUN_080488c0");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int StarRec_PAL_sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08049298");
+void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
 
-int MediaCtrl_GetMediaDataPtrByName(struct MCtrl *m, const char *name, struct MCtrl_inst **out) __asm__("FUN_08229d14");
-int MCtrl_GetServiceTypeID(const char *svc, int *out) __asm__("FUN_081fb994");
-void MCtrlDump(struct MCtrl *m) __asm__("FUN_0822a9c8");
-int sMCtrl_HexStr2Bin(const char *src, unsigned char *dst, int len) __asm__("FUN_0822a928");
-int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *out) __asm__("FUN_0822ba94");
-int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822b3cc");
-int MCtrl_BssA2dpConfigure_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822b808");
-int MCtrl_BssA2dpStart_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822c118");
-int MCtrl_BssA2dpDisconnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822c7f0");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int MediaCtrl_GetMediaDataPtrByName(struct MCtrl *m, const char *name, struct MCtrl_inst **out) __asm__("FUN_08229b58");
+int MCtrl_GetServiceTypeID(const char *svc, int *out) __asm__("FUN_081fb7d8");
+void MCtrlDump(struct MCtrl *m) __asm__("FUN_0822a80c");
+int sMCtrl_HexStr2Bin(const char *src, unsigned char *dst, int len) __asm__("FUN_0822a76c");
+int MCtrl_BssA2dpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *out) __asm__("FUN_0822b8d8");
+int MCtrl_BssA2dpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822b210");
+int MCtrl_BssA2dpConfigure_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822b64c");
+int MCtrl_BssA2dpStart_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822bf5c");
+int MCtrl_BssA2dpDisconnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822c634");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 
 extern int a2dp_aacSink;
 extern int a2dp_linkError;
 
 enum { CODEC_SBC = 0, CODEC_AAC = 2, SERVICE_A2DP_SOURCE = 2 };
-int MCtrl_BssAvrcpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *out) __asm__("FUN_0822ce30");
-int MCtrl_BssAvrcpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822d128");
-int MCtrl_MediaOpen_Call(struct MCtrl *m, struct MCtrl_inst *inst, int reopen) __asm__("FUN_0822d640");
-int MCtrl_BSSServiceConnected_Call(struct MCtrl *m, int handle, int ok) __asm__("FUN_0822db7c");
-int MCtrl_MediaConnected_Event(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822e06c");
+int MCtrl_BssAvrcpAccept_Call(struct MCtrl *m, struct MCtrl_inst *inst, int *out) __asm__("FUN_0822cc74");
+int MCtrl_BssAvrcpConnect_Call(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822cf6c");
+int MCtrl_MediaOpen_Call(struct MCtrl *m, struct MCtrl_inst *inst, int reopen) __asm__("FUN_0822d484");
+int MCtrl_BSSServiceConnected_Call(struct MCtrl *m, int handle, int ok) __asm__("FUN_0822d9c0");
+int MCtrl_MediaConnected_Event(struct MCtrl *m, struct MCtrl_inst *inst) __asm__("FUN_0822deb0");
+
+extern const char msg_invalidAddr[] __asm__("s_08392080");
+extern const char msg_invalidSvc[] __asm__("s_083920b4");
+extern const char msg_invalidInstParam[] __asm__("s_083920e4");
+extern const char msg_mutexWait[] __asm__("s_08392118");
+extern const char msg_invalidCtrlMode[] __asm__("s_08392158");
+extern const char msg_mutexSignal[] __asm__("s_08392180");
+extern const char msg_getMediaFailed[] __asm__("s_083921c4");
+extern const char msg_mediaDisp[] __asm__("s_08392244");
+extern const char msg_mediaType[] __asm__("s_0839229c");
+extern const char msg_getSvcId[] __asm__("s_08392320");
+extern const char msg_invalidInstCfg[] __asm__("s_08392378");
+extern const char msg_invalidInst[] __asm__("s_083923d4");
+extern const char msg_alreadyConn[] __asm__("s_08392414");
+extern const char msg_unknownSvc[] __asm__("s_08392470");
+extern const char msg_calcInvalidInst[] __asm__("s_083924b0");
+extern const char msg_calcConv[] __asm__("s_083924f4");
+extern const char msg_calcCodec[] __asm__("s_0839253c");
+extern const char fmt_hex2[] __asm__("s_08392594");
+extern const char msg_btSvcConn[] __asm__("s_0839259c");
+extern const char msg_mediaConnEv[] __asm__("s_083925dc");
+extern const char msg_invalidState[] __asm__("s_08392624");
+extern const char msg_aborted[] __asm__("s_08392648");
+extern const char msg_discarded[] __asm__("s_0839269c");
 
 static int sMctrl_CalculateBestFeatureMatch(struct MCtrl *m, struct MCtrl_inst *pInstData)
 {
@@ -84,13 +108,13 @@ static int sMctrl_CalculateBestFeatureMatch(struct MCtrl *m, struct MCtrl_inst *
         ret = 1;
     } else if (pInstData == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, "sMctrl_CalculateBestFeatureMatch(), invalid parameter pInstData.");
+        CDispatcher_SendError2Router(m->owner, msg_calcInvalidInst);
     } else if (sMCtrl_HexStr2Bin(pInstData->localFeat, local, 16) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, "sMctrl_CalculateBestFeatureMatch(), couldn't convert local features.");
+        CDispatcher_SendError2Router(m->owner, msg_calcConv);
     } else if (sMCtrl_HexStr2Bin(pInstData->remoteFeat, remote, 16) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, "sMctrl_CalculateBestFeatureMatch(), couldn't convert local features.");
+        CDispatcher_SendError2Router(m->owner, msg_calcConv);
     } else {
         StarRec_PAL_memset(best, 0, 16);
         if (pInstData->codecType == 0) {
@@ -170,13 +194,13 @@ static int sMctrl_CalculateBestFeatureMatch(struct MCtrl *m, struct MCtrl_inst *
             if (StarRec_PAL_strlen(pInstData->remoteFeat) < 12 || !(remote[0] & 0x80))
                 ret = 1;
             if (ret != 0)
-                CDispatcher_SendError2Router(m->owner, "sMctrl_CalculateBestFeatureMatch(), feature calculator does not work for codec type %d.");
+                CDispatcher_SendError2Router(m->owner, msg_calcCodec);
         } else {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, "sMctrl_CalculateBestFeatureMatch(), feature calculator does not work for codec type %d.");
+            CDispatcher_SendError2Router(m->owner, msg_calcCodec);
         }
         for (i = 0; ret == 0 && i < len; i++)
-            StarRec_PAL_sprintf(&pInstData->bestFeat[i * 2], "%02x", best[i]);
+            StarRec_PAL_sprintf(&pInstData->bestFeat[i * 2], fmt_hex2, best[i]);
     }
     return ret;
 }
@@ -218,20 +242,20 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
     if (m == 0) {
         return 1;
     } else if (BTAddress == 0) {
-        CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), invalid parameter \"BTAddress\".");
+        CDispatcher_SendError2Router(m->owner, msg_invalidAddr);
         return 1;
     } else if (pService == 0) {
-        CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), invalid parameter \"pService\".");
+        CDispatcher_SendError2Router(m->owner, msg_invalidSvc);
         return 1;
     } else if (pInstance == 0) {
-        CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), invalid parameter \"pInstance\".");
+        CDispatcher_SendError2Router(m->owner, msg_invalidInstParam);
         return 1;
     }
 
     while (state != 0) {
         if (StarRec_PAL_MutexWait(m->mutex) != 0) {
             err = 1;
-            CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), function call StarRec_PAL_MutexWait() failed.");
+            CDispatcher_SendError2Router(m->owner, msg_mutexWait);
         } else {
             switch (m->ctrlMode) {
             case 0:
@@ -244,13 +268,12 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
                 break;
             default:
                 state = 0;
-                CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), invalid control mode.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidCtrlMode);
                 break;
             }
             if (StarRec_PAL_MutexSignal(m->mutex) != 0) {
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), function call StarRec_PAL_MutexSignal() failed.");
+                CDispatcher_SendError2Router(m->owner, msg_mutexSignal);
             }
         }
 
@@ -261,20 +284,17 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (MediaCtrl_GetMediaDataPtrByName(m, pInstance, &pInst) != 0) {
                 state = 11;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), MediaCtrl_GetMediaDataPtrByName() failed, wrong or unknown media instance (please check media configuration).");
+                CDispatcher_SendError2Router(m->owner, msg_getMediaFailed);
                 MCtrlDump(m);
             } else if (pInst->disposition != 1) {
                 state = 11;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), media disposition isn't correct (please check media configuration).");
+                CDispatcher_SendError2Router(m->owner, msg_mediaDisp);
                 MCtrlDump(m);
             } else if (pInst->type > 1) {
                 state = 11;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), media type isn't set to neither MEDIA_TYPE_BT_PLAYER nor MEDIA_TYPE_HEADPHONE(please check media configuration).");
+                CDispatcher_SendError2Router(m->owner, msg_mediaType);
                 MCtrlDump(m);
             } else {
                 state = 2;
@@ -284,14 +304,12 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
                 MCtrlDump(m);
             } else if (MCtrl_GetServiceTypeID(pService, &svcType) != 0) {
                 state = 11;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), MCtrl_GetServiceTypeID() failed, wrong or unknown service identifier.");
+                CDispatcher_SendError2Router(m->owner, msg_getSvcId);
                 MCtrlDump(m);
             } else {
                 pInst->svcType = svcType;
@@ -302,8 +320,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData and pServiceCfg pointer respectively.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInstCfg);
                 MCtrlDump(m);
             } else if (err == 0) {
                 switch (svcType) {
@@ -328,8 +345,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
                 MCtrlDump(m);
             } else {
                 switch (svcType) {
@@ -338,8 +354,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
                     if (pInst->a2dpHandle != -1) {
                         state = 11;
                         err = 1;
-                        CDispatcher_SendError2Router(m->owner,
-                            "sMCtrl_Connect(), media instance already connected to service, please dissconnect first.");
+                        CDispatcher_SendError2Router(m->owner, msg_alreadyConn);
                         MCtrlDump(m);
                     } else {
                         state = 5;
@@ -350,8 +365,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
                     if (pInst->avrcpHandle != -1) {
                         state = 11;
                         err = 1;
-                        CDispatcher_SendError2Router(m->owner,
-                            "sMCtrl_Connect(), media instance already connected to service, please dissconnect first.");
+                        CDispatcher_SendError2Router(m->owner, msg_alreadyConn);
                         MCtrlDump(m);
                     } else {
                         state = 8;
@@ -360,8 +374,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
                 default:
                     state = 11;
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner,
-                        "sMCtrl_Connect(), internal failure, unknown service identifer.");
+                    CDispatcher_SendError2Router(m->owner, msg_unknownSvc);
                     MCtrlDump(m);
                     break;
                 }
@@ -371,8 +384,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
             } else {
                 state = 6;
                 if (MCtrl_BssA2dpAccept_Call(m, pInst, &a2dpAcc) == 0) {
@@ -385,7 +397,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
             } else {
                 int step = 1;
                 int reached = 1;
@@ -417,8 +429,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
             } else if (pInst->autoConnect != 0 && pInst->avrcpConnected == 0) {
                 state = 8;
             } else {
@@ -429,8 +440,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
             } else {
                 state = 9;
                 if (MCtrl_BssAvrcpAccept_Call(m, pInst, &avrcpAcc) == 0) {
@@ -443,8 +453,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
             } else if (MCtrl_BssAvrcpConnect_Call(m, pInst) != 0) {
                 if (svcType != 3 && svcType != 4) {
                     pInst->avrcpConnected = 0;
@@ -465,8 +474,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst == 0) {
                 state = 0;
                 err = 1;
-                CDispatcher_SendError2Router(m->owner,
-                    "sMCtrl_Connect(), internal failure, invalid pInstData pointer.");
+                CDispatcher_SendError2Router(m->owner, msg_invalidInst);
             } else if (MCtrl_MediaOpen_Call(m, pInst, pInst->mediaOpen == 1) != 0) {
                 pInst->mediaOpen = 0;
                 state = 11;
@@ -478,7 +486,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             break;
         case 11:
             if (MCtrl_BSSServiceConnected_Call(m, handle, err == 0) != 0)
-                CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), MediaCtrl_BTServiceConnected_Call() failed.");
+                CDispatcher_SendError2Router(m->owner, msg_btSvcConn);
             if (err == 1) {
                 state = 0;
                 if (pInst != 0) {
@@ -505,8 +513,7 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
             if (pInst != 0 && pInst->busy == 0) {
                 if (MCtrl_MediaConnected_Event(m, pInst) != 0) {
                     err = 1;
-                    CDispatcher_SendError2Router(m->owner,
-                        "sMCtrl_Connect(), function call MCtrl_MediaConnected_Event() failed.");
+                    CDispatcher_SendError2Router(m->owner, msg_mediaConnEv);
                 }
             }
             state = 0;
@@ -514,14 +521,14 @@ static int sMCtrl_Connect(struct MCtrl *m, const char *BTAddress, const char *pS
         default:
             state = 0;
             err = 1;
-            CDispatcher_SendError2Router(m->owner, "sMCtrl_Connect(), invalid state.");
+            CDispatcher_SendError2Router(m->owner, msg_invalidState);
             break;
         }
     }
     return err;
 }
 
-void MCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pv, int cmd) __asm__("FUN_0822ac34");
+void MCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pv, int cmd) __asm__("FUN_0822aa78");
 
 void MCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pv, int cmd)
 {
@@ -533,11 +540,9 @@ void MCtrl_GcfMsgMgr_Event_ServiceConnectCB(void *pv, int cmd)
         if (cmd == 1)
             sMCtrl_Connect(pData->m, pData->address, pData->service, pData->instance, pData->handle);
         else if (cmd == 2)
-            CDispatcher_SendWarning2Router(pData->m->owner,
-                "MCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT aborted.");
+            CDispatcher_SendWarning2Router(pData->m->owner, msg_aborted);
         else
-            CDispatcher_SendWarning2Router(pData->m->owner,
-                "MCtrl_GcfMsgMgr_Event_ServiceConnectCB(), event BSS_GAP_SERVICE_CONNECT discarded.");
+            CDispatcher_SendWarning2Router(pData->m->owner, msg_discarded);
     }
     internStarRec_PAL_free(pData);
 }

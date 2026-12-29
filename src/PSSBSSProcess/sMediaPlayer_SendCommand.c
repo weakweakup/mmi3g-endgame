@@ -17,11 +17,17 @@ struct MediaPlayer_cmdData {
     unsigned int cmd;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
-int MediaPlayer_BssAvrcpSendKeyCmd_Call(struct MediaPlayer *mp, int key, int action, int *reason) __asm__("FUN_0822edb0");
-int sMediaPlayer_SendMediaState(struct MediaPlayer *mp) __asm__("FUN_0822f404");
-int sMediaPlayer_SendCommand(struct MediaPlayer *mp, struct MediaPlayer_cmdData *sc) __asm__("FUN_0822e8b8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+int MediaPlayer_BssAvrcpSendKeyCmd_Call(struct MediaPlayer *mp, int key, int action, int *reason) __asm__("FUN_0822ebf4");
+int sMediaPlayer_SendMediaState(struct MediaPlayer *mp) __asm__("FUN_0822f248");
+int sMediaPlayer_SendCommand(struct MediaPlayer *mp, struct MediaPlayer_cmdData *sc) __asm__("FUN_0822e6fc");
+
+extern const char msg_invalidSCData[] __asm__("s_08398398");
+extern const char msg_notPlayer[] __asm__("s_083983d4");
+extern const char msg_noCmdInterface[] __asm__("s_08398408");
+extern const char msg_illegalCmd[] __asm__("s_08398450");
+extern const char msg_sendKeyFailed[] __asm__("s_0839847c");
 
 int sMediaPlayer_SendCommand(struct MediaPlayer *mp, struct MediaPlayer_cmdData *sc)
 {
@@ -36,13 +42,13 @@ int sMediaPlayer_SendCommand(struct MediaPlayer *mp, struct MediaPlayer_cmdData 
     if (mp == 0)
         ret = 5;
     else if (sc == 0) {
-        CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_SendCommand(), invalid parameter \"pSCData\".");
+        CDispatcher_SendError2Router(mp->owner, msg_invalidSCData);
         ret = 5;
     } else if (mp->notPlayer != 0) {
-        CDispatcher_SendInfo2Router(mp->owner, "sMediaPlayer_SendCommand(), device is not a player");
+        CDispatcher_SendInfo2Router(mp->owner, msg_notPlayer);
         ret = 2;
     } else if (mp->avrcpHandle == -1) {
-        CDispatcher_SendInfo2Router(mp->owner, "sMediaPlayer_SendCommand(), Command Interface not supported by device");
+        CDispatcher_SendInfo2Router(mp->owner, msg_noCmdInterface);
         ret = 2;
     } else {
         old = mp->playStatus;
@@ -203,7 +209,7 @@ int sMediaPlayer_SendCommand(struct MediaPlayer *mp, struct MediaPlayer_cmdData 
             action = 2;
             break;
         default:
-            CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_SendCommand(), illegal command");
+            CDispatcher_SendError2Router(mp->owner, msg_illegalCmd);
             ret = 3;
             break;
         }
@@ -211,8 +217,7 @@ int sMediaPlayer_SendCommand(struct MediaPlayer *mp, struct MediaPlayer_cmdData 
             if (skip != 1) {
                 if (MediaPlayer_BssAvrcpSendKeyCmd_Call(mp, key, action, &reason) != 0) {
                     ret = 2;
-                    CDispatcher_SendError2Router(mp->owner,
-                        "sMediaPlayer_SendCommand(), MediaPlayer_AvrcpSendKeyCmd_Call() failed");
+                    CDispatcher_SendError2Router(mp->owner, msg_sendKeyFailed);
                     if (reason != 6)
                         ret = 5;
                 } else {

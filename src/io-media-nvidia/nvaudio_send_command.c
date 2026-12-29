@@ -20,11 +20,11 @@ struct a2dp {
     void *filter;
 };
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_nvaudio_send_command[] __asm__("s_0829affc");
-extern const char MM_WMS_NEXT[] __asm__("s_0829b014");
-extern const char MM_WMS_PREV[] __asm__("s_0829b020");
-extern const char msg_end_nvaudio_send_command[] __asm__("s_0829b02c");
+extern const char fmt_trace[] __asm__("s_0829857c");
+extern const char msg_nvaudio_send_command[] __asm__("s_0829b488");
+extern const char MM_WMS_NEXT[] __asm__("s_0829b4a0");
+extern const char MM_WMS_PREV[] __asm__("s_0829b4ac");
+extern const char msg_end_nvaudio_send_command[] __asm__("s_0829b4b8");
 
 long time(long *t);
 char *ctime(const long *t);
@@ -33,7 +33,7 @@ int printf(const char *fmt, ...);
 int MmSetResourceValue(void *filter, const char *name, void *value);
 void a2dp_flush_request(struct a2dp *c, int reason);
 
-int nVAudio_send_command(struct a2dp *c, int cmd) __asm__("FUN_080604bc");
+int nVAudio_send_command(struct a2dp *c, int cmd) __asm__("FUN_08060890");
 
 int nVAudio_send_command(struct a2dp *c, int cmd)
 {
@@ -65,7 +65,7 @@ struct value {
     int value;
 };
 
-int value_set(struct value *v, int x) __asm__("FUN_080605e0");
+int value_set(struct value *v, int x) __asm__("FUN_080609b4");
 
 int value_set(struct value *v, int x)
 {
@@ -73,7 +73,7 @@ int value_set(struct value *v, int x)
     return 0;
 }
 
-int value_get(struct value *v, int *x) __asm__("FUN_080605f8");
+int value_get(struct value *v, int *x) __asm__("FUN_080609cc");
 
 int value_get(struct value *v, int *x)
 {

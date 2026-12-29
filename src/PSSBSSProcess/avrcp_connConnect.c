@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avrcpconn.h"
 
-int avrcp_connConnect(struct avrcp_conn *c, const char *addr) __asm__("FUN_082099f8");
+int avrcp_connConnect(struct avrcp_conn *c, const char *addr) __asm__("FUN_0820983c");
 
 int avrcp_connConnect(struct avrcp_conn *c, const char *addr)
 {

@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpconn.h"
 
-int a2dp_connAbort(struct a2dp_conn *c) __asm__("FUN_08202f48");
+int a2dp_connAbort(struct a2dp_conn *c) __asm__("FUN_08202d8c");
 
 int a2dp_connAbort(struct a2dp_conn *c)
 {

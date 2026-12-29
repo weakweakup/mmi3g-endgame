@@ -70,13 +70,18 @@ extern void *avrcp_tgCfg __asm__("d_083b8b7c");
 extern struct a2dp_slot *avrcp_ctStreams __asm__("d_083b8b88");
 extern struct a2dp_slot *avrcp_tgStreams __asm__("d_083b8b8c");
 
-int avrcp_connChanClose(int handle) __asm__("FUN_08209b0c");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
-void avrcpctrl_notify(void *ev) __asm__("FUN_081dc8ec");
-void avrcp_connNotify(struct avrcp_ep_conn *c, void *ev) __asm__("FUN_081dc910");
-int avrcp_keyName(const unsigned short *key, const char **name) __asm__("FUN_081dab44");
+extern const char str_press[] __asm__("s_083861c8");
+extern const char str_release[] __asm__("s_083861d0");
+extern const char str_hold[] __asm__("s_0838627c");
+extern const char str_unknown[] __asm__("s_08386284");
 
-void avrcp_connEvent(struct avrcp_bt_ev *ev, struct avrcp_ep_conn *ctx) __asm__("FUN_081dc940");
+int avrcp_connChanClose(int handle) __asm__("FUN_08209950");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+void avrcpctrl_notify(void *ev) __asm__("FUN_081dc734");
+void avrcp_connNotify(struct avrcp_ep_conn *c, void *ev) __asm__("FUN_081dc758");
+int avrcp_keyName(const unsigned short *key, const char **name) __asm__("FUN_081da98c");
+
+void avrcp_connEvent(struct avrcp_bt_ev *ev, struct avrcp_ep_conn *ctx) __asm__("FUN_081dc788");
 void *avrcp_keyTake(void *conn, int ev);
 
 #define OK(evt) \
@@ -189,9 +194,9 @@ void avrcp_connEvent(struct avrcp_bt_ev *ev, struct avrcp_ep_conn *ctx)
             evt.type = 48;
             avrcp_keyName(ev->u.w.p, &evt.u.key.name);
             if (*(int *)ev->u.w.f12 == 0)
-                evt.u.key.state = "RELEASE";
+                evt.u.key.state = str_release;
             else if (*(int *)ev->u.w.f12 == 1)
-                evt.u.key.state = "PRESS";
+                evt.u.key.state = str_press;
             avrcp_connNotify(ctx, &evt);
         } else {
             FAIL(evt)
@@ -207,13 +212,13 @@ void avrcp_connEvent(struct avrcp_bt_ev *ev, struct avrcp_ep_conn *ctx)
             evt.type = 48;
             avrcp_keyName(ev->u.w.p, &evt.u.key.name);
             if (ev->u.w.f12 == 0)
-                evt.u.key.state = "PRESS";
+                evt.u.key.state = str_press;
             else if (ev->u.w.f12 == 1)
-                evt.u.key.state = "HOLD";
+                evt.u.key.state = str_hold;
             else if (ev->u.w.f12 == 2)
-                evt.u.key.state = "RELEASE";
+                evt.u.key.state = str_release;
             else
-                evt.u.key.state = "UNKNOWN";
+                evt.u.key.state = str_unknown;
             avrcp_connNotify(ctx, &evt);
         } else {
             FAIL(evt)

@@ -1,4 +1,4 @@
-/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+/* asmtree-cflags: -gcc=3.4 -Os -fno-gcse --param max-cse-path-length=5 */
 #include "a2dpdev.h"
 
 struct avrcp_conn;
@@ -66,11 +66,76 @@ typedef void (*avrcp_slotFn)(struct avrcp_wev *ev, void *ctx);
 
 extern int avrcp_ctActive __asm__("d_083b6cc4");
 extern int avrcp_tgActive __asm__("d_083b6cc0");
-void *avrcp_ctList __asm__("d_083b8b80");
-void *avrcp_tgList __asm__("d_083b8b84");
-struct a2dp_slot *avrcp_ctStreams __asm__("d_083b8b88");
-struct a2dp_slot *avrcp_tgStreams __asm__("d_083b8b8c");
+extern void *avrcp_ctList __asm__("d_083b8b80");
+extern void *avrcp_tgList __asm__("d_083b8b84");
+extern struct a2dp_slot *avrcp_ctStreams __asm__("d_083b8b88");
+extern struct a2dp_slot *avrcp_tgStreams __asm__("d_083b8b8c");
 
+extern const char str_press[] __asm__("s_083861c8");
+extern const char str_release[] __asm__("s_083861d0");
+extern const char bs_normal[] __asm__("s_083861d8");
+extern const char bs_warning[] __asm__("s_083861f8");
+extern const char bs_critical[] __asm__("s_08386218");
+extern const char bs_external[] __asm__("s_08386238");
+extern const char bs_fullCharge[] __asm__("s_08386258");
+extern const char kn_0[] __asm__("s_08385c74");
+extern const char kn_1[] __asm__("s_08385c84");
+extern const char kn_2[] __asm__("s_08385c94");
+extern const char kn_3[] __asm__("s_08385ca4");
+extern const char kn_4[] __asm__("s_08385cb4");
+extern const char kn_5[] __asm__("s_08385cc4");
+extern const char kn_6[] __asm__("s_08385cd4");
+extern const char kn_7[] __asm__("s_08385ce4");
+extern const char kn_8[] __asm__("s_08385cf4");
+extern const char kn_9[] __asm__("s_08385d04");
+extern const char kn_DOT[] __asm__("s_08385d14");
+extern const char kn_ENTER[] __asm__("s_08385d28");
+extern const char kn_CLEAR[] __asm__("s_08385d3c");
+extern const char kn_SOUND_SELECT[] __asm__("s_08385d50");
+extern const char kn_INPUT_SELECT[] __asm__("s_08385d6c");
+extern const char kn_DISPLAY_INFORMATION[] __asm__("s_08385d88");
+extern const char kn_HELP[] __asm__("s_08385dac");
+extern const char kn_POWER[] __asm__("s_08385dc0");
+extern const char kn_PLAY[] __asm__("s_08385dd4");
+extern const char kn_STOP[] __asm__("s_08385de8");
+extern const char kn_PAUSE[] __asm__("s_08385dfc");
+extern const char kn_RECORD[] __asm__("s_08385e10");
+extern const char kn_REWIND[] __asm__("s_08385e28");
+extern const char kn_FAST_FORWARD[] __asm__("s_08385e40");
+extern const char kn_EJECT[] __asm__("s_08385e5c");
+extern const char kn_FORWARD[] __asm__("s_08385e70");
+extern const char kn_BACKWARD[] __asm__("s_08385e88");
+extern const char kn_ANGLE[] __asm__("s_08385ea0");
+extern const char kn_SUBPICTURE[] __asm__("s_08385eb4");
+extern const char kn_F1[] __asm__("s_08385ed0");
+extern const char kn_F2[] __asm__("s_08385ee4");
+extern const char kn_F3[] __asm__("s_08385ef8");
+extern const char kn_F4[] __asm__("s_08385f0c");
+extern const char kn_F5[] __asm__("s_08385f20");
+extern const char kn_NEXT_GROUP[] __asm__("s_08385f34");
+extern const char kn_PREV_GROUP[] __asm__("s_08385f50");
+extern const char kn_SELECT[] __asm__("s_08385f6c");
+extern const char kn_UP[] __asm__("s_08385f84");
+extern const char kn_DOWN[] __asm__("s_08385f98");
+extern const char kn_LEFT[] __asm__("s_08385fac");
+extern const char kn_RIGHT[] __asm__("s_08385fc0");
+extern const char kn_RIGHT_UP[] __asm__("s_08385fd4");
+extern const char kn_RIGHT_DOWN[] __asm__("s_08385fec");
+extern const char kn_LEFT_UP[] __asm__("s_08386008");
+extern const char kn_LEFT_DOWN[] __asm__("s_08386020");
+extern const char kn_ROOT_MENU[] __asm__("s_08386038");
+extern const char kn_SETUP_MENU[] __asm__("s_08386050");
+extern const char kn_CONTENTS_MENU[] __asm__("s_0838606c");
+extern const char kn_FAVORITE_MENU[] __asm__("s_08386088");
+extern const char kn_EXIT[] __asm__("s_083860a4");
+extern const char kn_CHANNEL_UP[] __asm__("s_083860b8");
+extern const char kn_CHANNEL_DOWN[] __asm__("s_083860d4");
+extern const char kn_PREVIOUS_CHANNEL[] __asm__("s_083860f0");
+extern const char kn_PAGE_UP[] __asm__("s_08386110");
+extern const char kn_PAGE_DOWN[] __asm__("s_08386128");
+extern const char kn_VOLUME_UP[] __asm__("s_08386140");
+extern const char kn_VOLUME_DOWN[] __asm__("s_08386158");
+extern const char kn_MUTE[] __asm__("s_08386174");
 extern const unsigned short kc_0 __asm__("d_08390092");
 extern const unsigned short kc_1 __asm__("d_08390090");
 extern const unsigned short kc_2 __asm__("d_0839008e");
@@ -129,39 +194,27 @@ extern const unsigned short kc_VOLUME_UP __asm__("d_08390064");
 extern const unsigned short kc_VOLUME_DOWN __asm__("d_08390062");
 extern const unsigned short kc_MUTE __asm__("d_08390060");
 
-int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("StarRec_PAL_strcmp");
-struct avrcp_sconn *avrcp_findAddr(const char *addr, void *list) __asm__("FUN_081db52c");
-int avrcp_connConnect(struct avrcp_conn *c, const char *addr) __asm__("FUN_082099f8");
-int avrcp_connChanOpen(struct avrcp_conn *c) __asm__("FUN_08209aa0");
-int avrcp_connChanClose(struct avrcp_conn *c) __asm__("FUN_08209b0c");
-int avrcp_connSendKey(struct avrcp_conn *c, unsigned short *key, int press) __asm__("FUN_08209b70");
-int avrcp_connGetCompanyIds(struct avrcp_conn *c) __asm__("FUN_08209bd4");
-int avrcp_connGetEvents(struct avrcp_conn *c) __asm__("FUN_08209c38");
-int avrcp_connListAttrs(struct avrcp_conn *c) __asm__("FUN_08209c9c");
-int avrcp_connListValues(struct avrcp_conn *c, int attr) __asm__("FUN_08209d00");
-int avrcp_connSetValues(struct avrcp_conn *c, struct avrcp_values v) __asm__("FUN_08209d64");
-int avrcp_connGetElementAttrs(struct avrcp_conn *c, struct avrcp_attrSel sel) __asm__("FUN_08209e24");
-int avrcp_connGetPlayStatus(struct avrcp_conn *c) __asm__("FUN_08209ed0");
-int avrcp_connInformBattery(struct avrcp_conn *c, unsigned int status) __asm__("FUN_08209f34");
-int avrcp_connInformCharset(struct avrcp_conn *c, struct avrcp_charsets cs) __asm__("FUN_08209fd4");
-int avrcp_connDisconnect(struct avrcp_conn *c) __asm__("FUN_0820a03c");
-int avrcp_connGetAttrText(struct avrcp_conn *c, unsigned int n, int *ids) __asm__("FUN_0820a0d8");
-int avrcp_connRegisterEvents(struct avrcp_conn *c) __asm__("FUN_0820a2ac");
+int StarRec_PAL_strcmp(const char *a, const char *b) __asm__("FUN_0804816c");
+struct avrcp_sconn *avrcp_findAddr(const char *addr, void *list) __asm__("FUN_081db374");
+int avrcp_connConnect(struct avrcp_conn *c, const char *addr) __asm__("FUN_0820983c");
+int avrcp_connChanOpen(struct avrcp_conn *c) __asm__("FUN_082098e4");
+int avrcp_connChanClose(struct avrcp_conn *c) __asm__("FUN_08209950");
+int avrcp_connSendKey(struct avrcp_conn *c, unsigned short *key, int press) __asm__("FUN_082099b4");
+int avrcp_connGetCompanyIds(struct avrcp_conn *c) __asm__("FUN_08209a18");
+int avrcp_connGetEvents(struct avrcp_conn *c) __asm__("FUN_08209a7c");
+int avrcp_connListAttrs(struct avrcp_conn *c) __asm__("FUN_08209ae0");
+int avrcp_connListValues(struct avrcp_conn *c, int attr) __asm__("FUN_08209b44");
+int avrcp_connSetValues(struct avrcp_conn *c, struct avrcp_values v) __asm__("FUN_08209ba8");
+int avrcp_connGetElementAttrs(struct avrcp_conn *c, struct avrcp_attrSel sel) __asm__("FUN_08209c68");
+int avrcp_connGetPlayStatus(struct avrcp_conn *c) __asm__("FUN_08209d14");
+int avrcp_connInformBattery(struct avrcp_conn *c, unsigned int status) __asm__("FUN_08209d78");
+int avrcp_connInformCharset(struct avrcp_conn *c, struct avrcp_charsets cs) __asm__("FUN_08209e18");
+int avrcp_connDisconnect(struct avrcp_conn *c) __asm__("FUN_08209e80");
+int avrcp_connGetAttrText(struct avrcp_conn *c, unsigned int n, int *ids) __asm__("FUN_08209f1c");
+int avrcp_connRegisterEvents(struct avrcp_conn *c) __asm__("FUN_0820a0f0");
 
-int avrcpdev_write(struct bt_ioh *h, struct avrcp_wmsg *msg) __asm__("FUN_081db620");
+int avrcpdev_write(struct bt_ioh *h, struct avrcp_wmsg *msg) __asm__("FUN_081db468");
 void avrcp_keyPut(void *conn, int command, void *key);
-
-void *a2dp_srcList __asm__("d_083b8b60");
-
-void *a2dp_sinkList __asm__("d_083b8b64");
-
-void *a2dp_srcItems __asm__("d_083b8b68");
-
-void *a2dp_sinkItems __asm__("d_083b8b6c");
-
-struct a2dp_slot *a2dp_srcStreams __asm__("d_083b8b70");
-
-struct a2dp_slot *a2dp_sinkStreams __asm__("d_083b8b74");
 
 static __inline__ int avrcp_writeConnect(struct avrcp_wmsg *msg, struct a2dp_ref *ref)
 {
@@ -409,121 +462,121 @@ static __inline__ void avrcp_keyFromName(const char *name, unsigned short *key)
 {
     if (key != 0)
         if (name != 0) {
-            if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_0") == 0)
+            if (StarRec_PAL_strcmp(name, kn_0) == 0)
                 *key = kc_0;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_1") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_1) == 0)
                 *key = kc_1;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_2") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_2) == 0)
                 *key = kc_2;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_3") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_3) == 0)
                 *key = kc_3;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_4") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_4) == 0)
                 *key = kc_4;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_5") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_5) == 0)
                 *key = kc_5;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_6") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_6) == 0)
                 *key = kc_6;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_7") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_7) == 0)
                 *key = kc_7;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_8") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_8) == 0)
                 *key = kc_8;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_9") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_9) == 0)
                 *key = kc_9;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_DOT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_DOT) == 0)
                 *key = kc_DOT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_ENTER") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_ENTER) == 0)
                 *key = kc_ENTER;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_CLEAR") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_CLEAR) == 0)
                 *key = kc_CLEAR;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_SOUND_SELECT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_SOUND_SELECT) == 0)
                 *key = kc_SOUND_SELECT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_INPUT_SELECT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_INPUT_SELECT) == 0)
                 *key = kc_INPUT_SELECT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_DISPLAY_INFORMATION") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_DISPLAY_INFORMATION) == 0)
                 *key = kc_DISPLAY_INFORMATION;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_HELP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_HELP) == 0)
                 *key = kc_HELP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_POWER") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_POWER) == 0)
                 *key = kc_POWER;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_PLAY") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_PLAY) == 0)
                 *key = kc_PLAY;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_STOP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_STOP) == 0)
                 *key = kc_STOP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_PAUSE") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_PAUSE) == 0)
                 *key = kc_PAUSE;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_RECORD") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_RECORD) == 0)
                 *key = kc_RECORD;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_REWIND") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_REWIND) == 0)
                 *key = kc_REWIND;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_FAST_FORWARD") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_FAST_FORWARD) == 0)
                 *key = kc_FAST_FORWARD;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_EJECT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_EJECT) == 0)
                 *key = kc_EJECT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_FORWARD") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_FORWARD) == 0)
                 *key = kc_FORWARD;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_BACKWARD") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_BACKWARD) == 0)
                 *key = kc_BACKWARD;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_ANGLE") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_ANGLE) == 0)
                 *key = kc_FORWARD;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_SUBPICTURE") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_SUBPICTURE) == 0)
                 *key = kc_SUBPICTURE;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_F1") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_F1) == 0)
                 *key = kc_F1;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_F2") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_F2) == 0)
                 *key = kc_F2;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_F3") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_F3) == 0)
                 *key = kc_F3;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_F4") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_F4) == 0)
                 *key = kc_F4;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_F5") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_F5) == 0)
                 *key = kc_F5;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_NEXT_GROUP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_NEXT_GROUP) == 0)
                 *key = kc_NEXT_GROUP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_PREV_GROUP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_PREV_GROUP) == 0)
                 *key = kc_PREV_GROUP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_SELECT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_SELECT) == 0)
                 *key = kc_SELECT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_UP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_UP) == 0)
                 *key = kc_UP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_DOWN") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_DOWN) == 0)
                 *key = kc_DOWN;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_LEFT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_LEFT) == 0)
                 *key = kc_LEFT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_RIGHT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_RIGHT) == 0)
                 *key = kc_RIGHT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_RIGHT_UP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_RIGHT_UP) == 0)
                 *key = kc_RIGHT_UP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_RIGHT_DOWN") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_RIGHT_DOWN) == 0)
                 *key = kc_RIGHT_DOWN;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_LEFT_UP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_LEFT_UP) == 0)
                 *key = kc_LEFT_UP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_LEFT_DOWN") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_LEFT_DOWN) == 0)
                 *key = kc_LEFT_DOWN;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_ROOT_MENU") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_ROOT_MENU) == 0)
                 *key = kc_ROOT_MENU;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_SETUP_MENU") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_SETUP_MENU) == 0)
                 *key = kc_SETUP_MENU;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_CONTENTS_MENU") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_CONTENTS_MENU) == 0)
                 *key = kc_CONTENTS_MENU;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_FAVORITE_MENU") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_FAVORITE_MENU) == 0)
                 *key = kc_FAVORITE_MENU;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_EXIT") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_EXIT) == 0)
                 *key = kc_EXIT;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_CHANNEL_UP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_CHANNEL_UP) == 0)
                 *key = kc_CHANNEL_UP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_CHANNEL_DOWN") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_CHANNEL_DOWN) == 0)
                 *key = kc_CHANNEL_DOWN;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_PREVIOUS_CHANNEL") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_PREVIOUS_CHANNEL) == 0)
                 *key = kc_PREVIOUS_CHANNEL;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_PAGE_UP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_PAGE_UP) == 0)
                 *key = kc_PAGE_UP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_PAGE_DOWN") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_PAGE_DOWN) == 0)
                 *key = kc_PAGE_DOWN;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_VOLUME_UP") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_VOLUME_UP) == 0)
                 *key = kc_VOLUME_UP;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_VOLUME_DOWN") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_VOLUME_DOWN) == 0)
                 *key = kc_VOLUME_DOWN;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_KEY_MUTE") == 0)
+            else if (StarRec_PAL_strcmp(name, kn_MUTE) == 0)
                 *key = kc_MUTE;
     }
 }
@@ -552,9 +605,9 @@ static __inline__ int avrcp_writeSendKey(struct avrcp_wmsg *msg, struct a2dp_ref
         else {
             dev->resp = msg->resp;
             p = msg->press;
-            if (StarRec_PAL_strcmp(p, "PRESS") == 0)
+            if (StarRec_PAL_strcmp(p, str_press) == 0)
                 press = 1;
-            else if (StarRec_PAL_strcmp(p, "RELEASE") == 0)
+            else if (StarRec_PAL_strcmp(p, str_release) == 0)
                 press = ret == 0;
             avrcp_keyFromName(msg->str, &key);
             r = avrcp_connSendKey(dev->conn, &key, press);
@@ -947,15 +1000,15 @@ static __inline__ int avrcp_writeInformBattery(struct avrcp_wmsg *msg, struct a2
             ok = 1;
             if (name == 0)
                 ok = 0;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_BATT_STATUS_NORMAL") == 0)
+            else if (StarRec_PAL_strcmp(name, bs_normal) == 0)
                 status = 0;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_BATT_STATUS_WARNING") == 0)
+            else if (StarRec_PAL_strcmp(name, bs_warning) == 0)
                 status = 1;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_BATT_STATUS_CRITICAL") == 0)
+            else if (StarRec_PAL_strcmp(name, bs_critical) == 0)
                 status = 2;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_BATT_STATUS_EXTERNAL") == 0)
+            else if (StarRec_PAL_strcmp(name, bs_external) == 0)
                 status = 3;
-            else if (StarRec_PAL_strcmp(name, "BSS_AVRCP_BATT_STATUS_FULL_CHARGE") == 0)
+            else if (StarRec_PAL_strcmp(name, bs_fullCharge) == 0)
                 status = 4;
             else {
                 status = 2;

@@ -82,23 +82,23 @@ extern char nv_trace_guard __asm__("d_0838079c");
 
 int atexit(void (*fn)(void));
 void *_Znaj(unsigned int n);
-void nv_trace_tcf(void) __asm__("FUN_080a0d20");
-void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
+void nv_trace_tcf(void) __asm__("FUN_080a1100");
+void nv_trace_print(struct nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2d40");
 
-int nv_get_error(void) __asm__("FUN_08150aa0");
-const char *nv_error_str(int err) __asm__("FUN_081506a0");
-int nvma_object_destroy(void *o) __asm__("FUN_08151fa0");
-struct nv_surface *nvma_surface_create(struct nv_device *dev, unsigned int w, unsigned int h) __asm__("FUN_0814c000");
-int nvma_surface_clear(struct nv_surface *s, int a, int b, int c, int d, int e) __asm__("FUN_0814a980");
-void *nvma_mixer_create(struct nv_device *dev, int fourcc, unsigned int w, unsigned int h, int flags) __asm__("FUN_08148640");
-void *nvma_subpic_create(struct nv_device *dev, unsigned int w, unsigned int h) __asm__("FUN_08149c60");
-int nvma_subpic_set_palette(void *s, void *palette) __asm__("FUN_08149d40");
+int nv_get_error(void) __asm__("FUN_08150e80");
+const char *nv_error_str(int err) __asm__("FUN_08150a80");
+int nvma_object_destroy(void *o) __asm__("FUN_08152380");
+struct nv_surface *nvma_surface_create(struct nv_device *dev, unsigned int w, unsigned int h) __asm__("FUN_0814c3e0");
+int nvma_surface_clear(struct nv_surface *s, int a, int b, int c, int d, int e) __asm__("FUN_0814ad60");
+void *nvma_mixer_create(struct nv_device *dev, int fourcc, unsigned int w, unsigned int h, int flags) __asm__("FUN_08148a20");
+void *nvma_subpic_create(struct nv_device *dev, unsigned int w, unsigned int h) __asm__("FUN_0814a040");
+int nvma_subpic_set_palette(void *s, void *palette) __asm__("FUN_0814a120");
 
-extern const char s_clear_surface_failed[] __asm__("s_082a56a0");
-extern const char s_create_surface_failed[] __asm__("s_082a56c0");
-extern const char s_create_mixer_failed[] __asm__("s_082a56f4");
-extern const char s_set_palette_failed[] __asm__("s_082a571c");
-extern const char s_create_subpic_failed[] __asm__("s_082a5750");
+extern const char s_clear_surface_failed[] __asm__("s_082a5b28");
+extern const char s_create_surface_failed[] __asm__("s_082a5b48");
+extern const char s_create_mixer_failed[] __asm__("s_082a5b7c");
+extern const char s_set_palette_failed[] __asm__("s_082a5ba4");
+extern const char s_create_subpic_failed[] __asm__("s_082a5bd8");
 
 static __inline__ struct nv_trace *nv_trace_get(void)
 {
@@ -115,15 +115,15 @@ static __inline__ struct nv_trace *nv_trace_get(void)
     return NV_TRACE;
 }
 
-int nedl_output_destroy(struct nedl *self) __asm__("FUN_0809af20");
-int nedl_surfaces_create(struct nedl *self) __asm__("FUN_0809af60");
-int nedl_surfaces_destroy(struct nedl *self) __asm__("FUN_0809b140");
-int nedl_mixer_create(struct nedl *self) __asm__("FUN_0809b1a0");
+int nedl_output_destroy(struct nedl *self) __asm__("FUN_0809b300");
+int nedl_surfaces_create(struct nedl *self) __asm__("FUN_0809b340");
+int nedl_surfaces_destroy(struct nedl *self) __asm__("FUN_0809b520");
+int nedl_mixer_create(struct nedl *self) __asm__("FUN_0809b580");
 extern int aa_vip_width;
 int aa_vip_w(int w, int h);
-int nedl_mixer_destroy(struct nedl *self) __asm__("FUN_0809b2a0");
-int nedl_subpic_create(struct nedl *self) __asm__("FUN_0809b2e0");
-int nedl_subpic_destroy(struct nedl *self) __asm__("FUN_0809b460");
+int nedl_mixer_destroy(struct nedl *self) __asm__("FUN_0809b680");
+int nedl_subpic_create(struct nedl *self) __asm__("FUN_0809b6c0");
+int nedl_subpic_destroy(struct nedl *self) __asm__("FUN_0809b840");
 
 int nedl_output_destroy(struct nedl *self)
 {

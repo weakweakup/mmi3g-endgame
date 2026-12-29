@@ -60,10 +60,10 @@ static unsigned prev_ms;
 int clock_gettime(int id, void *ts);
 unsigned delay(unsigned ms);
 void aa_early_mark(void *surf, int on);
-int nvma_poll(int fd, unsigned long long ns) __asm__("FUN_08151e60");
-unsigned long long nv_parity64(unsigned long long x) __asm__("FUN_0814bde0");
-int nvma_vip_next(struct nvma_vip *v, unsigned long long *ts) __asm__("FUN_081567c0");
-void nvma_vip_blit(struct nvma_vip *v, struct nvma_surf *s, void *dst, unsigned len) __asm__("FUN_08156ac0");
+int nvma_poll(int fd, unsigned long long ns) __asm__("FUN_08152240");
+unsigned long long nv_parity64(unsigned long long x) __asm__("FUN_0814c1c0");
+int nvma_vip_next(struct nvma_vip *v, unsigned long long *ts) __asm__("FUN_08156ba0");
+void nvma_vip_blit(struct nvma_vip *v, struct nvma_surf *s, void *dst, unsigned len) __asm__("FUN_08156ea0");
 int aa_vip_read(struct nvma_vip *v, struct nvma_surf *s, unsigned long long timeout, unsigned long long *ts,
                 void *dst, unsigned len);
 

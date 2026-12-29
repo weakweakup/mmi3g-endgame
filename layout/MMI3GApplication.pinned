@@ -1,35 +1,35 @@
-0879cc84 src/MMI3GApplication/mme/CPMediaPlayerDefaultCtrl.cc
-#: patch FUN_0879cc84
-#: patch FUN_0879cbe4
-#: patch FUN_0879cae4
-087979d8 src/MMI3GApplication/mme/CPMediaPlayerPresCtrlDefaultImpl.cc
-#: patch FUN_087979d8
-#: patch FUN_087989ac
-087aedf0 src/MMI3GApplication/mme/CPMMETracksessionManager.cc
-#: patch FUN_087aedf0
-087f052c src/MMI3GApplication/audio/CPSoundSettingsHandler.cc
-#: patch FUN_087f052c
-#: patch FUN_087f0e28
-#: patch FUN_087ef91c
-08f70d1c src/MMI3GApplication/gcf/CGScpApiDispatch.cc
-#: patch FUN_08f70d1c
+084c4d84 src/MMI3GApplication/mme/CPMediaPlayerDefaultCtrl.cc
+#: patch FUN_084c4d84
+#: patch FUN_084c4ce4
+#: patch FUN_084c4be4
+084bfacc src/MMI3GApplication/mme/CPMediaPlayerPresCtrlDefaultImpl.cc
+#: patch FUN_084bfacc
+#: patch FUN_084c0aa0
+084d6ecc src/MMI3GApplication/mme/CPMMETracksessionManager.cc
+#: patch FUN_084d6ecc
+08515a68 src/MMI3GApplication/audio/CPSoundSettingsHandler.cc
+#: patch FUN_08515a68
+#: patch FUN_08516364
+#: patch FUN_08514e58
+089e3a54 src/MMI3GApplication/gcf/CGScpApiDispatch.cc
+#: patch FUN_089e3a54
 00000000 src/MMI3GApplication/bt/CSGAvrcpVolumeApi.cc
-0876dd54 src/MMI3GApplication/media_list.cc
-#: patch FUN_0876dd54
+08496288 src/MMI3GApplication/media_list.cc
+#: patch FUN_08496288
 00000000 src/MMI3GApplication/media_list_devices.cc
-#: patch FUN_08771638
+#: patch FUN_08499b2c
 00000000 src/MMI3GApplication/bt/connection_history_names.cc
-#: patch FUN_08480c50
-#: patch FUN_0847ff28
+#: patch FUN_08219168
+#: patch FUN_08218480
 00000000 src/MMI3GApplication/bt/reconnecting_services.cc
-#: patch FUN_0880f968
+#: patch FUN_08534db8
 00000000 src/MMI3GApplication/bt/reconnect_update.cc
-#: patch FUN_08809a60
-087e5538 src/MMI3GApplication/mme/CAudioManagementPresCtrl.cc
-#: patch FUN_087e5538
-087ea0e0 src/MMI3GApplication/mme/CAudioManagementPresCtrlResponses.cc
-#: patch FUN_087ea0e0
-#: patch FUN_087e8e04
+#: patch FUN_0852eef0
+0850aa90 src/MMI3GApplication/mme/CAudioManagementPresCtrl.cc
+#: patch FUN_0850aa90
+0850f638 src/MMI3GApplication/mme/CAudioManagementPresCtrlResponses.cc
+#: patch FUN_0850f638
+#: patch FUN_0850e35c
 00000000 src/MMI3GApplication/car/mostLog.cc
 #: word 094091cc mostLogProcessMost
 #: word 0940b18c mostLogProcessMost
@@ -64,10 +64,10 @@
 #: word 099e2168 mostLogProcessMost
 #: word 099e2450 mostLogProcessMost
 #: word 099e3af8 mostLogProcessMost
-0860f0c8 src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_files.cc
-#: patch FUN_0860f0c8
-088c07f8 src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl_init.cc
-#: patch FUN_088c07f8
+# K0377_SKIP_NON_BT 0860f0c8 src/MMI3GApplication/swdl/CSWDLDevCtrlSelection_files.cc
+# K0377_SKIP_NON_BT #: patch FUN_0860f0c8
+085e66bc src/MMI3GApplication/datadisplay/CDataDisplayPresCtrl_init.cc
+#: patch FUN_085e66bc
 00000000 src/MMI3GApplication/swdl/CASWDLSvmManager.cc
-#: patch FUN_086c6cf0
-#: patch FUN_086c6eb8
+#: patch FUN_08403988
+# K0377_SKIP_NON_BT #: patch FUN_086c6eb8

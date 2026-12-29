@@ -25,35 +25,35 @@ struct wms_filter {
     struct wms_dev *dev;
 };
 
-extern const char s_artist[] __asm__("s_082a2b5c");
-extern const char s_title[] __asm__("s_082a2b64");
-extern const char s_album[] __asm__("s_082a2b6c");
-extern const char s_genre[] __asm__("s_082a2b74");
-extern const char s_track[] __asm__("s_082a2b7c");
-extern const char s_track_count[] __asm__("s_082a2b84");
+extern const char s_artist[] __asm__("s_082a2fe4");
+extern const char s_title[] __asm__("s_082a2fec");
+extern const char s_album[] __asm__("s_082a2ff4");
+extern const char s_genre[] __asm__("s_082a2ffc");
+extern const char s_track[] __asm__("s_082a3004");
+extern const char s_track_count[] __asm__("s_082a300c");
 
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
 void *calloc(unsigned n, unsigned size);
 void free(void *p);
 int strcmp(const char *a, const char *b);
-int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088b60");
-void meta_tag_add_text(struct meta_tags *t, const char *key, const char *value) __asm__("FUN_08088be0");
-void meta_tag_add_int(struct meta_tags *t, const char *key, int value) __asm__("FUN_08088c80");
+int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088f40");
+void meta_tag_add_text(struct meta_tags *t, const char *key, const char *value) __asm__("FUN_08088fc0");
+void meta_tag_add_int(struct meta_tags *t, const char *key, int value) __asm__("FUN_08089060");
 
 void a2dp_flush_request(void *c, int reason);
 void a2dp_play_request(void);
 void a2dp_status_wake(void);
-int wms_cmd_510(struct wms_filter *f) __asm__("FUN_080895a0");
-int wms_cmd_511(struct wms_filter *f) __asm__("FUN_08089660");
-int wms_cmd_50d(struct wms_filter *f) __asm__("FUN_08089720");
-int wms_meta_read(struct wms_filter *f, struct meta_tags **out) __asm__("FUN_080897e0");
-void wms_meta_free(struct meta_tags *t) __asm__("FUN_08089940");
-int wms_meta_find(struct meta_tags *t, const char *key, int n, void **value, unsigned *fcc, int *len) __asm__("FUN_080899e0");
-int wms_meta_next(struct meta_tags *t, int *iter, char **key, void **value, unsigned *fcc, int *len) __asm__("FUN_08089aa0");
-int wms_format_next(void *f, int *fmt, int *iter) __asm__("FUN_08089b20");
-void wms_set_notify(struct wms_filter *f, void (*notify)(void)) __asm__("FUN_08089b60");
-int wms_nop(void *f) __asm__("FUN_08089b80");
+int wms_cmd_510(struct wms_filter *f) __asm__("FUN_08089980");
+int wms_cmd_511(struct wms_filter *f) __asm__("FUN_08089a40");
+int wms_cmd_50d(struct wms_filter *f) __asm__("FUN_08089b00");
+int wms_meta_read(struct wms_filter *f, struct meta_tags **out) __asm__("FUN_08089bc0");
+void wms_meta_free(struct meta_tags *t) __asm__("FUN_08089d20");
+int wms_meta_find(struct meta_tags *t, const char *key, int n, void **value, unsigned *fcc, int *len) __asm__("FUN_08089dc0");
+int wms_meta_next(struct meta_tags *t, int *iter, char **key, void **value, unsigned *fcc, int *len) __asm__("FUN_08089e80");
+int wms_format_next(void *f, int *fmt, int *iter) __asm__("FUN_08089f00");
+void wms_set_notify(struct wms_filter *f, void (*notify)(void)) __asm__("FUN_08089f40");
+int wms_nop(void *f) __asm__("FUN_08089f60");
 
 int wms_cmd_510(struct wms_filter *f)
 {

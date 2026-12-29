@@ -32,21 +32,21 @@ struct a2dp {
     } run;
 };
 
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_bluetooth_set_device[] __asm__("s_08298608");
-extern const char msg_wms[] __asm__("s_0829862c");
-extern const char msg_a2dp_graph_already_running[] __asm__("s_08298634");
-extern const char str_a2dp_player[] __asm__("s_0829ba4c");
-extern const char msg_a2dp_mmf_control_graph_create_failed[] __asm__("s_08298650");
-extern const char str_wms_control[] __asm__("s_08298678");
-extern const char msg_couldn_t_load_the_wms_control_filter[] __asm__("s_08298684");
-extern const char msg_finalized[] __asm__("s_082986ac");
-extern const char msg_wmspath_set_to_s[] __asm__("s_082986d4");
-extern const char str_mm_wms_path[] __asm__("s_082a295c");
-extern const char msg_attaching_input[] __asm__("s_0829871c");
-extern const char msg_input_attached[] __asm__("s_08298750");
-extern const char msg_input_attach_failed[] __asm__("s_08298774");
-extern const char msg_couldn_t_create_bluetooth_status_thr[] __asm__("s_082987a8");
+extern const char fmt_trace[] __asm__("s_0829857c");
+extern const char msg_bluetooth_set_device[] __asm__("s_082989e8");
+extern const char msg_wms[] __asm__("s_08298a0c");
+extern const char msg_a2dp_graph_already_running[] __asm__("s_08298a14");
+extern const char str_a2dp_player[] __asm__("s_0829bed8");
+extern const char msg_a2dp_mmf_control_graph_create_failed[] __asm__("s_08298a30");
+extern const char str_wms_control[] __asm__("s_08298a58");
+extern const char msg_couldn_t_load_the_wms_control_filter[] __asm__("s_08298a64");
+extern const char msg_finalized[] __asm__("s_08298a8c");
+extern const char msg_wmspath_set_to_s[] __asm__("s_08298ab4");
+extern const char str_mm_wms_path[] __asm__("s_082a2de4");
+extern const char msg_attaching_input[] __asm__("s_08298afc");
+extern const char msg_input_attached[] __asm__("s_08298b30");
+extern const char msg_input_attach_failed[] __asm__("s_08298b54");
+extern const char msg_couldn_t_create_bluetooth_status_thr[] __asm__("s_08298b88");
 
 typedef unsigned int size_t;
 void *memset(void *s, int c, size_t n);
@@ -68,16 +68,16 @@ int MmFinalizeGraph(void *graph);
 int MmDestroyGraph(void *graph);
 int MmSetResourceValue(void *mm, const char *name, void *value);
 void graph_set_error(void *c, int err, const char *msg) __asm__("FUN_08056080");
-void iom_set_error(void *owner, int *err, const char *msg) __asm__("FUN_0807c5e0");
+void iom_set_error(void *owner, int *err, const char *msg) __asm__("FUN_0807c9c0");
 void *a2dp_status_thread(void *arg) __asm__("FUN_08050cf4");
-int attach_input(void *c, const char *name, int a, int b) __asm__("FUN_0805d66c");
-int wms_bt_rate(const char *url, int *mode) __asm__("FUN_0805e828");
+int attach_input(void *c, const char *name, int a, int b) __asm__("FUN_0805da40");
+int wms_bt_rate(const char *url, int *mode) __asm__("FUN_0805ebfc");
 void nvaudio_emit_status(void *c) __asm__("FUN_08050a24");
 
 int MmEventSubscribe(void *o, int ev, void (*fn)(void *obj, int ev, void *data, unsigned size, void *arg), void *arg);
 int sprintf(char *buf, const char *fmt, ...);
 void iom_dbg_line(const char *line, int len);
-void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b580");
+void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b960");
 
 struct a2dp_trk {
     void *owner;

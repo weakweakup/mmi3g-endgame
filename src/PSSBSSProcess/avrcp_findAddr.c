@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
-int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
-int StarRec_LL_getFirst(void *list, void *item) __asm__("StarRec_LL_getFirst");
-int StarRec_LL_getNext(void *list, void *item) __asm__("StarRec_LL_getNext");
+int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
+int StarRec_LL_getFirst(void *list, void *item) __asm__("FUN_080480fc");
+int StarRec_LL_getNext(void *list, void *item) __asm__("FUN_08047e5c");
 
 struct avrcp_addrItem {
     int state;
@@ -9,7 +9,7 @@ struct avrcp_addrItem {
     char addr[1];
 };
 
-struct avrcp_addrItem *avrcp_findAddr(const char *addr, void *list) __asm__("FUN_081db52c");
+struct avrcp_addrItem *avrcp_findAddr(const char *addr, void *list) __asm__("FUN_081db374");
 
 struct avrcp_addrItem *avrcp_findAddr(const char *addr, void *list)
 {

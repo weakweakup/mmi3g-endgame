@@ -56,28 +56,28 @@ struct graph {
     unsigned flags128;
 };
 
-extern const char msg_nmsdk_onptm_orig_lld[] __asm__("s_08298e78");
-extern const char msg_llu_llu[] __asm__("s_08298ea0");
-extern const char msg_emitting_eof_based_on_remaining_ptm[] __asm__("s_08298ec0");
-extern const char msg_gr_gr_mutex[] __asm__("s_08298f58");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_onend_flagged_track_for_finished_eve[] __asm__("s_08298f68");
-extern const char msg_onend_attempting_stop[] __asm__("s_08298f94");
-extern const char msg_nvtrack_mme_track_id_lld_onptm_value[] __asm__("s_08298fac");
-extern const char msg_gr_event_mutex[] __asm__("s_08298474");
-extern const char msg_time_from_start_llu[] __asm__("s_08298ff8");
-extern const char msg_exceeded_scan_time_aborting[] __asm__("s_08299020");
-extern const char msg_ptm_notify_setting_ptm_seen[] __asm__("s_08299040");
-extern const char fmt_trace[] __asm__("s_0829819c");
+extern const char msg_nmsdk_onptm_orig_lld[] __asm__("s_08299258");
+extern const char msg_llu_llu[] __asm__("s_08299280");
+extern const char msg_emitting_eof_based_on_remaining_ptm[] __asm__("s_082992a0");
+extern const char msg_gr_gr_mutex[] __asm__("s_08299338");
+extern const char src_file[] __asm__("s_082985b4");
+extern const char msg_onend_flagged_track_for_finished_eve[] __asm__("s_08299348");
+extern const char msg_onend_attempting_stop[] __asm__("s_08299374");
+extern const char msg_nvtrack_mme_track_id_lld_onptm_value[] __asm__("s_0829938c");
+extern const char msg_gr_event_mutex[] __asm__("s_08298854");
+extern const char msg_time_from_start_llu[] __asm__("s_082993d8");
+extern const char msg_exceeded_scan_time_aborting[] __asm__("s_08299400");
+extern const char msg_ptm_notify_setting_ptm_seen[] __asm__("s_08299420");
+extern const char fmt_trace[] __asm__("s_0829857c");
 
 long time(long *t);
 char *ctime(const long *t);
 int pthread_self(void);
 int printf(const char *fmt, ...);
-int mutex_lock_dbg(void *m, const char *name, const char *file, int line) __asm__("FUN_08062710");
-int mutex_unlock_dbg(void *m, const char *name) __asm__("FUN_08062830");
-void iom_emit_event(void *owner, int type, void *data, int size) __asm__("FUN_0807b580");
-void nvaudio_on_end(struct graph *g) __asm__("FUN_0805d2b8");
+int mutex_lock_dbg(void *m, const char *name, const char *file, int line) __asm__("FUN_08062ae4");
+int mutex_unlock_dbg(void *m, const char *name) __asm__("FUN_08062c04");
+void iom_emit_event(void *owner, int type, void *data, int size) __asm__("FUN_0807b960");
+void nvaudio_on_end(struct graph *g) __asm__("FUN_0805d68c");
 void nv_stop_request(void *x, int v) __asm__("FUN_0804c878");
 int a2dp_phone_time(void *filter, long long *pos, long long *dur);
 

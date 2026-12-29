@@ -21,12 +21,12 @@ struct wms_info {
     int rate;
 };
 
-extern const char msg_wms[] __asm__("s_0829862c");
-extern const char fmt_trace[] __asm__("s_0829819c");
-extern const char msg_bt_stripped[] __asm__("s_0829ab84");
-extern const char msg_bt_connected[] __asm__("s_0829ab94");
-extern const char msg_bt_4[] __asm__("s_0829aba4");
-extern const char msg_bt_5[] __asm__("s_0829abac");
+extern const char msg_wms[] __asm__("s_08298a0c");
+extern const char fmt_trace[] __asm__("s_0829857c");
+extern const char msg_bt_stripped[] __asm__("s_0829b010");
+extern const char msg_bt_connected[] __asm__("s_0829b020");
+extern const char msg_bt_4[] __asm__("s_0829b030");
+extern const char msg_bt_5[] __asm__("s_0829b038");
 
 typedef unsigned int size_t;
 long time(long *t);
@@ -35,14 +35,14 @@ int pthread_self(void);
 int printf(const char *fmt, ...);
 int strnicmp(const char *a, const char *b, size_t n);
 char *strdup(const char *s);
-char *str_rchr(const char *s, int c) __asm__("FUN_08062de0");
+char *str_rchr(const char *s, int c) __asm__("FUN_080631b4");
 int open(const char *path, int flags, ...);
 int devctl(int fd, int dcmd, void *data, int size, int *info);
 int *__get_errno_ptr(void);
 int close(int fd);
 void free(void *p);
 
-int wms_bt_rate(const char *url, int *mode) __asm__("FUN_0805e828");
+int wms_bt_rate(const char *url, int *mode) __asm__("FUN_0805ebfc");
 
 int wms_bt_rate(const char *url, int *mode)
 {

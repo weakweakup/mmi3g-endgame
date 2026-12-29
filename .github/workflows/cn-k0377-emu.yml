@@ -1,0 +1,135 @@
+name: cn-k0377-emu
+
+on:
+  push:
+    branches: [lite-bt-cn]
+  workflow_dispatch:
+    inputs:
+      boot_seconds:
+        description: 'Seconds to run headless QEMU boot check for CN HNav_CN_K0377'
+        required: false
+        default: '180'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cn-k0377-emu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cn-stock-boot-check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-emu-${{ hashFiles('flake.nix', 'flake.lock', 'nix/**', 'patches/**', 'qnx/**', 'emu/qemu.nix') }}
+          restore-prefixes-first-match: nix-
+          gc-max-store-size-linux: 2G
+
+      - name: Build or reuse cached qemu-mmi3g
+        run: |
+          mkdir -p .cache out/emu-cn
+          nix build --out-link .cache/qemu-mmi3g .#qemu-mmi3g
+          .cache/qemu-mmi3g/bin/qemu-system-sh4 --version
+
+      - name: Download & verify HNav_CN_K0377 baseline from stock-cn-zx
+        run: |
+          mkdir -p "$RUNNER_TEMP/cn-stock"
+          curl -sSfL --retry 5 --retry-all-errors             -o "$RUNNER_TEMP/cn-stock.zip"             "https://github.com/weakweakup/mmi3g-endgame/releases/download/stock-cn-zx/HNav_CN_K0377_restore_candidate.zip"
+          unzip -q "$RUNNER_TEMP/cn-stock.zip" -d "$RUNNER_TEMP/cn-stock"
+          ls -la "$RUNNER_TEMP/cn-stock" "$RUNNER_TEMP/cn-stock/MU9308"
+
+      - name: Build CN K0377 virtual flash and HDD
+        run: |
+          nix develop -c python3 emu/mkflash.py             "$RUNNER_TEMP/cn-stock/metainfo2.txt"             "$RUNNER_TEMP/cn-stock/MU9308"             out/emu-cn/flash-cn.bin
+          nix develop -c python3 emu/mkhdd.py             .cache/qemu-mmi3g/bin/qemu-system-sh4             "$RUNNER_TEMP/cn-stock/MU9308/ifs-root/41/default/ifs-root.ifs"             out/emu-cn/flash-cn.bin             out/emu-cn/hdd-cn.img
+
+      - name: Boot CN HNav_CN_K0377 in headless QEMU & capture Chinese UI
+        env:
+          BOOT_SECONDS: ${{ inputs.boot_seconds || '180' }}
+        run: |
+          python3 - << 'EOF'
+          import os, socket, subprocess, time, pathlib
+
+          secs = max(60, min(360, int(os.environ.get("BOOT_SECONDS", "180"))))
+          emu = pathlib.Path("out/emu-cn")
+          log_path = emu / "cn_boot.log"
+          sock_path = "/tmp/mmi-cn-mon.sock"
+          if os.path.exists(sock_path):
+              os.unlink(sock_path)
+
+          cmd = [
+              ".cache/qemu-mmi3g/bin/qemu-system-sh4",
+              "-M", "mmi3g",
+              "-drive", "if=pflash,format=raw,file=out/emu-cn/flash-cn.bin",
+              "-global", "mmi3g-pflash.secsi=out/emu-cn/flash-cn.secsi",
+              "-drive", "if=ide,bus=0,unit=0,media=cdrom",
+              "-drive", "if=ide,bus=1,unit=1,format=raw,file=out/emu-cn/hdd-cn.img",
+              "-display", "none",
+              "-serial", "null",
+              "-serial", f"file:{log_path}",
+              "-monitor", f"unix:{sock_path},server,nowait",
+              "-icount", "shift=2,sleep=on",
+          ]
+          print("Starting headless QEMU for CN HNav_CN_K0377:", secs, "seconds...", flush=True)
+          proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+          try:
+              for elapsed in range(0, secs, 30):
+                  time.sleep(min(30, secs - elapsed))
+                  sz = log_path.stat().st_size if log_path.exists() else 0
+                  print(f"  t={elapsed+30}s | alive={proc.poll() is None} | cn_boot.log={sz} bytes", flush=True)
+                  if proc.poll() is not None:
+                      break
+              if proc.poll() is None and os.path.exists(sock_path):
+                  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                      s.settimeout(5)
+                      s.connect(sock_path)
+                      s.sendall(b"screendump out/emu-cn/cn_screen.ppm\n")
+                      time.sleep(3)
+                      s.sendall(b"quit\n")
+              proc.wait(timeout=15)
+          except Exception as e:
+              print("Monitor/wait note:", e)
+              proc.terminate()
+              try:
+                  proc.wait(timeout=10)
+              except Exception:
+                  proc.kill()
+
+          log_txt = log_path.read_text("utf-8", "replace") if log_path.exists() else ""
+          checks = {
+              "cn_boot_log_nonempty": len(log_txt) > 500,
+              "PSSBSSProcess": "PSSBSSProcess" in log_txt,
+              "io-media-nvidia": "io-media-nvidia" in log_txt or "io-media" in log_txt,
+              "mme-becker": "mme-becker" in log_txt or "mme" in log_txt,
+              "MMI3GApplication": "MMI3GApplication" in log_txt,
+              "lsd_j9": "lsd" in log_txt or "j9" in log_txt,
+              "cn_screen_dumped": (emu / "cn_screen.ppm").exists() and (emu / "cn_screen.ppm").stat().st_size > 1000,
+          }
+          summary = ["=== HEADLESS QEMU CN HNav_CN_K0377 BOOT SUMMARY ===", f"cn_boot.log bytes: {len(log_txt)}"]
+          for k, v in checks.items():
+              summary.append(f"  {k:22s}: {'PASS' if v else 'WARN'}")
+          summary.append("\n--- LAST 60 LINES OF cn_boot.log ---")
+          summary.extend(log_txt.splitlines()[-60:])
+          (emu / "cn_boot_summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+          print("\n".join(summary[:20]))
+          EOF
+
+      - name: Upload CN K0377 boot log and Chinese UI screenshot
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cn-k0377-emu-${{ github.sha }}
+          path: |
+            out/emu-cn/cn_boot.log
+            out/emu-cn/cn_boot_summary.txt
+            out/emu-cn/cn_screen.ppm
+          retention-days: 30

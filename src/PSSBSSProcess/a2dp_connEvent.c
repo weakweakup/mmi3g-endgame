@@ -100,15 +100,15 @@ struct a2dp_cev {
 extern void *a2dp_srcCtrl __asm__("d_083b8b58");
 extern void *a2dp_sinkCtrl __asm__("d_083b8b5c");
 
-int a2dp_connDiscover(void *conn) __asm__("FUN_08202fa4");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
-void a2dpctrl_notify(void *ev) __asm__("FUN_081da330");
-void a2dp_connNotify(struct a2dp_ep_conn *c, void *ev) __asm__("FUN_081da354");
-int btaudio_encodeHex(const void *data, int len, char **out) __asm__("FUN_0820522c");
-char a2dp_mapReason(unsigned char reason) __asm__("FUN_081da374");
+int a2dp_connDiscover(void *conn) __asm__("FUN_08202de8");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
+void a2dpctrl_notify(void *ev) __asm__("FUN_081da178");
+void a2dp_connNotify(struct a2dp_ep_conn *c, void *ev) __asm__("FUN_081da19c");
+int btaudio_encodeHex(const void *data, int len, char **out) __asm__("FUN_08205070");
+char a2dp_mapReason(unsigned char reason) __asm__("FUN_081da1bc");
 
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
-void a2dp_connEvent(struct a2dp_bt_ev *ev, struct a2dp_ep_conn *ctx) __asm__("FUN_081da514");
+void a2dp_connEvent(struct a2dp_bt_ev *ev, struct a2dp_ep_conn *ctx) __asm__("FUN_081da35c");
 
 int a2dp_connectFailed = 0;
 

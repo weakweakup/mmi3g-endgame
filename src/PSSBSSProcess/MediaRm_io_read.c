@@ -13,16 +13,16 @@ struct MediaRm_ocb {
     struct MediaRm_dev *attr;
 };
 
-int iofunc_read_verify(struct resmgr_context *ctp, struct io_read *msg, struct MediaRm_ocb *ocb, int *nonblock) __asm__("iofunc_read_verify");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
-int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
-int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
-int MsgError(int rcvid, int err) __asm__("MsgError");
+int iofunc_read_verify(struct resmgr_context *ctp, struct io_read *msg, struct MediaRm_ocb *ocb, int *nonblock) __asm__("FUN_080482d8");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
+int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
+int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
+int MsgError(int rcvid, int err) __asm__("FUN_080478ac");
 int a2dp_dbg_read(struct MediaRm_dev *dev, int parked, int pid, int tid, char *line);
 void a2dp_dbg_eof(struct MediaRm_dev *dev, int parked, int pid, int tid);
 void a2dp_dbg_write(const char *line, int n);
 
-int MediaRm_io_read(struct resmgr_context *ctp, struct io_read *msg, struct MediaRm_ocb *ocb) __asm__("FUN_081fedb0");
+int MediaRm_io_read(struct resmgr_context *ctp, struct io_read *msg, struct MediaRm_ocb *ocb) __asm__("FUN_081febf4");
 
 int MediaRm_io_read(struct resmgr_context *ctp, struct io_read *msg, struct MediaRm_ocb *ocb)
 {

@@ -9,11 +9,16 @@ struct MediaRm {
 
 #include "mediarm_ext.h"
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
-int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffd38");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
+int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffb7c");
 
-int sMediaRm_EvntMediaPositionChange(void *p, void *ev) __asm__("FUN_08200538");
+extern const char msg_noEvnt[] __asm__("s_0838f158");
+extern const char str_position[] __asm__("s_0838f1a0");
+extern const char msg_position[] __asm__("s_0838f1ac");
+extern const char msg_statusFailed[] __asm__("s_0838f20c");
+
+int sMediaRm_EvntMediaPositionChange(void *p, void *ev) __asm__("FUN_0820037c");
 
 int sMediaRm_EvntMediaPositionChange(void *p, void *ev)
 {
@@ -25,11 +30,10 @@ int sMediaRm_EvntMediaPositionChange(void *p, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "sMediaRm_EvntMediaPositionChange(), invalid parameter \"pEvntGCFStruct\".");
-    } else if (GCFStruct_GetInteger(ev, "position", &pos) != 0) {
+        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
+    } else if (GCFStruct_GetInteger(ev, str_position, &pos) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, "sMediaRm_EvntMediaPositionChange(), GCFStruct_GetIdentifier() failed for parameter position.");
+        CDispatcher_SendError2Router(m->owner, msg_position);
     } else {
         m->position = *pos;
         if (m->dev != 0 && MediaRm_Ext(m->dev) != 0)
@@ -37,8 +41,7 @@ int sMediaRm_EvntMediaPositionChange(void *p, void *ev)
     }
     if (MediaRm_ResMgr_StatusChange(m, 32) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner,
-            "sMediaRm_EvntMediaPositionChange(), MediaRm_ResMgr_StatusChange failed.");
+        CDispatcher_SendError2Router(m->owner, msg_statusFailed);
     }
     return ret;
 }

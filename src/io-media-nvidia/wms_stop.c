@@ -37,14 +37,14 @@ struct wms {
 
 int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
-int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088b60");
+int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088f40");
 
 void a2dp_play_request(void);
 void a2dp_status_wake(void);
 void wms_media_set(struct wms *h, int media);
 
-int wms_stop(struct wms *h) __asm__("FUN_08089480");
-int wms_cmd_50d(struct wms *h) __asm__("FUN_08089720");
+int wms_stop(struct wms *h) __asm__("FUN_08089860");
+int wms_cmd_50d(struct wms *h) __asm__("FUN_08089b00");
 
 int wms_stop(struct wms *h)
 {

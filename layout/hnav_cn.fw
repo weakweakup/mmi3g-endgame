@@ -1,0 +1,8 @@
+FW_NAME=HNav_CN_K0377
+FW_TREE=
+FW_MU=MU9308
+FW_CARD=MU9307,MU9308
+FW_PKG_LINK=fw-cn
+FW_OUT=out/build-hnav-cn
+FW_VERSION=version-hnav-cn.txt
+FW_MACHINE=mmi3g

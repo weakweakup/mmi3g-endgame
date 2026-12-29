@@ -7,9 +7,9 @@ struct a2dp_dev {
     char addr[18];
 };
 
-int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
 
-struct a2dp_dev *a2dp_findByAddr(const char *key, void *list) __asm__("FUN_081d86c0");
+struct a2dp_dev *a2dp_findByAddr(const char *key, void *list) __asm__("FUN_081d8508");
 
 struct a2dp_dev *a2dp_findByAddr(const char *key, void *list)
 {

@@ -1,83 +1,83 @@
 08051294 src/io-media-nvidia/a2dp_set_device.c
-0805eaf8 src/io-media-nvidia/nvaudio_track_prepare.cc
+0805eecc src/io-media-nvidia/nvaudio_track_prepare.cc
 #: patch FUN_08051294
-#: patch FUN_0805eaf8
+#: patch FUN_0805eecc
 080549a0 src/io-media-nvidia/nvaudio_on_ptm.c
 #: patch FUN_080549a0
 08050cf4 src/io-media-nvidia/a2dp_status_thread.c
 #: patch FUN_08050cf4
-08058400 src/io-media-nvidia/nvaudio_track_free.cc
-#: patch FUN_080585cc
-08089480 src/io-media-nvidia/wms_stop.c
-#: patch FUN_08089480
-08088ee0 src/io-media-nvidia/wms_device.c
-#: patch FUN_08088ee0
-#: patch FUN_08089040
-#: patch FUN_080890e0
+0805830c src/io-media-nvidia/nvaudio_track_free.cc
+#: patch FUN_080584d8
+08089860 src/io-media-nvidia/wms_stop.c
+#: patch FUN_08089860
+080892c0 src/io-media-nvidia/wms_device.c
 #: patch FUN_080892c0
-#: patch FUN_080893a0
-080f5d20 src/io-media-nvidia/nv_bt_src_read.cc
-#: patch FUN_080f5d20
-081461e0 src/io-media-nvidia/dsp_ti_ring_write.cc
-#: patch FUN_081461e0
-080d83a0 src/io-media-nvidia/lpcmdec_data.cc
-#: patch FUN_080d83a0
-080dc3a0 src/io-media-nvidia/media_e_data.cc
-#: patch FUN_080dc3a0
-080cda00 src/io-media-nvidia/nv_file_audio_set_speed.cc
-#: patch FUN_080cda00
-0805fc80 src/io-media-nvidia/nvaudio_track_speed.cc
-#: patch FUN_0805fc80
-08059164 src/io-media-nvidia/nvaudio_track_open.cc
-#: patch FUN_08059164
-08146320 src/io-media-nvidia/dsp_ti_send.cc
-#: patch FUN_08146320
-081469a0 src/io-media-nvidia/dsp_ti_cmd.cc
-#: patch FUN_081469a0
-#: patch FUN_08146ce0
-08226840 src/io-media-nvidia/avsync_ti.cc
-#: patch FUN_08226a40
-#: patch FUN_08226c40
-080ccee0 src/io-media-nvidia/nv_file_audio_configure.cc
-#: patch FUN_080ccee0
-0805e828 src/io-media-nvidia/wms_bt_rate.c
-#: patch FUN_0805e828
-080f5400 src/io-media-nvidia/nv_bt_src_parse.cc
-#: patch FUN_080f5400
+#: patch FUN_08089420
+#: patch FUN_080894c0
+#: patch FUN_080896a0
+#: patch FUN_08089780
+080f6100 src/io-media-nvidia/nv_bt_src_read.cc
+#: patch FUN_080f6100
+081465c0 src/io-media-nvidia/dsp_ti_ring_write.cc
+#: patch FUN_081465c0
+080d8780 src/io-media-nvidia/lpcmdec_data.cc
+#: patch FUN_080d8780
+080dc780 src/io-media-nvidia/media_e_data.cc
+#: patch FUN_080dc780
+080cdde0 src/io-media-nvidia/nv_file_audio_set_speed.cc
+#: patch FUN_080cdde0
+08060054 src/io-media-nvidia/nvaudio_track_speed.cc
+#: patch FUN_08060054
+08059070 src/io-media-nvidia/nvaudio_track_open.cc
+#: patch FUN_08059070
+08146700 src/io-media-nvidia/dsp_ti_send.cc
+#: patch FUN_08146700
+08146d80 src/io-media-nvidia/dsp_ti_cmd.cc
+#: patch FUN_08146d80
+#: patch FUN_081470c0
+08226c20 src/io-media-nvidia/avsync_ti.cc
+#: patch FUN_08226e20
+#: patch FUN_08227020
+080cd2c0 src/io-media-nvidia/nv_file_audio_configure.cc
+#: patch FUN_080cd2c0
+0805ebfc src/io-media-nvidia/wms_bt_rate.c
+#: patch FUN_0805ebfc
+080f57e0 src/io-media-nvidia/nv_bt_src_parse.cc
+#: patch FUN_080f57e0
 00000000 src/io-media-nvidia/nv_bt_src_latm.c
-080604bc src/io-media-nvidia/nvaudio_send_command.c
-#: patch FUN_080604bc
-0808a020 src/io-media-nvidia/wms_poller.c
-#: patch FUN_0808a020
-080895a0 src/io-media-nvidia/wms_metadata.c
-#: patch FUN_080895a0
-#: patch FUN_08089660
-#: patch FUN_08089720
+08060890 src/io-media-nvidia/nvaudio_send_command.c
+#: patch FUN_08060890
+0808a400 src/io-media-nvidia/wms_poller.c
+#: patch FUN_0808a400
+08089980 src/io-media-nvidia/wms_metadata.c
+#: patch FUN_08089980
+#: patch FUN_08089a40
+#: patch FUN_08089b00
 00000000 src/io-media-nvidia/a2dp_flush.c
 00000000 src/io-media-nvidia/nv_file_audio_flush.cc -gcc=q3.3 -O2 -fomit-frame-pointer -fno-exceptions
-080d3ae0 src/io-media-nvidia/nv_codec_ops.cc
-#: patch FUN_080d3ba0
+080d3ec0 src/io-media-nvidia/nv_codec_ops.cc
+#: patch FUN_080d3f80
 00000000 src/io-media-nvidia/nv_file_video.cc
-0809d4c0 src/io-media-nvidia/nv_frame_done.cc
-#: patch FUN_0809d4c0
+0809d8a0 src/io-media-nvidia/nv_frame_done.cc
+#: patch FUN_0809d8a0
 00000000 src/io-media-nvidia/aa_weave.c
 00000000 src/io-media-nvidia/aa_copy_field.c
-#: patch FUN_08154c80
+#: patch FUN_08155060
 00000000 src/io-media-nvidia/aa_vfield.c
-08156340 src/io-media-nvidia/nvma_vip_ops.cc
-#: patch FUN_08156420
-0809af20 src/io-media-nvidia/nedl_nvma_objects.c
-#: patch FUN_0809b1a0
-081561a0 src/io-media-nvidia/nvma_vip_create.cc
-#: patch FUN_081561a0
+08156720 src/io-media-nvidia/nvma_vip_ops.cc
+#: patch FUN_08156800
+0809b300 src/io-media-nvidia/nedl_nvma_objects.c
+#: patch FUN_0809b580
+08156580 src/io-media-nvidia/nvma_vip_create.cc
+#: patch FUN_08156580
 00000000 src/io-media-nvidia/aa_vip_width.c
-0809c0e0 src/io-media-nvidia/nedl_video_mode.c
-#: patch FUN_0809c0e0
-0809f660 src/io-media-nvidia/nedl_worker_loop.cc
-#: patch FUN_0809f660
-08105860 src/io-media-nvidia/nv_dev_slot.cc
-#: patch FUN_081058a0
-#: patch FUN_081058e0
-#: patch FUN_08105940
-#: patch FUN_08105a20
-#: patch FUN_08105aa0
+0809c4c0 src/io-media-nvidia/nedl_video_mode.c
+#: patch FUN_0809c4c0
+0809fa40 src/io-media-nvidia/nedl_worker_loop.cc
+#: patch FUN_0809fa40
+08105c40 src/io-media-nvidia/nv_dev_slot.cc
+#: patch FUN_08105c80
+#: patch FUN_08105cc0
+#: patch FUN_08105d20
+#: patch FUN_08105e00
+#: patch FUN_08105e80

@@ -1,21 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btpool.h"
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
-void bt_memset(void *d, int c, int n) __asm__("FUN_081d5c7c");
-int btp_devBusy(void *sub) __asm__("FUN_0821ca34");
-int btp_devDisconnect(void *sub) __asm__("FUN_0821c0f8");
-int btp_devClose(void *sub) __asm__("FUN_0821bfd8");
-int btp_devStart(void *sub, void (*cb)()) __asm__("FUN_0821bf54");
-void btp_devEvent() __asm__("FUN_08214dec");
-void btp_flush(struct btp_conn *c) __asm__("FUN_08214ae8");
-int bt_linkStop(void *l) __asm__("FUN_081e7d80");
-int bt_linkFree(void *l) __asm__("FUN_081e7bb8");
-int btp_subSetMode(void *d, unsigned char m) __asm__("FUN_0821c38c");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
+void bt_memset(void *d, int c, int n) __asm__("FUN_081d5ac4");
+int btp_devBusy(void *sub) __asm__("FUN_0821c878");
+int btp_devDisconnect(void *sub) __asm__("FUN_0821bf3c");
+int btp_devClose(void *sub) __asm__("FUN_0821be1c");
+int btp_devStart(void *sub, void (*cb)()) __asm__("FUN_0821bd98");
+void btp_devEvent() __asm__("FUN_08214c30");
+void btp_flush(struct btp_conn *c) __asm__("FUN_0821492c");
+int bt_linkStop(void *l) __asm__("FUN_081e7bc8");
+int bt_linkFree(void *l) __asm__("FUN_081e7a00");
+int btp_subSetMode(void *d, unsigned char m) __asm__("FUN_0821c1d0");
 
-void btp_notify(struct btp_conn *c, struct btp_ev *e) __asm__("FUN_08214b3c");
-void btp_devDone(struct btp_dev *d) __asm__("FUN_08214c5c");
-int btp_sendNext(struct btp_conn *c) __asm__("FUN_08214d54");
+void btp_notify(struct btp_conn *c, struct btp_ev *e) __asm__("FUN_08214980");
+void btp_devDone(struct btp_dev *d) __asm__("FUN_08214aa0");
+int btp_sendNext(struct btp_conn *c) __asm__("FUN_08214b98");
 
 void btp_notify(struct btp_conn *c, struct btp_ev *e)
 {

@@ -8,19 +8,21 @@ struct hist_entry {
 
 extern struct hist_entry hist_entries[320] __asm__("d_083bcc74");
 extern unsigned hist_entryCount __asm__("d_083b6e84");
+extern const char db_magic[] __asm__("s_0838648c");
 extern unsigned char hist_table[20][32] __asm__("d_083bc9f4");
 extern unsigned hist_count __asm__("d_083b6e88");
 extern const char *hist_file __asm__("d_083b6ea8");
+extern const char db_modeRb[] __asm__("d_0838694c");
 
-unsigned int StarRec_Crc32Calc(const void *p, unsigned int len) __asm__("StarRec_Crc32Calc");
-void *StarRec_PAL_fopen(const char *path, const char *mode) __asm__("StarRec_PAL_fopen");
-int StarRec_PAL_fclose(void *f) __asm__("StarRec_PAL_fclose");
-unsigned int StarRec_PAL_fread(void *p, unsigned int size, unsigned int n, void *fp) __asm__("StarRec_PAL_fread");
-int StarRec_PAL_remove(const char *path) __asm__("StarRec_PAL_remove");
-void *backup_name(const char *src, char *dst, int max) __asm__("FUN_081e11e4");
-int db_init(void) __asm__("FUN_081e1e30");
+unsigned int StarRec_Crc32Calc(const void *p, unsigned int len) __asm__("FUN_08046ba8");
+void *StarRec_PAL_fopen(const char *path, const char *mode) __asm__("FUN_080491b8");
+int StarRec_PAL_fclose(void *f) __asm__("FUN_0804767c");
+unsigned int StarRec_PAL_fread(void *p, unsigned int size, unsigned int n, void *fp) __asm__("FUN_08048188");
+int StarRec_PAL_remove(const char *path) __asm__("FUN_08048888");
+void *backup_name(const char *src, char *dst, int max) __asm__("FUN_081e102c");
+int db_init(void) __asm__("FUN_081e1c78");
 
-int db_load(void) __asm__("FUN_081e1ef8");
+int db_load(void) __asm__("FUN_081e1d40");
 
 static int hist_str_ok(const char *s, unsigned cap)
 {
@@ -59,15 +61,15 @@ int db_load(void)
         do {
             crc = 0;
             ok = 1;
-            fp = StarRec_PAL_fopen(path, "rb");
+            fp = StarRec_PAL_fopen(path, db_modeRb);
             if (fp == 0) {
                 ok = 0;
             } else {
-                if (StarRec_PAL_fread(magic, StarRec_PAL_strlen("DDB v4.0"), 1, fp) != 1
-                    || StarRec_PAL_strncmp(magic, "DDB v4.0", StarRec_PAL_strlen("DDB v4.0")) != 0)
+                if (StarRec_PAL_fread(magic, StarRec_PAL_strlen(db_magic), 1, fp) != 1
+                    || StarRec_PAL_strncmp(magic, db_magic, StarRec_PAL_strlen(db_magic)) != 0)
                     ok = 0;
                 else
-                    crc = StarRec_Crc32Calc(magic, StarRec_PAL_strlen("DDB v4.0"));
+                    crc = StarRec_Crc32Calc(magic, StarRec_PAL_strlen(db_magic));
                 if (ok) {
                     if (StarRec_PAL_fread(&hist_count, 4, 1, fp) != 1 || hist_count > 20) {
                         hist_count = 0;

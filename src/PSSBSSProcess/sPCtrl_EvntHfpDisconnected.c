@@ -11,16 +11,24 @@ struct PhoneCtrl_discEvnt {
     int reason;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
-int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("GCFStruct_GetInteger");
-int GCFStruct_GetIdentifier(void *req, const char *key, const char **value) __asm__("GCFStruct_GetIdentifier");
-int BssDisconnectReason_FromString(const char *s, int *value) __asm__("FUN_0814972c");
-void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
-void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
-int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("GCFMsgMgr_InsertEvent");
-void PCtrl_GcfMsgMgr_Event_HfpDisconnectedCB(void) __asm__("FUN_081429cc");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
+int GCFStruct_GetInteger(void *req, const char *key, int **value) __asm__("FUN_08048fc0");
+int GCFStruct_GetIdentifier(void *req, const char *key, const char **value) __asm__("FUN_08048620");
+int BssDisconnectReason_FromString(const char *s, int *value) __asm__("FUN_08149724");
+void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
+void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int GCFMsgMgr_InsertEvent(void *mgr, void *ctx, void (*cb)(void)) __asm__("FUN_08047d7c");
+void PCtrl_GcfMsgMgr_Event_HfpDisconnectedCB(void) __asm__("FUN_081429c4");
 
-int sPCtrl_EvntHfpDisconnected(struct PhoneCtrl *c, void *ev) __asm__("FUN_0814a7e8");
+extern const char msg_noEvnt[] __asm__("s_083447dc");
+extern const char str_handle[] __asm__("s_083439c8");
+extern const char str_reason[] __asm__("s_08344820");
+extern const char msg_handle[] __asm__("s_08344828");
+extern const char msg_reasonId[] __asm__("s_0834487c");
+extern const char msg_mallocFailed[] __asm__("s_083448c4");
+extern const char msg_insertFailed[] __asm__("s_08344900");
+
+int sPCtrl_EvntHfpDisconnected(struct PhoneCtrl *c, void *ev) __asm__("FUN_0814a7e0");
 void a2dp_dbg_gap(const char *tag, int code, int handle, const char *service);
 
 int sPCtrl_EvntHfpDisconnected(struct PhoneCtrl *c, void *ev)
@@ -35,21 +43,19 @@ int sPCtrl_EvntHfpDisconnected(struct PhoneCtrl *c, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner, "sPCtrl_EvntHfpDisconnected(), invalid parameter \"pEvntGCFStruct\".");
-    } else if (GCFStruct_GetInteger(ev, "handle", &handle) != 0
-               || GCFStruct_GetIdentifier(ev, "reason", &reasonStr) != 0) {
+        CDispatcher_SendError2Router(c->owner, msg_noEvnt);
+    } else if (GCFStruct_GetInteger(ev, str_handle, &handle) != 0
+               || GCFStruct_GetIdentifier(ev, str_reason, &reasonStr) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner,
-            "sPCtrl_EvntHfpDisconnected(), GCFStruct_GetInteger() failed for parameter \"handle\".");
+        CDispatcher_SendError2Router(c->owner, msg_handle);
     } else if (BssDisconnectReason_FromString(reasonStr, &reason) != 0) {
         ret = 1;
-        CDispatcher_SendError2Router(c->owner,
-            "sPCtrl_EvntHfpDisconnected(), PCtrl_GetBSSDisconnectReasonID() failed.");
+        CDispatcher_SendError2Router(c->owner, msg_reasonId);
     } else {
         de = internStarRec_PAL_malloc(sizeof(*de));
         if (de == 0) {
             ret = 1;
-            CDispatcher_SendError2Router(c->owner, "sPCtrl_EvntHfpDisconnected(), StarRec_PAL_malloc() failed.");
+            CDispatcher_SendError2Router(c->owner, msg_mallocFailed);
         } else {
             de->c = c;
             de->handle = *handle;
@@ -57,7 +63,7 @@ int sPCtrl_EvntHfpDisconnected(struct PhoneCtrl *c, void *ev)
             if (GCFMsgMgr_InsertEvent(c->gcfMsgMgr, de, PCtrl_GcfMsgMgr_Event_HfpDisconnectedCB) != 0) {
                 internStarRec_PAL_free(de);
                 ret = 1;
-                CDispatcher_SendError2Router(c->owner, "sPCtrl_EvntHfpDisconnected(), GCFMsgMgr_InsertEvent() failed.");
+                CDispatcher_SendError2Router(c->owner, msg_insertFailed);
             }
         }
     }

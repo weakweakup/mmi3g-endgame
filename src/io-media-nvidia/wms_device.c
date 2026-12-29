@@ -47,10 +47,10 @@ struct wms {
 
 extern int wms_count __asm__("d_082c47d0");
 extern const struct wms_attrs wms_attr_template __asm__("d_082a27a0");
-extern const char fmt_name[] __asm__("s_082a2ad0");
-extern const char msg_open_failed[] __asm__("s_082a2ae0");
-extern const char msg_opened[] __asm__("s_082a2b0c");
-extern const char msg_thread_failed[] __asm__("s_082a2b24");
+extern const char fmt_name[] __asm__("s_082a2f58");
+extern const char msg_open_failed[] __asm__("s_082a2f68");
+extern const char msg_opened[] __asm__("s_082a2f94");
+extern const char msg_thread_failed[] __asm__("s_082a2fac");
 
 typedef unsigned int size_t;
 void *calloc(size_t n, size_t size);
@@ -72,18 +72,18 @@ int ChannelDestroy(int chid);
 int ConnectAttach(unsigned nd, int pid, int chid, unsigned index, int flags);
 int ConnectDetach(int coid);
 int MsgSendPulse(int coid, int priority, int code, int value);
-int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088b60");
-void *wms_poller(void *arg) __asm__("FUN_0808a020");
+int wms_dcmd(void *fd, int dcmd, void *data, int size) __asm__("FUN_08088f40");
+void *wms_poller(void *arg) __asm__("FUN_0808a400");
 void a2dp_flush_request(void *c, int reason);
 void a2dp_status_wake(void);
 void iom_dbg_line(const char *line, int len);
 void wms_media_set(struct wms *h, int media);
 
-struct wms *wms_create(void) __asm__("FUN_08088ee0");
-int wms_destroy(struct wms *h) __asm__("FUN_08089040");
-int wms_open(struct wms *h) __asm__("FUN_080890e0");
-int wms_play(struct wms *h) __asm__("FUN_080892c0");
-int wms_pause(struct wms *h) __asm__("FUN_080893a0");
+struct wms *wms_create(void) __asm__("FUN_080892c0");
+int wms_destroy(struct wms *h) __asm__("FUN_08089420");
+int wms_open(struct wms *h) __asm__("FUN_080894c0");
+int wms_play(struct wms *h) __asm__("FUN_080896a0");
+int wms_pause(struct wms *h) __asm__("FUN_08089780");
 
 struct wms *wms_create(void)
 {

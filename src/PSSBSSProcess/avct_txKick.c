@@ -1,10 +1,10 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avct.h"
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
-int avct_l2Send(void *l, struct avct_frame *f) __asm__("FUN_08222ee0");
-int avct_txKick(struct avct_chan *c) __asm__("FUN_0821b7d8");
-int avct_txKick2(struct avct_chan *c) __asm__("FUN_0821b8c0");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
+int avct_l2Send(void *l, struct avct_frame *f) __asm__("FUN_08222d24");
+int avct_txKick(struct avct_chan *c) __asm__("FUN_0821b61c");
+int avct_txKick2(struct avct_chan *c) __asm__("FUN_0821b704");
 
 static int avct_txNext(struct avct_chan *c)
 {

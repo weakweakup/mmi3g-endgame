@@ -34,25 +34,27 @@ struct a2dp_sconn {
 
 typedef void (*a2dp_slotFn)(struct a2dp_wev *ev, void *ctx);
 
-struct a2dp_sconn *a2dp_findByAddr(const char *key, void *list) __asm__("FUN_081d86c0");
-int btaudio_decodeHex(const char *str, void **out, int *outLen) __asm__("FUN_082053e4");
-int a2dp_connConnect(struct a2dp_conn *c, const char *addr, const char *name) __asm__("FUN_08203000");
-int a2dp_connAbort(struct a2dp_conn *c) __asm__("FUN_08202f48");
-int a2dp_connDiscover(struct a2dp_conn *c) __asm__("FUN_08202fa4");
-int a2dp_connSendMsg(struct a2dp_conn *c, void *p, int b) __asm__("FUN_082030b0");
-int a2dp_connMediaMsg(struct a2dp_conn *c, void *p, int b) __asm__("FUN_08203138");
-int a2dp_connMediaAbort(struct a2dp_conn *c) __asm__("FUN_082031c4");
-int a2dp_connMediaDiscover(struct a2dp_conn *c) __asm__("FUN_08203220");
-int a2dp_connStart(struct a2dp_conn *c) __asm__("FUN_08203280");
-int a2dp_connStartAccept(struct a2dp_conn *c, const char *name) __asm__("FUN_082032e0");
-int a2dp_connStartReject(struct a2dp_conn *c) __asm__("FUN_08203358");
-int a2dp_connSuspend(struct a2dp_conn *c) __asm__("FUN_082033bc");
-int a2dp_connDisconnect(struct a2dp_conn *c) __asm__("FUN_08203414");
-int a2dp_connRelease(struct a2dp_conn *c) __asm__("FUN_0820346c");
-int a2dp_connReject(struct a2dp_conn *c) __asm__("FUN_08203520");
+extern const char str_empty[] __asm__("d_08385d6a+6");
+
+struct a2dp_sconn *a2dp_findByAddr(const char *key, void *list) __asm__("FUN_081d8508");
+int btaudio_decodeHex(const char *str, void **out, int *outLen) __asm__("FUN_08205228");
+int a2dp_connConnect(struct a2dp_conn *c, const char *addr, const char *name) __asm__("FUN_08202e44");
+int a2dp_connAbort(struct a2dp_conn *c) __asm__("FUN_08202d8c");
+int a2dp_connDiscover(struct a2dp_conn *c) __asm__("FUN_08202de8");
+int a2dp_connSendMsg(struct a2dp_conn *c, void *p, int b) __asm__("FUN_08202ef4");
+int a2dp_connMediaMsg(struct a2dp_conn *c, void *p, int b) __asm__("FUN_08202f7c");
+int a2dp_connMediaAbort(struct a2dp_conn *c) __asm__("FUN_08203008");
+int a2dp_connMediaDiscover(struct a2dp_conn *c) __asm__("FUN_08203064");
+int a2dp_connStart(struct a2dp_conn *c) __asm__("FUN_082030c4");
+int a2dp_connStartAccept(struct a2dp_conn *c, const char *name) __asm__("FUN_08203124");
+int a2dp_connStartReject(struct a2dp_conn *c) __asm__("FUN_0820319c");
+int a2dp_connSuspend(struct a2dp_conn *c) __asm__("FUN_08203200");
+int a2dp_connDisconnect(struct a2dp_conn *c) __asm__("FUN_08203258");
+int a2dp_connRelease(struct a2dp_conn *c) __asm__("FUN_082032b0");
+int a2dp_connReject(struct a2dp_conn *c) __asm__("FUN_08203364");
 
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
-int a2dp_streamWrite(struct bt_ioh *h, struct a2dp_wmsg *msg, int flags) __asm__("FUN_081d87b4");
+int a2dp_streamWrite(struct bt_ioh *h, struct a2dp_wmsg *msg, int flags) __asm__("FUN_081d85fc");
 
 static __inline__ int a2dp_writeAbortAddr(struct a2dp_ref *ref, struct a2dp_wmsg *msg)
 {
@@ -296,7 +298,7 @@ static __inline__ int a2dp_writeConnect(struct a2dp_wmsg *msg, struct a2dp_ref *
             ev.resp = msg->resp;
             ev.status = 1;
             ev.type = 4;
-            ev.str = "";
+            ev.str = str_empty;
             if (typeOk == 0)
                 ev.reason = 27;
             else if (seidOk == 0)

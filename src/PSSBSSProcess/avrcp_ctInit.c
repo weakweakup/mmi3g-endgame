@@ -9,25 +9,24 @@ struct avrcp_conn_item {
     int f32;
     int f36;
 };
-void *avrcp_ctCfg __asm__("d_083b8b78");
+
+extern int avrcp_ctActive __asm__("d_083b6cc4");
+extern void *avrcpconf_current __asm__("d_083b6cd8");
+extern int avrcp_count[2] __asm__("d_083b6cc8");
+extern void *avrcp_ctCfg __asm__("d_083b8b78");
 extern void *avrcp_ctList __asm__("d_083b8b80");
 extern struct a2dp_slot *avrcp_ctStreams __asm__("d_083b8b88");
 
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
-int avrcp_connCreate(int *handle, void (*cb)(void *ev), void *ctx) __asm__("FUN_082097ec");
-void avrcp_connEvent(void *ev) __asm__("FUN_081dc940");
-int avrcp_connRegister(int handle, int type) __asm__("FUN_08209948");
-int StarRec_LL_addLast(void *list, void *item) __asm__("StarRec_LL_addLast");
+extern const char grp_avrcp[] __asm__("s_08386188");
+extern const char key_ctCount[] __asm__("s_08386194");
 
-int avrcp_ctInit(void *cfg) __asm__("FUN_081daffc");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
+int avrcp_connCreate(int *handle, void (*cb)(void *ev), void *ctx) __asm__("FUN_08209630");
+void avrcp_connEvent(void *ev) __asm__("FUN_081dc788");
+int avrcp_connRegister(int handle, int type) __asm__("FUN_0820978c");
+int StarRec_LL_addLast(void *list, void *item) __asm__("FUN_080481a4");
 
-int avrcp_ctActive __asm__("d_083b6cc4") = 0;
-
-int avrcp_count[2] __asm__("d_083b6cc8") = {
-    -1, -1
-};
-
-void *avrcpconf_current __asm__("d_083b6cd8") = 0;
+int avrcp_ctInit(void *cfg) __asm__("FUN_081dae44");
 
 int avrcp_ctInit(void *cfg)
 {
@@ -37,8 +36,7 @@ int avrcp_ctInit(void *cfg)
 
     if (avrcp_ctActive != 1) {
         if (avrcpconf_current != 0) {
-            if (ConfigMgr_GetValueIntegerElemDef(avrcpconf_current, "BSS_AVRCP", "MaxTargetConnections", 0, 0, 4, 0,
-                &avrcp_count[0]) == 0
+            if (ConfigMgr_GetValueIntegerElemDef(avrcpconf_current, grp_avrcp, key_ctCount, 0, 0, 4, 0, &avrcp_count[0]) == 0
                 && avrcp_count[0] > 0) {
                 if (cfg == 0) {
                     ret = 3;

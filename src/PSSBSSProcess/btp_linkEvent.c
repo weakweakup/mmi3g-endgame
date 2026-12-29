@@ -2,10 +2,10 @@
 #include "btpool.h"
 #include "obexlink.h"
 
-int bt_os_memeq(const void *a, unsigned short alen, const void *b, unsigned short blen) __asm__("FUN_081d5c4c");
-int btp_svcStart(struct btp_dev *d, unsigned char w, unsigned char a) __asm__("FUN_082147ec");
-void btp_svcDone(struct btp_dev *d) __asm__("FUN_08214c5c");
-void btp_linkEvent(void *l, unsigned char ev, int err) __asm__("FUN_08215370");
+int bt_os_memeq(const void *a, unsigned short alen, const void *b, unsigned short blen) __asm__("FUN_081d5a94");
+int btp_svcStart(struct btp_dev *d, unsigned char w, unsigned char a) __asm__("FUN_08214630");
+void btp_svcDone(struct btp_dev *d) __asm__("FUN_08214aa0");
+void btp_linkEvent(void *l, unsigned char ev, int err) __asm__("FUN_082151b4");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 
 int a2dp_linkError = 0;

@@ -36,20 +36,20 @@ struct vstate {
     float rate;
 };
 
-void nedl_reset_a(void *p, int v) __asm__("FUN_080a0b20");
-int nv_vip_reconfigure(void *self) __asm__("FUN_0809c9c0");
-int nv_set_display_mode(void *self) __asm__("FUN_0809cb60");
+void nedl_reset_a(void *p, int v) __asm__("FUN_080a0f00");
+int nv_vip_reconfigure(void *self) __asm__("FUN_0809cda0");
+int nv_set_display_mode(void *self) __asm__("FUN_0809cf40");
 
-int nedl_cmd_set_video_mode(void *self, struct nedl_msg *m) __asm__("FUN_0809c0e0");
+int nedl_cmd_set_video_mode(void *self, struct nedl_msg *m) __asm__("FUN_0809c4c0");
 int aa_vmode_w(int w, int h);
 int aa_vip_stale(int w);
 int nedl_cmd_nop_c260(void *self, struct nedl_msg *m) __asm__("FUN_0809c260");
 int nedl_cmd_nop_c280(void *self, struct nedl_msg *m) __asm__("FUN_0809c280");
 int nedl_cmd_nop_c2a0(void *self, struct nedl_msg *m) __asm__("FUN_0809c2a0");
 int nedl_cmd_nop_c2c0(void *self, struct nedl_msg *m) __asm__("FUN_0809c2c0");
-int nedl_cmd_set_4f0(void *self, struct nedl_msg *m) __asm__("FUN_0809c2e0");
-int nedl_cmd_nop_c300(void *self, struct nedl_msg *m) __asm__("FUN_0809c300");
-int nedl_cmd_set_30c(void *self, struct nedl_msg *m) __asm__("FUN_0809c320");
+int nedl_cmd_set_4f0(void *self, struct nedl_msg *m) __asm__("FUN_0809c6c0");
+int nedl_cmd_nop_c300(void *self, struct nedl_msg *m) __asm__("FUN_0809c6e0");
+int nedl_cmd_set_30c(void *self, struct nedl_msg *m) __asm__("FUN_0809c700");
 
 #define F(s, o) (*(int *)((char *)(s) + (o)))
 

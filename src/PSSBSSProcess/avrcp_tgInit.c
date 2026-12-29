@@ -9,21 +9,24 @@ struct avrcp_conn_item {
     int f32;
     int f36;
 };
+
+extern int avrcp_tgActive __asm__("d_083b6cc0");
 extern void *avrcpconf_current __asm__("d_083b6cd8");
 extern int avrcp_count[2] __asm__("d_083b6cc8");
-void *avrcp_tgCfg __asm__("d_083b8b7c");
+extern void *avrcp_tgCfg __asm__("d_083b8b7c");
 extern void *avrcp_tgList __asm__("d_083b8b84");
 extern struct a2dp_slot *avrcp_tgStreams __asm__("d_083b8b8c");
 
-void *internStarRec_PAL_malloc(unsigned int n) __asm__("internStarRec_PAL_malloc");
-int avrcp_connCreate(int *handle, void (*cb)(void *ev), void *ctx) __asm__("FUN_082097ec");
-void avrcp_connEvent(void *ev) __asm__("FUN_081dc940");
-int avrcp_connRegister(int handle, int type) __asm__("FUN_08209948");
-int StarRec_LL_addLast(void *list, void *item) __asm__("StarRec_LL_addLast");
+extern const char grp_avrcp[] __asm__("s_08386188");
+extern const char key_tgCount[] __asm__("s_083861ac");
 
-int avrcp_tgInit(void *cfg) __asm__("FUN_081db12c");
+void *internStarRec_PAL_malloc(unsigned int n) __asm__("FUN_08047b68");
+int avrcp_connCreate(int *handle, void (*cb)(void *ev), void *ctx) __asm__("FUN_08209630");
+void avrcp_connEvent(void *ev) __asm__("FUN_081dc788");
+int avrcp_connRegister(int handle, int type) __asm__("FUN_0820978c");
+int StarRec_LL_addLast(void *list, void *item) __asm__("FUN_080481a4");
 
-int avrcp_tgActive __asm__("d_083b6cc0") = 0;
+int avrcp_tgInit(void *cfg) __asm__("FUN_081daf74");
 
 int avrcp_tgInit(void *cfg)
 {
@@ -33,8 +36,7 @@ int avrcp_tgInit(void *cfg)
 
     if (avrcp_tgActive != 1) {
         if (avrcpconf_current != 0) {
-            if (ConfigMgr_GetValueIntegerElemDef(avrcpconf_current, "BSS_AVRCP", "MaxControllerConnections", 0, 0, 4, 0,
-                &avrcp_count[1]) == 0
+            if (ConfigMgr_GetValueIntegerElemDef(avrcpconf_current, grp_avrcp, key_tgCount, 0, 0, 4, 0, &avrcp_count[1]) == 0
                 && avrcp_count[1] > 0) {
                 if (cfg == 0) {
                     ret = 3;

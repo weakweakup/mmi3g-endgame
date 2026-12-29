@@ -21,12 +21,12 @@ struct avctp_cev {
 
 extern const unsigned char avctp_btsig[3] __asm__("d_08390c4c");
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
-unsigned short bt_getBE16(unsigned char *p) __asm__("FUN_081ea024");
-unsigned int bt_getBE32(unsigned char *p) __asm__("FUN_081ea03e");
-void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081ea0d2");
-void bt_putBE32(unsigned char *p, unsigned v) __asm__("FUN_081ea0ec");
-int avctp_vendor(struct avctp *c, struct avctp_req *r, unsigned char pdu, unsigned char arg, unsigned char type) __asm__("FUN_0821ff54");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
+unsigned short bt_getBE16(unsigned char *p) __asm__("FUN_081e9e6c");
+unsigned int bt_getBE32(unsigned char *p) __asm__("FUN_081e9e86");
+void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081e9f1a");
+void bt_putBE32(unsigned char *p, unsigned v) __asm__("FUN_081e9f34");
+int avctp_vendor(struct avctp *c, struct avctp_req *r, unsigned char pdu, unsigned char arg, unsigned char type) __asm__("FUN_0821fd98");
 int a2dp_absvol_register(struct avctp *c, unsigned char label);
 int a2dp_absvol_set(int v);
 
@@ -536,7 +536,7 @@ static __inline__ int avctp_cmdNotify(struct avctp *c, struct avctp_req *q)
     return avctp_vendor(c, &c->rsp, rcode, err, c->label);
 }
 
-int avctp_vendorCmd(struct avctp *c, unsigned char ctype) __asm__("FUN_08220100");
+int avctp_vendorCmd(struct avctp *c, unsigned char ctype) __asm__("FUN_0821ff44");
 
 int avctp_vendorCmd(struct avctp *c, unsigned char ctype)
 {

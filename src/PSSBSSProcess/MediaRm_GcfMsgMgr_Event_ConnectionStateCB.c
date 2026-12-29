@@ -25,20 +25,25 @@ struct MediaRm_evt {
     int f10;
 };
 
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
-void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
-int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffd38");
-int sMediaRm_Startup(struct MediaRm *m) __asm__("FUN_08230468");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
+void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
+int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffb7c");
+int sMediaRm_Startup(struct MediaRm *m) __asm__("FUN_082302ac");
 
+extern const char msg_connectionStateAborted[] __asm__("s_08399bb4");
+extern const char msg_mediaStateAborted[] __asm__("s_08399c10");
+extern const char msg_revision[] __asm__("s_08399c64");
+extern const char msg_startupAborted[] __asm__("s_08399c9c");
+extern const char msg_mediaCommandAborted[] __asm__("s_08399cf0");
 
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 void MediaRm_EndParked(void *dev);
 void MediaRm_SetEnded(void *dev, int ended);
-void MediaRm_GcfMsgMgr_Event_ConnectionStateCB(void *arg, int ok) __asm__("FUN_082300b0");
-void MediaRm_GcfMsgMgr_Event_MediaStateCB(void *arg, int ok) __asm__("FUN_08230120");
+void MediaRm_GcfMsgMgr_Event_ConnectionStateCB(void *arg, int ok) __asm__("FUN_0822fef4");
+void MediaRm_GcfMsgMgr_Event_MediaStateCB(void *arg, int ok) __asm__("FUN_0822ff64");
 void a2dp_absvol_stop(void);
-void MediaRm_GcfMsgMgr_Event_StartupCB(void *arg, int ok) __asm__("FUN_08230180");
-void MediaRm_GcfMsgMgr_Event_MediaCommandCB(void *arg, int ok) __asm__("FUN_082301e0");
+void MediaRm_GcfMsgMgr_Event_StartupCB(void *arg, int ok) __asm__("FUN_0822ffc4");
+void MediaRm_GcfMsgMgr_Event_MediaCommandCB(void *arg, int ok) __asm__("FUN_08230024");
 
 void MediaRm_GcfMsgMgr_Event_ConnectionStateCB(void *arg, int ok)
 {
@@ -68,8 +73,7 @@ void MediaRm_GcfMsgMgr_Event_ConnectionStateCB(void *arg, int ok)
             }
             MediaRm_ResMgr_StatusChange(evt->rm, up ? 1 | 16 : 1);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner,
-                "MediaRm_GcfMsgMgr_Event_ConnectionStateCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
+            CDispatcher_SendInfo2Router(evt->rm->owner, msg_connectionStateAborted);
     }
     internStarRec_PAL_free(evt);
 }
@@ -85,8 +89,7 @@ void MediaRm_GcfMsgMgr_Event_MediaStateCB(void *arg, int ok)
             evt->rm->connectionState = evt->f4;
             MediaRm_ResMgr_StatusChange(evt->rm, 2);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner,
-                "MediaRm_GcfMsgMgr_Event_MediaStateCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
+            CDispatcher_SendInfo2Router(evt->rm->owner, msg_mediaStateAborted);
     }
     internStarRec_PAL_free(evt);
 }
@@ -99,11 +102,10 @@ void MediaRm_GcfMsgMgr_Event_StartupCB(void *arg, int ok)
         return;
     if (evt->rm != 0) {
         if (ok == 1) {
-            CDispatcher_SendInfo2Router(evt->rm->owner, "MediaRm service component, revision=2, date=2008-01-07");
+            CDispatcher_SendInfo2Router(evt->rm->owner, msg_revision);
             sMediaRm_Startup(evt->rm);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner,
-                "MediaRm_GcfMsgMgr_Event_StartupCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
+            CDispatcher_SendInfo2Router(evt->rm->owner, msg_startupAborted);
     }
     internStarRec_PAL_free(evt);
 }
@@ -119,8 +121,7 @@ void MediaRm_GcfMsgMgr_Event_MediaCommandCB(void *arg, int ok)
             evt->rm->mediaCommand = evt->f4;
             MediaRm_ResMgr_StatusChange(evt->rm, 8);
         } else
-            CDispatcher_SendInfo2Router(evt->rm->owner,
-                "MediaRm_GcfMsgMgr_Event_MediaCommandCB(), event BSS_EVENT_AVRCPKEYINDICATION aborted.");
+            CDispatcher_SendInfo2Router(evt->rm->owner, msg_mediaCommandAborted);
     }
     internStarRec_PAL_free(evt);
 }

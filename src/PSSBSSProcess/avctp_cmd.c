@@ -3,15 +3,15 @@
 
 extern const unsigned char avctp_btsig[3] __asm__("d_08390c4c");
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
-void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081ea0d2");
-int avct_send(struct avct_chan *c, struct avct_pkt *b) __asm__("FUN_0821b2cc");
-unsigned char avctp_allocLabel(struct avctp *c) __asm__("FUN_0821f7e4");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
+void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081e9f1a");
+int avct_send(struct avct_chan *c, struct avct_pkt *b) __asm__("FUN_0821b110");
+unsigned char avctp_allocLabel(struct avctp *c) __asm__("FUN_0821f628");
 unsigned char *avctp_txBuf(struct avctp *c, int rsp);
 
-int avctp_cmd(struct avctp *c, struct avctp_req *r) __asm__("FUN_082216f8");
-int avctp_abortContinue(struct avctp *c, unsigned char pdu) __asm__("FUN_0822183c");
-int avctp_continue(struct avctp *c, unsigned char pdu) __asm__("FUN_08221878");
+int avctp_cmd(struct avctp *c, struct avctp_req *r) __asm__("FUN_0822153c");
+int avctp_abortContinue(struct avctp *c, unsigned char pdu) __asm__("FUN_08221680");
+int avctp_continue(struct avctp *c, unsigned char pdu) __asm__("FUN_082216bc");
 
 int avctp_cmd(struct avctp *c, struct avctp_req *r)
 {

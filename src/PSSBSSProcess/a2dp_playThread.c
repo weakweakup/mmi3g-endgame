@@ -1,25 +1,25 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpconn.h"
 
-struct a2dp_buf *a2dp_q3Get(struct a2dp_conn *c, int wait) __asm__("FUN_082073e0");
-struct a2dp_buf *a2dp_q4Get(struct a2dp_conn *c, int wait) __asm__("FUN_08207958");
-void a2dp_q2Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082072e8");
-void a2dp_q4Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08207030");
-void a2dp_q5Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08207ab4");
-void a2dp_q5Recycle(void *c, void *on) __asm__("FUN_0820726c");
-void a2dp_q5RecycleWait(void *c, void *on) __asm__("FUN_082072ac");
-int a2dp_rateAdjust(struct a2dp_conn *c) __asm__("FUN_082055b8");
-int a2dp_resample(struct a2dp_conn *c, struct a2dp_buf *in, struct a2dp_buf *out) __asm__("FUN_082056fc");
-int MediaRm_RingPush(void *r, void *data, unsigned int len, void (*cb)(void *arg, void *data), void *arg) __asm__("FUN_0822f8b4");
-int StarRec_PAL_AudioOut_Write(void *h, void *data, unsigned int n, void (*cb)(void *arg, void *data), void *arg) __asm__("StarRec_PAL_AudioOut_Write");
-void *StarRec_SRC_AddrOfMedFilterIIR2ParamSet(void) __asm__("StarRec_SRC_AddrOfMedFilterIIR2ParamSet");
-int StarRec_SRC_Write_open(void **h, struct a2dp_srcParams *p) __asm__("StarRec_SRC_Write_open");
-int StarRec_SRC_Write_close(void **h) __asm__("StarRec_SRC_Write_close");
-void StarRec_PAL_msleep(unsigned int ms) __asm__("StarRec_PAL_msleep");
+struct a2dp_buf *a2dp_q3Get(struct a2dp_conn *c, int wait) __asm__("FUN_08207224");
+struct a2dp_buf *a2dp_q4Get(struct a2dp_conn *c, int wait) __asm__("FUN_0820779c");
+void a2dp_q2Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_0820712c");
+void a2dp_q4Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_08206e74");
+void a2dp_q5Put(struct a2dp_conn *c, struct a2dp_buf *buf) __asm__("FUN_082078f8");
+void a2dp_q5Recycle(void *c, void *on) __asm__("FUN_082070b0");
+void a2dp_q5RecycleWait(void *c, void *on) __asm__("FUN_082070f0");
+int a2dp_rateAdjust(struct a2dp_conn *c) __asm__("FUN_082053fc");
+int a2dp_resample(struct a2dp_conn *c, struct a2dp_buf *in, struct a2dp_buf *out) __asm__("FUN_08205540");
+int MediaRm_RingPush(void *r, void *data, unsigned int len, void (*cb)(void *arg, void *data), void *arg) __asm__("FUN_0822f6f8");
+int StarRec_PAL_AudioOut_Write(void *h, void *data, unsigned int n, void (*cb)(void *arg, void *data), void *arg) __asm__("FUN_08048dc8");
+void *StarRec_SRC_AddrOfMedFilterIIR2ParamSet(void) __asm__("FUN_08046f0c");
+int StarRec_SRC_Write_open(void **h, struct a2dp_srcParams *p) __asm__("FUN_08046f28");
+int StarRec_SRC_Write_close(void **h) __asm__("FUN_080489d8");
+void StarRec_PAL_msleep(unsigned int ms) __asm__("FUN_08046b70");
 
 void a2dp_dbg_stack(void *ring, int kind, unsigned int n);
 
-int a2dp_playThread(struct a2dp_conn *c) __asm__("FUN_08207ba4");
+int a2dp_playThread(struct a2dp_conn *c) __asm__("FUN_082079e8");
 
 int a2dp_playThread(struct a2dp_conn *c)
 {

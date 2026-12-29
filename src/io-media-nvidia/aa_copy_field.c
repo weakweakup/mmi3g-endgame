@@ -26,11 +26,11 @@ extern int aa_vfshift;
 extern struct VidSrc *aa_vprev_src;
 extern unsigned aa_vprev_off;
 
-void pb_make_room(struct Pb *pb, int n) __asm__("FUN_081518e0");
+void pb_make_room(struct Pb *pb, int n) __asm__("FUN_08151cc0");
 void nv_gr_copy_rect(struct Pb *pb, unsigned src, unsigned short w, unsigned dst_handle, unsigned dst,
-                     unsigned short pitch, unsigned short x, unsigned short h) __asm__("FUN_08155400");
+                     unsigned short pitch, unsigned short x, unsigned short h) __asm__("FUN_081557e0");
 void nv_gr_copy_field(struct Pb *pb, struct VidSrc *src, unsigned short w, struct VidSurf *s, unsigned short x,
-                      unsigned short h, unsigned char interlaced) __asm__("FUN_08154c80");
+                      unsigned short h, unsigned char interlaced) __asm__("FUN_08155060");
 
 void nv_gr_copy_field(struct Pb *pb, struct VidSrc *src, unsigned short w, struct VidSurf *s, unsigned short x,
                       unsigned short h, unsigned char interlaced)
