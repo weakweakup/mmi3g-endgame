@@ -2,20 +2,20 @@
 #include "mediarm_io.h"
 #include "mediarm_ext.h"
 
-int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("FUN_08049110");
-int resmgr_msgwrite(struct resmgr_context *ctp, const void *msg, int size, int offset) __asm__("FUN_08048b0c");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("FUN_08048e38");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int sprintf(char *buf, const char *fmt, ...) __asm__("FUN_08048658");
-int time(int *t) __asm__("FUN_08048310");
-int open(const char *path, int flags, ...) __asm__("FUN_08048f50");
-int write(int fd, const void *buf, int n) __asm__("FUN_08047858");
-int close(int fd) __asm__("FUN_08049228");
-long lseek(int fd, long off, int whence) __asm__("FUN_08047484");
+int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("MsgReply");
+int resmgr_msgwrite(struct resmgr_context *ctp, const void *msg, int size, int offset) __asm__("resmgr_msgwrite");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+void *StarRec_PAL_memcpy(void *d, const void *s, int n) __asm__("StarRec_PAL_memcpy");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int sprintf(char *buf, const char *fmt, ...) __asm__("sprintf");
+int time(int *t) __asm__("time");
+int open(const char *path, int flags, ...) __asm__("open");
+int write(int fd, const void *buf, int n) __asm__("write");
+int close(int fd) __asm__("close");
+long lseek(int fd, long off, int whence) __asm__("lseek");
 
-void MediaRm_ReplyPending(struct MediaRm_dev *dev) __asm__("FUN_081feb50");
+void MediaRm_ReplyPending(struct MediaRm_dev *dev) __asm__("FUN_081fed0c");
 
 struct a2dp_ring {
     char pad0[0x18];

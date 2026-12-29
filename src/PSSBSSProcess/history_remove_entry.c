@@ -4,7 +4,9 @@
 void a2dp_dbg_hist(const char *addr, const char *service, int exact, unsigned removed);
 unsigned history_remove_device(const char *addr);
 
-int history_remove_entry(const char *addr, const char *service) __asm__("FUN_081e0f44");
+int history_remove_entry(const char *addr, const char *service) __asm__("FUN_081e10fc");
+
+struct hist_entry hist_entries[320] __asm__("d_083bcc74");
 
 unsigned history_remove_device(const char *addr)
 {

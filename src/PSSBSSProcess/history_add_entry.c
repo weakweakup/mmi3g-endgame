@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "hist.h"
 
-int history_add_entry(const char *addr, const char *service) __asm__("FUN_081e0e58");
+int history_add_entry(const char *addr, const char *service) __asm__("FUN_081e1010");
 
 int history_add_entry(const char *addr, const char *service)
 {

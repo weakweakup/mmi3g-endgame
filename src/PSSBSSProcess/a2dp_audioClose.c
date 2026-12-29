@@ -1,21 +1,21 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpconn.h"
 
-int btp_status(struct a2dp_conn *c) __asm__("FUN_082141ac");
-int StarRec_PAL_AudioOut_Stop(void *h) __asm__("FUN_08046898");
-int StarRec_PAL_AudioOut_Close(void **h) __asm__("FUN_08046d30");
-int StarRec_PAL_AudioIn_Stop(void *h) __asm__("FUN_08047f3c");
-int StarRec_PAL_AudioIn_Close(void **h) __asm__("FUN_08046aac");
-int MediaRm_RingFlush(void *r) __asm__("FUN_0822f90c");
-int MediaRm_RingClose(void **pr) __asm__("FUN_0822f998");
-int MediaRm_PcmStop(void *p) __asm__("FUN_0822fce0");
-int MediaRm_PcmClose(void **pp) __asm__("FUN_0822fe0c");
-int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("FUN_080472fc");
-int StarRec_PAL_ThreadDeInit(void **t) __asm__("FUN_08046a58");
-int StarRec_SRC_Write_close(void **h) __asm__("FUN_080489d8");
-void a2dp_connData(struct a2dp_conn *c, void *arg) __asm__("FUN_082034c4");
-int a2dp_bufFlush(struct a2dp_conn *c) __asm__("FUN_08207380");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
+int btp_status(struct a2dp_conn *c) __asm__("FUN_08214368");
+int StarRec_PAL_AudioOut_Stop(void *h) __asm__("StarRec_PAL_AudioOut_Abort");
+int StarRec_PAL_AudioOut_Close(void **h) __asm__("StarRec_PAL_AudioOut_Close");
+int StarRec_PAL_AudioIn_Stop(void *h) __asm__("StarRec_PAL_AudioIn_Stop");
+int StarRec_PAL_AudioIn_Close(void **h) __asm__("StarRec_PAL_AudioIn_Close");
+int MediaRm_RingFlush(void *r) __asm__("FUN_0822fac8");
+int MediaRm_RingClose(void **pr) __asm__("FUN_0822fb54");
+int MediaRm_PcmStop(void *p) __asm__("FUN_0822fe9c");
+int MediaRm_PcmClose(void **pp) __asm__("FUN_0822ffc8");
+int StarRec_PAL_ThreadWait(void *thread, void **ret) __asm__("StarRec_PAL_ThreadWait");
+int StarRec_PAL_ThreadDeInit(void **t) __asm__("StarRec_PAL_ThreadDeInit");
+int StarRec_SRC_Write_close(void **h) __asm__("StarRec_SRC_Write_close");
+void a2dp_connData(struct a2dp_conn *c, void *arg) __asm__("FUN_08203680");
+int a2dp_bufFlush(struct a2dp_conn *c) __asm__("FUN_0820753c");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
 
 #define A2DP_TRACE(c) while (0)
 
@@ -257,7 +257,7 @@ static inline unsigned char a2dp_pcmInClose(struct a2dp_conn *c)
     return ret;
 }
 
-int a2dp_audioClose(struct a2dp_conn *c) __asm__("FUN_082073fc");
+int a2dp_audioClose(struct a2dp_conn *c) __asm__("FUN_082075b8");
 
 int a2dp_audioClose(struct a2dp_conn *c)
 {

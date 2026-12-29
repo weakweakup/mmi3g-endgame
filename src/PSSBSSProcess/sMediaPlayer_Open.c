@@ -27,19 +27,13 @@ struct MediaPlayer_scData {
     int f94;
 };
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("FUN_08047174");
-int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp) __asm__("FUN_0822ee98");
-int sMediaPlayer_SendConnectionState(struct MediaPlayer *mp) __asm__("FUN_0822f0c8");
-int sMediaPlayer_SendMediaState(struct MediaPlayer *mp) __asm__("FUN_0822f248");
-int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int update) __asm__("FUN_0822e1b0");
-
-extern const char msg_invalidSCData[] __asm__("s_08397e10");
-extern const char msg_alreadyConnected[] __asm__("s_08397e44");
-extern const char msg_notConnected[] __asm__("s_08397e7c");
-extern const char msg_setEventDestFailed[] __asm__("s_08397eb0");
-extern const char msg_invalidState[] __asm__("s_08397ef8");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned n) __asm__("StarRec_PAL_memset");
+int MediaPlayer_BssAvrcpSetEventDestination_Call(struct MediaPlayer *mp) __asm__("FUN_0822f054");
+int sMediaPlayer_SendConnectionState(struct MediaPlayer *mp) __asm__("FUN_0822f284");
+int sMediaPlayer_SendMediaState(struct MediaPlayer *mp) __asm__("FUN_0822f404");
+int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int update) __asm__("FUN_0822e36c");
 
 int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int update)
 {
@@ -50,7 +44,7 @@ int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int
     if (mp == 0)
         ;
     else if (sc == 0)
-        CDispatcher_SendError2Router(mp->owner, msg_invalidSCData);
+        CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_Open(), invalid parameter \"pSCData\".");
     else while (state != 0) {
         switch (state) {
         case 1:
@@ -62,7 +56,7 @@ int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int
             break;
         case 2:
             if (mp->connected == 1) {
-                CDispatcher_SendError2Router(mp->owner, msg_alreadyConnected);
+                CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_Open(), Media instance already connected");
                 ret = 3;
                 state = 0;
             } else {
@@ -80,7 +74,7 @@ int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int
             break;
         case 3:
             if (mp->connected != 1) {
-                CDispatcher_SendError2Router(mp->owner, msg_notConnected);
+                CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_Open(), Media instance not connected");
                 ret = 3;
                 state = 0;
             } else {
@@ -101,7 +95,8 @@ int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int
             else if (MediaPlayer_BssAvrcpSetEventDestination_Call(mp) == 0)
                 state = 5;
             else {
-                CDispatcher_SendError2Router(mp->owner, msg_setEventDestFailed);
+                CDispatcher_SendError2Router(mp->owner,
+                    "sMediaPlayer_Open(), MediaPlayer_AvrcpSetEventDestination_Call() failed");
                 ret = 5;
                 state = 0;
             }
@@ -129,7 +124,7 @@ int sMediaPlayer_Open(struct MediaPlayer *mp, struct MediaPlayer_scData *sc, int
             state = 0;
             break;
         default:
-            CDispatcher_SendError2Router(mp->owner, msg_invalidState);
+            CDispatcher_SendError2Router(mp->owner, "sMediaPlayer_Open(), invalid state.");
             state = 0;
             break;
         }

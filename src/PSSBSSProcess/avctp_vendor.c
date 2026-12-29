@@ -3,12 +3,12 @@
 
 extern const unsigned char avctp_btsig[3] __asm__("d_08390c4c");
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
-void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081e9f1a");
-int avct_send2(struct avct_chan *c, struct avct_pkt *b) __asm__("FUN_0821b18c");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
+void bt_putBE16(unsigned char *p, unsigned short v) __asm__("FUN_081ea0d2");
+int avct_send2(struct avct_chan *c, struct avct_pkt *b) __asm__("FUN_0821b348");
 unsigned char *avctp_txBuf(struct avctp *c, int rsp);
 
-int avctp_vendor(struct avctp *c, struct avctp_req *r, unsigned char pdu, unsigned char arg, unsigned char type) __asm__("FUN_0821fd98");
+int avctp_vendor(struct avctp *c, struct avctp_req *r, unsigned char pdu, unsigned char arg, unsigned char type) __asm__("FUN_0821ff54");
 
 int avctp_vendor(struct avctp *c, struct avctp_req *r, unsigned char pdu, unsigned char arg, unsigned char type)
 {

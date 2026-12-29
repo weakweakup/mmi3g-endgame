@@ -17,14 +17,14 @@ struct ctp_info {
     int coid;
 };
 
-void iofunc_notify_remove(struct resmgr_context *ctp, void *nop) __asm__("FUN_08047f90");
-int iofunc_close_ocb_default(struct resmgr_context *ctp, void *reserved, struct MediaRm_ocb *ocb) __asm__("FUN_08048578");
-int MsgError(int rcvid, int err) __asm__("FUN_080478ac");
-int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("FUN_08049110");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
+void iofunc_notify_remove(struct resmgr_context *ctp, void *nop) __asm__("iofunc_notify_remove");
+int iofunc_close_ocb_default(struct resmgr_context *ctp, void *reserved, struct MediaRm_ocb *ocb) __asm__("iofunc_close_ocb_default");
+int MsgError(int rcvid, int err) __asm__("MsgError");
+int MsgReply(int rcvid, int status, const void *msg, int size) __asm__("MsgReply");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
 
-int MediaRm_io_close_ocb(struct resmgr_context *ctp, void *reserved, struct MediaRm_ocb *ocb) __asm__("FUN_081ff6d8");
+int MediaRm_io_close_ocb(struct resmgr_context *ctp, void *reserved, struct MediaRm_ocb *ocb) __asm__("FUN_081ff894");
 void a2dp_absvol_car(void *mgr, unsigned int dcmd);
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 void a2dp_dbg_eof(struct MediaRm_dev *dev, int parked, int pid, int tid);

@@ -7,27 +7,27 @@ struct btp_cap {
     unsigned short id;
 };
 
-void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5a80");
-int obex_linkAdd(void *l, void (*cb)(void *l, unsigned char ev, int arg)) __asm__("FUN_081e7924");
-int obex_linkOpen(void *l, const unsigned char *addr) __asm__("FUN_081e7a50");
-void btp_linkEvent(void *l, unsigned char ev, int err) __asm__("FUN_082151b4");
-int avdt_accept(struct avdt_conn *c, int ok) __asm__("FUN_0821bedc");
-int bt_linkStop(void *l) __asm__("FUN_081e7bc8");
-int bt_linkFree(void *l) __asm__("FUN_081e7a00");
-int obex_linkWake(void *l) __asm__("FUN_081e7f50");
-int obex_linkStopTimer(void *l) __asm__("FUN_081e79a8");
-int btp_devConnect(void *sub) __asm__("FUN_0821c17c");
-int btp_devStart(void *sub, void (*cb)()) __asm__("FUN_0821bd98");
-void btp_devDone(struct btp_dev *d) __asm__("FUN_08214aa0");
-int btp_sendNext(struct btp_conn *c) __asm__("FUN_08214b98");
-void btp_notify(struct btp_conn *c, void *e) __asm__("FUN_08214980");
-int btp_subState(struct btp_sub *s) __asm__("FUN_0821c8b4");
-int btp_subRelease(struct btp_sub *s) __asm__("FUN_0821c49c");
-void btp_flush(struct btp_conn *c) __asm__("FUN_0821492c");
-unsigned short bt_linkMtu(unsigned short h) __asm__("FUN_08227804");
-int btp_txStart(struct btp_conn *c, struct btp_pkt *p) __asm__("FUN_082142d4");
+void bt_memcpy(void *d, const void *s, int n) __asm__("FUN_081d5c38");
+int obex_linkAdd(void *l, void (*cb)(void *l, unsigned char ev, int arg)) __asm__("FUN_081e7adc");
+int obex_linkOpen(void *l, const unsigned char *addr) __asm__("FUN_081e7c08");
+void btp_linkEvent(void *l, unsigned char ev, int err) __asm__("FUN_08215370");
+int avdt_accept(struct avdt_conn *c, int ok) __asm__("FUN_0821c098");
+int bt_linkStop(void *l) __asm__("FUN_081e7d80");
+int bt_linkFree(void *l) __asm__("FUN_081e7bb8");
+int obex_linkWake(void *l) __asm__("FUN_081e8108");
+int obex_linkStopTimer(void *l) __asm__("FUN_081e7b60");
+int btp_devConnect(void *sub) __asm__("FUN_0821c338");
+int btp_devStart(void *sub, void (*cb)()) __asm__("FUN_0821bf54");
+void btp_devDone(struct btp_dev *d) __asm__("FUN_08214c5c");
+int btp_sendNext(struct btp_conn *c) __asm__("FUN_08214d54");
+void btp_notify(struct btp_conn *c, void *e) __asm__("FUN_08214b3c");
+int btp_subState(struct btp_sub *s) __asm__("FUN_0821ca70");
+int btp_subRelease(struct btp_sub *s) __asm__("FUN_0821c658");
+void btp_flush(struct btp_conn *c) __asm__("FUN_08214ae8");
+unsigned short bt_linkMtu(unsigned short h) __asm__("FUN_082279c0");
+int btp_txStart(struct btp_conn *c, struct btp_pkt *p) __asm__("FUN_08214490");
 
-void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e) __asm__("FUN_08214c30");
+void btp_devEvent(struct avdt_conn *ac, struct avdt_cev *e) __asm__("FUN_08214dec");
 
 static __inline__ void btp_txDone(struct btp_conn *c, struct avdt_cev *e, struct btp_msg *m)
 {

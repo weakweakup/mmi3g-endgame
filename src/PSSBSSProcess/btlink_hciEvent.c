@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btlink.h"
 
-void btlink_hciEvent(struct btlink_hci_event *ev) __asm__("FUN_081d4ebc");
+void btlink_hciEvent(struct btlink_hci_event *ev) __asm__("FUN_081d5074");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 int sppch_inuse(unsigned char idx);
 

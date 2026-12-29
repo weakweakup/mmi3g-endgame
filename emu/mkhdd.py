@@ -91,8 +91,10 @@ def first_boot(cmd, flash, disk):
 
 
 def format_partitions(qemu, ifs, flash, path):
-    first_boot([qemu, "-M", "mmi3g", "-kernel", ifs,
+    secsi = os.path.splitext(flash)[0] + ".secsi"
+    first_boot([qemu, "-M", "mmi3g",
                 "-drive", f"if=pflash,format=raw,file={flash}",
+                "-global", f"mmi3g-pflash.secsi={secsi}",
                 "-drive", f"if=ide,bus=1,unit=1,format=raw,file={path}",
                 "-display", "none", "-monitor", "none", "-serial", "null", "-serial", "stdio",
                 "-icount", "shift=2,sleep=on"], flash, True)

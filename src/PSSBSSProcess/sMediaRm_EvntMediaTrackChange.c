@@ -10,13 +10,10 @@ struct MediaRm {
 
 #include "mediarm_ext.h"
 
-int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("FUN_080477b0");
-int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffb7c");
+int CDispatcher_SendError2Router(void *owner, const char *msg) __asm__("CDispatcher_SendError2Router");
+int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffd38");
 
-extern const char msg_noEvnt[] __asm__("s_0838f0c8");
-extern const char msg_statusFailed[] __asm__("s_0838f110");
-
-int sMediaRm_EvntMediaTrackChange(struct MediaRm *m, void *ev) __asm__("FUN_08200320");
+int sMediaRm_EvntMediaTrackChange(struct MediaRm *m, void *ev) __asm__("FUN_082004dc");
 
 int sMediaRm_EvntMediaTrackChange(struct MediaRm *m, void *ev)
 {
@@ -27,7 +24,8 @@ int sMediaRm_EvntMediaTrackChange(struct MediaRm *m, void *ev)
         ret = 1;
     else if (ev == 0) {
         ret = 1;
-        CDispatcher_SendError2Router(m->owner, msg_noEvnt);
+        CDispatcher_SendError2Router(m->owner,
+            "sMediaRm_EvntMediaTrackChange(), invalid parameter \"pEvntGCFStruct\".");
     } else {
         m->valid = 0;
         m->position = 0;
@@ -38,7 +36,8 @@ int sMediaRm_EvntMediaTrackChange(struct MediaRm *m, void *ev)
         }
         if (MediaRm_ResMgr_StatusChange(m, 16) != 0) {
             ret = 1;
-            CDispatcher_SendError2Router(m->owner, msg_statusFailed);
+            CDispatcher_SendError2Router(m->owner,
+                "sMediaRm_EvntMediaTrackChange(), MediaRm_ResMgr_StatusChange failed.");
         }
     }
     return ret;

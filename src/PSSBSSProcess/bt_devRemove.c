@@ -1,11 +1,11 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "btdev.h"
 
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("FUN_08049340");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void *StarRec_PAL_memmove(void *d, const void *s, int n) __asm__("StarRec_PAL_memmove");
 
 unsigned history_remove_device(const char *addr);
-int bt_devRemove(const char *addr) __asm__("FUN_081e14f0");
+int bt_devRemove(const char *addr) __asm__("FUN_081e16a8");
 
 int bt_devRemove(const char *addr)
 {

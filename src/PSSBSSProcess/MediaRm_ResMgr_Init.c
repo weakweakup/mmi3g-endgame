@@ -63,38 +63,36 @@ struct MediaRm_buf {
     int writer;
 };
 
-extern const char s_slash[] __asm__("s_0838e42c");
-
-void *memset(void *d, int c, unsigned int n) __asm__("FUN_08048230");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int StarRec_PAL_MutexInit(void **mutex) __asm__("FUN_08048380");
-int StarRec_PAL_SemaInit(void **sema, int value) __asm__("FUN_08047120");
-int StarRec_PAL_SemaWait(void *sema) __asm__("FUN_08047dd0");
-int StarRec_PAL_ThreadInit(void **t, const char *name, int prio) __asm__("FUN_08048770");
-int StarRec_PAL_ThreadCreate(void *t, void *(*fn)(void *), void *arg) __asm__("FUN_08048984");
-char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("FUN_080488c0");
-char *StarRec_PAL_strcat(char *d, const char *s) __asm__("FUN_080468b4");
-void *dispatch_create(void) __asm__("FUN_080487fc");
-void *dispatch_context_alloc(void *dpp) __asm__("FUN_08047f74");
-void iofunc_func_init(unsigned int nconnect, void *connect, unsigned int nio, void *io) __asm__("FUN_08048bec");
-void iofunc_attr_init(void *attr, unsigned int mode, void *dattr, void *info) __asm__("FUN_08046e64");
-int resmgr_attach(void *dpp, struct resmgr_attr *attr, const char *path, int type, unsigned int flags, void *connect, void *io, void *handle) __asm__("FUN_08047094");
-int MediaRm_RingCreate(void **out, int idx, void (*notify)(void *arg), void *arg) __asm__("FUN_0822f648");
-int MediaRm_RingCreateW(void **out, int idx) __asm__("FUN_0822fc00");
-void MediaRm_ReplyPending(void *dev) __asm__("FUN_081feb50");
-void *MediaRm_WriterThread(void *dev) __asm__("FUN_081fecd0");
-void *MediaRm_ResMgrThread(void *dev) __asm__("FUN_081fea60");
-int MediaRm_ResMgr_DeInit(struct MediaRm_buf *b) __asm__("FUN_081ff72c");
-int MediaRm_io_read() __asm__("FUN_081febf4");
-int MediaRm_io_write() __asm__("FUN_081fedf4");
-int MediaRm_io_devctl() __asm__("FUN_081feec4");
-int MediaRm_io_notify() __asm__("FUN_081ff638");
-int MediaRm_io_close_ocb() __asm__("FUN_081ff6d8");
+void *memset(void *d, int c, unsigned int n) __asm__("memset");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int StarRec_PAL_MutexInit(void **mutex) __asm__("StarRec_PAL_MutexInit");
+int StarRec_PAL_SemaInit(void **sema, int value) __asm__("StarRec_PAL_SemaInit");
+int StarRec_PAL_SemaWait(void *sema) __asm__("StarRec_PAL_SemaWait");
+int StarRec_PAL_ThreadInit(void **t, const char *name, int prio) __asm__("StarRec_PAL_ThreadInit");
+int StarRec_PAL_ThreadCreate(void *t, void *(*fn)(void *), void *arg) __asm__("StarRec_PAL_ThreadCreate");
+char *StarRec_PAL_strcpy(char *d, const char *s) __asm__("StarRec_PAL_strcpy");
+char *StarRec_PAL_strcat(char *d, const char *s) __asm__("StarRec_PAL_strcat");
+void *dispatch_create(void) __asm__("dispatch_create");
+void *dispatch_context_alloc(void *dpp) __asm__("dispatch_context_alloc");
+void iofunc_func_init(unsigned int nconnect, void *connect, unsigned int nio, void *io) __asm__("iofunc_func_init");
+void iofunc_attr_init(void *attr, unsigned int mode, void *dattr, void *info) __asm__("iofunc_attr_init");
+int resmgr_attach(void *dpp, struct resmgr_attr *attr, const char *path, int type, unsigned int flags, void *connect, void *io, void *handle) __asm__("resmgr_attach");
+int MediaRm_RingCreate(void **out, int idx, void (*notify)(void *arg), void *arg) __asm__("FUN_0822f804");
+int MediaRm_RingCreateW(void **out, int idx) __asm__("FUN_0822fdbc");
+void MediaRm_ReplyPending(void *dev) __asm__("FUN_081fed0c");
+void *MediaRm_WriterThread(void *dev) __asm__("FUN_081fee8c");
+void *MediaRm_ResMgrThread(void *dev) __asm__("FUN_081fec1c");
+int MediaRm_ResMgr_DeInit(struct MediaRm_buf *b) __asm__("FUN_081ff8e8");
+int MediaRm_io_read() __asm__("FUN_081fedb0");
+int MediaRm_io_write() __asm__("FUN_081fefb0");
+int MediaRm_io_devctl() __asm__("FUN_081ff080");
+int MediaRm_io_notify() __asm__("FUN_081ff7f4");
+int MediaRm_io_close_ocb() __asm__("FUN_081ff894");
 int MediaRm_io_unblock();
 void MediaRm_FollowLink(void **open, void **stat);
 void a2dp_absvol_init(void *dev);
 
-int MediaRm_ResMgr_Init(struct MediaRm_buf *b) __asm__("FUN_081ff8d8");
+int MediaRm_ResMgr_Init(struct MediaRm_buf *b) __asm__("FUN_081ffa94");
 
 int MediaRm_ResMgr_Init(struct MediaRm_buf *b)
 {
@@ -143,7 +141,7 @@ int MediaRm_ResMgr_Init(struct MediaRm_buf *b)
                     MediaRm_FollowLink((void **)(dev->connect_funcs + 4), &dev->stat);
                 iofunc_attr_init(dev, 0x51b6, 0, 0);
                 StarRec_PAL_strcpy(path, b->dir);
-                StarRec_PAL_strcat(path, s_slash);
+                StarRec_PAL_strcat(path, "/");
                 StarRec_PAL_strcat(path, b->node);
                 dev->resid = resmgr_attach(dev->dpp, &dev->rattr, path, 0, 0, dev->connect_funcs, &dev->nfuncs, dev);
                 if (dev->resid == -1 || (dev->ctpp = dispatch_context_alloc(dev->dpp)) == 0)

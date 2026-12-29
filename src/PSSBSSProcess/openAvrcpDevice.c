@@ -32,22 +32,17 @@ struct avrcp_io_config {
     struct avrcp_stream *stream;
 };
 
-extern const char msg_no_free_instance[] __asm__("s_0838007c");
-extern const char msg_calloc_failed[] __asm__("s_083800b4");
-extern const char path_avrcpdev[] __asm__("s_083800f0");
-extern const char msg_io_open_failed[] __asm__("s_08380104");
-
-int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("FUN_08049084");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void internStarRec_PAL_free(void *p) __asm__("FUN_08047b30");
-void avrcp_SendError(struct avrcp *self, const char *msg) __asm__("FUN_081cd144");
-void *_io_open(const char *path, struct avrcp_io_config *config) __asm__("FUN_081d7e60");
-void avrcp_ioCallback(void *event) __asm__("FUN_081cf96c");
+int CDispatcher_SendInfo2Router(void *owner, const char *msg) __asm__("CDispatcher_SendInfo2Router");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void internStarRec_PAL_free(void *p) __asm__("internStarRec_PAL_free");
+void avrcp_SendError(struct avrcp *self, const char *msg) __asm__("FUN_081cd2fc");
+void *_io_open(const char *path, struct avrcp_io_config *config) __asm__("FUN_081d8018");
+void avrcp_ioCallback(void *event) __asm__("FUN_081cfb24");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 
-struct avrcp_stream *openAvrcpDevice(struct avrcp *self, struct avrcp_req *req, int target) __asm__("FUN_081cd574");
+struct avrcp_stream *openAvrcpDevice(struct avrcp *self, struct avrcp_req *req, int target) __asm__("FUN_081cd72c");
 
 struct avrcp_stream *openAvrcpDevice(struct avrcp *self, struct avrcp_req *req, int target)
 {
@@ -61,7 +56,7 @@ struct avrcp_stream *openAvrcpDevice(struct avrcp *self, struct avrcp_req *req, 
         ;
     a2dp_dbg_conn("avrcpopen", i, i >= self->stream_count, self->stream_count);
     if (i >= self->stream_count) {
-        CDispatcher_SendInfo2Router(self->owner, msg_no_free_instance);
+        CDispatcher_SendInfo2Router(self->owner, "WARNING openAvrcpDevice() no free instance available.");
         goto out;
     }
     s = &self->streams[i];
@@ -69,16 +64,16 @@ struct avrcp_stream *openAvrcpDevice(struct avrcp *self, struct avrcp_req *req, 
     len = StarRec_PAL_strlen(addr);
     s->dest = internStarRec_PAL_calloc(len + 1, 1);
     if (s->dest == 0) {
-        avrcp_SendError(self, msg_calloc_failed);
+        avrcp_SendError(self, "openAvrcpDevice(): StarRec_PAL_calloc(GCFString) failed.");
         s = 0;
     } else {
         StarRec_PAL_strncpy(s->dest, addr, len);
         config.callback = avrcp_ioCallback;
         config.stream = s;
         config.target = target;
-        s->io = _io_open(path_avrcpdev, &config);
+        s->io = _io_open("/dev/bt/avrcpdev/", &config);
         if (s->io == 0) {
-            avrcp_SendError(self, msg_io_open_failed);
+            avrcp_SendError(self, "openAvrcpDevice(): _io_open() failed.");
             internStarRec_PAL_free(s->dest);
             s->dest = 0;
             s = 0;

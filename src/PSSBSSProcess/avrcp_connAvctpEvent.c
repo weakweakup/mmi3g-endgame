@@ -1,9 +1,6 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "avrcpconn.h"
 
-extern const char fmt_register_ok[] __asm__("s_0838fee0");
-extern const char fmt_register_error[] __asm__("s_0838fea0");
-
 struct bt_addr {
     unsigned char b[6];
 };
@@ -91,15 +88,15 @@ struct avrcp_ev {
     } u;
 };
 
-int avctp_send(struct avrcp_conn *c, struct avct_pkt *b) __asm__("FUN_0821f6ac");
-void bt_lnkGetAddr(void *l, unsigned char *addr) __asm__("FUN_081f1064");
-int bt_addrFormat(struct bt_addr addr, char *buf) __asm__("FUN_08202150");
-int avrcp_copyText(const char *src, short len, unsigned short charset, char **out) __asm__("FUN_0820a1d0");
-int avrcp_batteryFromStatus(unsigned char s) __asm__("FUN_0820a000");
-int avrcp_batteryToStatus(unsigned char s) __asm__("FUN_0820a048");
-int avrcp_playStatusMap(unsigned char s) __asm__("FUN_0820a080");
+int avctp_send(struct avrcp_conn *c, struct avct_pkt *b) __asm__("FUN_0821f868");
+void bt_lnkGetAddr(void *l, unsigned char *addr) __asm__("FUN_081f121c");
+int bt_addrFormat(struct bt_addr addr, char *buf) __asm__("FUN_0820230c");
+int avrcp_copyText(const char *src, short len, unsigned short charset, char **out) __asm__("FUN_0820a38c");
+int avrcp_batteryFromStatus(unsigned char s) __asm__("FUN_0820a1bc");
+int avrcp_batteryToStatus(unsigned char s) __asm__("FUN_0820a204");
+int avrcp_playStatusMap(unsigned char s) __asm__("FUN_0820a23c");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
-int avrcp_reqAttrText(struct avrcp_conn *c, unsigned char mask) __asm__("FUN_08222274");
+int avrcp_reqAttrText(struct avrcp_conn *c, unsigned char mask) __asm__("FUN_08222430");
 
 int avctp_idleSignal(void);
 static unsigned int avrcp_retry;
@@ -834,19 +831,19 @@ static void avrcp_onResponse(struct avrcp_conn *c, struct avrcp_ev *e)
         if ((unsigned char)ev >= 1 && (unsigned char)ev <= 7) {
             if (ev == 4) {
                 if (avrcp_connSetEvent(c, 5, 1) != 2) {
-                    StarRec_PAL_sprintf(buf, fmt_register_error, 5, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse ERROR: Registration of 0x%X, status = %d", 5, e->err);
                     avrcp_retryAdd(5);
                 }
                 else
-                    StarRec_PAL_sprintf(buf, fmt_register_ok, 5, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse OK: Registration of 0x%X, status = %d", 5, e->err);
             } else {
                 unsigned char n = ev + 1;
                 if (avrcp_connSetEvent(c, n, 0) != 2) {
-                    StarRec_PAL_sprintf(buf, fmt_register_error, n, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse ERROR: Registration of 0x%X, status = %d", n, e->err);
                     avrcp_retryAdd(n);
                 }
                 else
-                    StarRec_PAL_sprintf(buf, fmt_register_ok, n, e->err);
+                    StarRec_PAL_sprintf(buf, "avrcpEventMdaResponse OK: Registration of 0x%X, status = %d", n, e->err);
             }
         } else
             c->active = 0;

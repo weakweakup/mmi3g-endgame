@@ -16,32 +16,32 @@ struct sppch_info {
     unsigned char fc;
 };
 
-extern unsigned char sppch_localDisc __asm__("d_083c0af4");
+unsigned char sppch_localDisc __asm__("d_083c0af4");
 
-unsigned char sppch_findL2(void *l) __asm__("FUN_081e90a4");
-void *bt_chMuxGet(void *c) __asm__("FUN_081f4154");
-unsigned char sppch_find(void *h, void *x) __asm__("FUN_081e8a60");
-int sppch_bind(unsigned char idx, unsigned char flag) __asm__("FUN_081e8664");
-int bt_chResume(void *c) __asm__("FUN_081f3c04");
-int sppch_alloc(unsigned char *out) __asm__("FUN_081e8298");
-int bt_lnkConnect(void *ctx, void *addr, void *req, void **out) __asm__("FUN_081f035c");
-int bt_chSendCtl(void *c, int on) __asm__("FUN_081f3cc8");
-struct sppch_info *btmgr_getLocalInfo(void) __asm__("FUN_08201a78");
-int obex_linkAdd(struct obex_link *l, void (*cb)(struct obex_link *l, unsigned char ev, int arg)) __asm__("FUN_081e7924");
-void sppch_linkEvent(struct obex_link *l, unsigned char ev, int arg) __asm__("FUN_081e8ab0");
-int obex_linkOpen(struct obex_link *l, const unsigned char *addr) __asm__("FUN_081e7a50");
-int obex_linkStart(struct obex_link *l, int keep) __asm__("FUN_081e7e04");
-int obex_linkClose(struct obex_link *l) __asm__("FUN_081e7bc8");
-int bt_linkSetTimeout(void *l, void *param, int ms) __asm__("FUN_081e7edc");
-int obex_linkSetF5d(struct obex_link *l, unsigned char v) __asm__("FUN_081e7fb0");
-int bt_linkDrop(void *l) __asm__("FUN_081e7b48");
-int obex_linkRemove(struct obex_link *l) __asm__("FUN_081e7a00");
-void dl_append(struct dl *h, struct dl *n) __asm__("FUN_081e9f5e");
-int bt_chCredit(void *c, unsigned char n) __asm__("FUN_081f407c");
-int sppch_disconnect(unsigned char idx) __asm__("FUN_081e8534");
-int bt_lnkRelease(void *r, void *l, unsigned char op, int x) __asm__("FUN_081f04bc");
+unsigned char sppch_findL2(void *l) __asm__("FUN_081e925c");
+void *bt_chMuxGet(void *c) __asm__("FUN_081f430c");
+unsigned char sppch_find(void *h, void *x) __asm__("FUN_081e8c18");
+int sppch_bind(unsigned char idx, unsigned char flag) __asm__("FUN_081e881c");
+int bt_chResume(void *c) __asm__("FUN_081f3dbc");
+int sppch_alloc(unsigned char *out) __asm__("FUN_081e8450");
+int bt_lnkConnect(void *ctx, void *addr, void *req, void **out) __asm__("FUN_081f0514");
+int bt_chSendCtl(void *c, int on) __asm__("FUN_081f3e80");
+struct sppch_info *btmgr_getLocalInfo(void) __asm__("FUN_08201c34");
+int obex_linkAdd(struct obex_link *l, void (*cb)(struct obex_link *l, unsigned char ev, int arg)) __asm__("FUN_081e7adc");
+void sppch_linkEvent(struct obex_link *l, unsigned char ev, int arg) __asm__("FUN_081e8c68");
+int obex_linkOpen(struct obex_link *l, const unsigned char *addr) __asm__("FUN_081e7c08");
+int obex_linkStart(struct obex_link *l, int keep) __asm__("FUN_081e7fbc");
+int obex_linkClose(struct obex_link *l) __asm__("FUN_081e7d80");
+int bt_linkSetTimeout(void *l, void *param, int ms) __asm__("FUN_081e8094");
+int obex_linkSetF5d(struct obex_link *l, unsigned char v) __asm__("FUN_081e8168");
+int bt_linkDrop(void *l) __asm__("FUN_081e7d00");
+int obex_linkRemove(struct obex_link *l) __asm__("FUN_081e7bb8");
+void dl_append(struct dl *h, struct dl *n) __asm__("FUN_081ea116");
+int bt_chCredit(void *c, unsigned char n) __asm__("FUN_081f4234");
+int sppch_disconnect(unsigned char idx) __asm__("FUN_081e86ec");
+int bt_lnkRelease(void *r, void *l, unsigned char op, int x) __asm__("FUN_081f0674");
 
-void sppch_rfEvent(void *c, struct sppch_rfev *ev) __asm__("FUN_081e90f4");
+void sppch_rfEvent(void *c, struct sppch_rfev *ev) __asm__("FUN_081e92ac");
 void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 
 int sppch_inuse(unsigned char idx)

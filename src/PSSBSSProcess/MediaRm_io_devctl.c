@@ -70,17 +70,17 @@ struct MediaRm_ocb {
     struct MediaRm_dev *attr;
 };
 
-int iofunc_devctl_default(struct resmgr_context *ctp, io_devctl_t *msg, struct MediaRm_ocb *ocb) __asm__("FUN_08046a74");
-int StarRec_PAL_MutexWait(void *m) __asm__("FUN_08046ca4");
-int StarRec_PAL_MutexSignal(void *m) __asm__("FUN_08048b7c");
-unsigned int StarRec_PAL_strlen(const char *s) __asm__("FUN_080468d0");
-char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("FUN_08048c40");
-void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("FUN_08047174");
-int MediaRm_RingGetInfo(void *r, int *a, int *rate) __asm__("FUN_0822fa64");
-int MediaRm_PcmGetInfo(void *p, int *a, int *b, int *rate) __asm__("FUN_0822fed0");
-int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command) __asm__("FUN_08230084");
-int MediaRm_BssAvrcpGetMediaInfo_Call(struct MediaRm *m) __asm__("FUN_082304a8");
-int MediaRm_BssAvrcpSetPlayerSetting_Call(struct MediaRm *m, int attr, int value) __asm__("FUN_08230bb0");
+int iofunc_devctl_default(struct resmgr_context *ctp, io_devctl_t *msg, struct MediaRm_ocb *ocb) __asm__("iofunc_devctl_default");
+int StarRec_PAL_MutexWait(void *m) __asm__("StarRec_PAL_MutexWait");
+int StarRec_PAL_MutexSignal(void *m) __asm__("StarRec_PAL_MutexSignal");
+unsigned int StarRec_PAL_strlen(const char *s) __asm__("StarRec_PAL_strlen");
+char *StarRec_PAL_strncpy(char *d, const char *s, unsigned int n) __asm__("StarRec_PAL_strncpy");
+void *StarRec_PAL_memset(void *d, int c, unsigned int n) __asm__("StarRec_PAL_memset");
+int MediaRm_RingGetInfo(void *r, int *a, int *rate) __asm__("FUN_0822fc20");
+int MediaRm_PcmGetInfo(void *p, int *a, int *b, int *rate) __asm__("FUN_0823008c");
+int MediaRm_MediaPlayerSendCommand_Call(struct MediaRm *m, int command) __asm__("FUN_08230240");
+int MediaRm_BssAvrcpGetMediaInfo_Call(struct MediaRm *m) __asm__("FUN_08230664");
+int MediaRm_BssAvrcpSetPlayerSetting_Call(struct MediaRm *m, int attr, int value) __asm__("FUN_08230d6c");
 
 int a2dp_streamRate(void);
 int a2dp_dbg_cmd(int dcmd, int pid, int tid, int start, int status, char *line);
@@ -89,7 +89,7 @@ void a2dp_dbg_conn(const char *tag, int a, int b, int c);
 void a2dp_dbg_write(const char *line, int n);
 void MediaRm_SetEnded(struct MediaRm_dev *dev, int ended);
 void MediaRm_StopReader(struct MediaRm_dev *dev, void *ocb, int stop);
-int MediaRm_io_devctl(struct resmgr_context *ctp, io_devctl_t *msg, struct MediaRm_ocb *ocb) __asm__("FUN_081feec4");
+int MediaRm_io_devctl(struct resmgr_context *ctp, io_devctl_t *msg, struct MediaRm_ocb *ocb) __asm__("FUN_081ff080");
 
 static __inline__ int MediaRm_SendCommand(struct MediaRm *m, int dcmd)
 {
@@ -117,8 +117,8 @@ static __inline__ int MediaRm_SendCommand(struct MediaRm *m, int dcmd)
 
 #include "mediarm_ext.h"
 
-void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("FUN_08046d14");
-int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffb7c");
+void *internStarRec_PAL_calloc(unsigned int n, unsigned int size) __asm__("internStarRec_PAL_calloc");
+int MediaRm_ResMgr_StatusChange(struct MediaRm *m, int status) __asm__("FUN_081ffd38");
 int pthread_attr_init(void *attr);
 int pthread_attr_setdetachstate(void *attr, int state);
 int pthread_create(int *tid, void *attr, void *(*fn)(void *), void *arg);

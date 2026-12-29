@@ -18,14 +18,14 @@ struct a2dp_conn {
     int f40;
 };
 
-void *internStarRec_PAL_malloc(int n) __asm__("FUN_08047b68");
-int StarRec_LL_search(void *list, void *item, void *key, int (*cmp)(const char *, const char *)) __asm__("FUN_08047fe4");
-int StarRec_LL_addLast(void *list, void *item) __asm__("FUN_080481a4");
-void a2dp_connEvent(void *ev) __asm__("FUN_081da35c");
-int a2dp_connCreate(int *handle, void (*cb)(void *ev), void *ctx) __asm__("FUN_08202c34");
-int a2dp_connRegister(int handle, int type, struct a2dp_ep *ep) __asm__("FUN_0820511c");
+void *internStarRec_PAL_malloc(int n) __asm__("internStarRec_PAL_malloc");
+int StarRec_LL_search(void *list, void *item, void *key, int (*cmp)(const char *, const char *)) __asm__("StarRec_LL_search");
+int StarRec_LL_addLast(void *list, void *item) __asm__("StarRec_LL_addLast");
+void a2dp_connEvent(void *ev) __asm__("FUN_081da514");
+int a2dp_connCreate(int *handle, void (*cb)(void *ev), void *ctx) __asm__("FUN_08202df0");
+int a2dp_connRegister(int handle, int type, struct a2dp_ep *ep) __asm__("FUN_082052d8");
 
-int a2dp_addEndpoint(int type, struct a2dp_ep ep) __asm__("FUN_081d92a4");
+int a2dp_addEndpoint(int type, struct a2dp_ep ep) __asm__("FUN_081d945c");
 
 int a2dp_aacSink = 0;
 

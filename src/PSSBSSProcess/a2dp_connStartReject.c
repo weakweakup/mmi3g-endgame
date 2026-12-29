@@ -1,7 +1,7 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
 #include "a2dpconn.h"
 
-int a2dp_connStartReject(struct a2dp_conn *c) __asm__("FUN_0820319c");
+int a2dp_connStartReject(struct a2dp_conn *c) __asm__("FUN_08203358");
 
 int a2dp_connStartReject(struct a2dp_conn *c)
 {
