@@ -30,6 +30,7 @@ public class AudioStreamContent extends AbstractMultiMediaContent
     private int durationCheckPos;
     private boolean artistShown;
     private boolean audioPaused;
+    private boolean btWasPlaying;
     
     public AudioStreamContent(final MediaPlayer mediaPlayer) {
         super(mediaPlayer, 7, "audio stream", true);
@@ -95,6 +96,7 @@ public class AudioStreamContent extends AbstractMultiMediaContent
     public void activate(final MediaSource mediaSource) {
         super.activate(mediaSource);
         this.audioPaused = false;
+        this.btWasPlaying = false;
         super.mediaSrc.setDataState(false, true);
         super.modelBank.controlsEnabledChoice.setValue(0);
         super.controlsEnabled = this.isPlayer();
@@ -127,6 +129,7 @@ public class AudioStreamContent extends AbstractMultiMediaContent
         if (!title.equals(this.trackTitle)) {
             this.trackTitle = title;
             this.durationChecks = 0;
+        this.btWasPlaying = false;
             this.durationCheckPos = -1;
         }
         this.trackDuration = playtime > 0L && playtime < Integer.MAX_VALUE ? (int)playtime : 0;
@@ -184,6 +187,9 @@ public class AudioStreamContent extends AbstractMultiMediaContent
         if (n == super.source && super.source == ANDROID_AUTO && this.audioPaused) {
             super.logger.main.log(1000000, "[MC audio stream] audio suspended again, Android Auto is paused already");
         } else {
+            if (n == super.source && super.source == BLUETOOTH && this.isActive() && !this.audioPaused) {
+                this.btWasPlaying = super.playing;
+            }
             this.audioPaused = n == super.source && this.isActive();
             super.audioSuspended(n);
         }
@@ -193,13 +199,17 @@ public class AudioStreamContent extends AbstractMultiMediaContent
     }
 
     public void audioResumed(final int n) {
+        final boolean skipResume = n == super.source && super.source == BLUETOOTH && this.audioPaused && !this.btWasPlaying;
         if (n == super.source) {
             this.audioPaused = false;
+            this.btWasPlaying = false;
         }
         if (n == super.source && this.isPlayer()) {
             super.audioMgr.releaseVolumelock();
         }
-        super.audioResumed(n);
+        if (!skipResume) {
+            super.audioResumed(n);
+        }
     }
 
     public void audioAudible(final int n) {

@@ -10,6 +10,41 @@ int qdb_statement(void *hdl, const char *fmt, ...);
 
 static char last[3][256];
 
+static void utf8_trim_tail(char *s)
+{
+    size_t len = strlen(s);
+    size_t i;
+
+    if (len == 0)
+        return;
+    i = len;
+    while (i > 0 && ((unsigned char)s[i - 1] & 0xc0) == 0x80)
+        i--;
+    if (i == 0) {
+        s[0] = 0;
+        return;
+    }
+    {
+        unsigned char lead = (unsigned char)s[i - 1];
+        size_t need = 1;
+
+        if ((lead & 0x80) == 0)
+            need = 1;
+        else if ((lead & 0xe0) == 0xc0)
+            need = 2;
+        else if ((lead & 0xf0) == 0xe0)
+            need = 3;
+        else if ((lead & 0xf8) == 0xf0)
+            need = 4;
+        else {
+            s[i - 1] = 0;
+            return;
+        }
+        if (len - (i - 1) < need)
+            s[i - 1] = 0;
+    }
+}
+
 static int bt_string(int fd, int dcmd, char *out, int *info)
 {
     char buf[256];
@@ -17,6 +52,7 @@ static int bt_string(int fd, int dcmd, char *out, int *info)
     memset(buf, 0, sizeof buf);
     if (devctl(fd, dcmd, buf, sizeof buf - 1, info) != 0)
         return -1;
+    utf8_trim_tail(buf);
     strcpy(out, buf);
     return 0;
 }

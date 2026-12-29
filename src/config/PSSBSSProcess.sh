@@ -25,31 +25,3 @@ if test -a $CFG ; then
 else
     /usr/bin/PSSBSSProcess -f /mnt/sss/general/pss.cfg &
 fi
-
-if test -x /mnt/efs-system/bin/adblink ; then
-    (
-        test -a /dev/ptyp0 || /sbin/devc-pty &
-        cd /tmp
-        export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/mnt/efs-system/bin:/mnt/efs-system/usr/bin
-        export TERM=vt100 HOME=/tmp
-        while true ; do
-            waitfor /dev/io-usb/io-usb 120
-            /mnt/efs-system/bin/adblink -r 2323=pty -r 2324=sh -r 2325=23 -r 2326=xfer -f 37005=tcp:5277 >> /tmp/adblink.log 2>&1
-            echo "adblink exited: $?" >> /tmp/adblink.log
-            sleep 5
-        done
-    ) &
-fi
-
-if test -x /mnt/efs-system/bin/aad ; then
-    (
-        cd /tmp
-        while true ; do
-            if ! test -a /tmp/aad.hold && ! test -a /HBpersistence/aa_off ; then
-                /mnt/efs-system/bin/aad -v -C 2 -W 0 -n 6 > /tmp/aad.log 2>&1
-                echo "aad exited: $?" >> /tmp/aad.log
-            fi
-            sleep 5
-        done
-    ) &
-fi
