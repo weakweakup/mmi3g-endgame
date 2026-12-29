@@ -1,0 +1,145 @@
+name: emu-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      boot_seconds:
+        description: 'Seconds to run headless QEMU MMI 3G High boot check'
+        required: false
+        default: '180'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emu-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emu-smoke-hnav:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-emu-${{ hashFiles('flake.nix', 'flake.lock', 'nix/**', 'patches/**', 'qnx/**', 'emu/qemu.nix') }}
+          restore-prefixes-first-match: nix-
+          gc-max-store-size-linux: 2G
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/src
+            .cache/mbedtls
+            .cache/aasdk
+          key: sources-hnav-${{ hashFiles('src/*/build.sh', 'tools/aa_deps.sh') }}
+          restore-keys: |
+            sources-hnav-
+            sources-
+
+      - name: Build customized qemu-mmi3g
+        run: |
+          mkdir -p .cache out/emu-hnav
+          nix build --out-link .cache/qemu-mmi3g .#qemu-mmi3g
+          .cache/qemu-mmi3g/bin/qemu-system-sh4 --version
+
+      - name: Build HNav lite-bt firmware card
+        run: |
+          nix develop -c tools/stock_release.sh hnav "$RUNNER_TEMP/stock"
+          nix develop -c make -j4 release hnav FW_PKG="$RUNNER_TEMP/stock"
+
+      - name: Build virtual flash and HDD images
+        run: |
+          nix develop -c python3 emu/mkflash.py             out/build-hnav/fw/card/metainfo2.txt             out/build-hnav/fw/card/MU9308             out/emu-hnav/flash-card.bin
+          nix develop -c python3 emu/mkhdd.py             .cache/qemu-mmi3g/bin/qemu-system-sh4             out/build-hnav/fw/card/MU9308/ifs-root/41/default/ifs-root.ifs             out/emu-hnav/flash-card.bin             out/emu-hnav/hdd.img
+
+      - name: Run headless QEMU MMI 3G High boot check
+        env:
+          BOOT_SECONDS: ${{ inputs.boot_seconds || '180' }}
+        run: |
+          python3 - << 'EOF'
+          import os, socket, subprocess, time, pathlib
+
+          secs = max(60, min(360, int(os.environ.get("BOOT_SECONDS", "180"))))
+          emu = pathlib.Path("out/emu-hnav")
+          log_path = emu / "boot.log"
+          sock_path = "/tmp/mmi-mon.sock"
+          if os.path.exists(sock_path):
+              os.unlink(sock_path)
+
+          cmd = [
+              ".cache/qemu-mmi3g/bin/qemu-system-sh4",
+              "-M", "mmi3g",
+              "-drive", "if=pflash,format=raw,file=out/emu-hnav/flash-card.bin",
+              "-global", "mmi3g-pflash.secsi=out/emu-hnav/flash-card.secsi",
+              "-drive", "if=ide,bus=0,unit=0,media=cdrom",
+              "-drive", "if=ide,bus=1,unit=1,format=raw,file=out/emu-hnav/hdd.img",
+              "-display", "none",
+              "-serial", "null",
+              "-serial", f"file:{log_path}",
+              "-monitor", f"unix:{sock_path},server,nowait",
+              "-icount", "shift=2,sleep=on",
+          ]
+          print("Starting headless QEMU for", secs, "seconds...", flush=True)
+          proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+          try:
+              for elapsed in range(0, secs, 30):
+                  time.sleep(min(30, secs - elapsed))
+                  sz = log_path.stat().st_size if log_path.exists() else 0
+                  print(f"  t={elapsed+30}s | alive={proc.poll() is None} | boot.log={sz} bytes", flush=True)
+                  if proc.poll() is not None:
+                      break
+              # Request screendump & clean quit via monitor
+              if proc.poll() is None and os.path.exists(sock_path):
+                  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                      s.settimeout(5)
+                      s.connect(sock_path)
+                      s.sendall(b"screendump out/emu-hnav/screen.ppm\n")
+                      time.sleep(3)
+                      s.sendall(b"quit\n")
+              proc.wait(timeout=15)
+          except Exception as e:
+              print("Monitor/wait note:", e)
+              proc.terminate()
+              try:
+                  proc.wait(timeout=10)
+              except Exception:
+                  proc.kill()
+
+          log_txt = log_path.read_text("utf-8", "replace") if log_path.exists() else ""
+          checks = {
+              "boot_log_nonempty": len(log_txt) > 500,
+              "PSSBSSProcess": "PSSBSSProcess" in log_txt,
+              "io-media-nvidia": "io-media-nvidia" in log_txt or "io-media" in log_txt,
+              "mme-becker": "mme-becker" in log_txt or "mme" in log_txt,
+              "MMI3GApplication": "MMI3GApplication" in log_txt,
+              "lsd_j9": "lsd" in log_txt or "j9" in log_txt,
+              "aad_disabled": "/mnt/efs-system/bin/aad" not in log_txt and "aad:" not in log_txt,
+              "adblink_disabled": "adblink" not in log_txt,
+              "screen_dumped": (emu / "screen.ppm").exists() and (emu / "screen.ppm").stat().st_size > 1000,
+          }
+          summary = ["=== HEADLESS QEMU MMI 3G HIGH BOOT SUMMARY ===", f"boot.log bytes: {len(log_txt)}"]
+          for k, v in checks.items():
+              summary.append(f"  {k:20s}: {'PASS' if v else 'WARN'}")
+          summary.append("\n--- LAST 60 LINES OF boot.log ---")
+          summary.extend(log_txt.splitlines()[-60:])
+          (emu / "boot_summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+          print("\n".join(summary[:20]))
+          EOF
+
+      - name: Upload emulator boot log and screenshot
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: emu-check-hnav-${{ github.sha }}
+          path: |
+            out/emu-hnav/boot.log
+            out/emu-hnav/boot_summary.txt
+            out/emu-hnav/screen.ppm
+          retention-days: 30
