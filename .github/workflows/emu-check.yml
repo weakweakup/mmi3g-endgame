@@ -1,6 +1,9 @@
 name: emu-check
 
 on:
+  push:
+    branches: [lite-bt]
+    paths: ['.github/workflows/emu-check.yml']
   workflow_dispatch:
     inputs:
       boot_seconds:
