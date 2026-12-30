@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: cn-k0377-build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   cn-bt-compile-and-emu:
@@ -248,6 +248,10 @@ jobs:
           print("\n".join(summary))
           EOF
 
+      - name: Probe simulated Bluetooth phone and virtual amplifier (no real devices)
+        timeout-minutes: 22
+        run: python3 -u emu/cn_probe.py
+
       - name: Upload CN K0377 build report, logs and Chinese UI screenshot
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -260,4 +264,5 @@ jobs:
             out/cn-bt/emu/cn_bt_boot.log
             out/cn-bt/emu/cn_bt_boot_summary.txt
             out/cn-bt/emu/cn_bt_screen.ppm
+            out/cn-bt/emu/probe/
           retention-days: 30
