@@ -116,24 +116,38 @@ jobs:
 
       - name: Compile CN K0377 core Bluetooth native binaries & pack
         run: |
-          set +e
+          set -euo pipefail
+          check_result() {
+            local name=$1 output=$2 rc=$3 log_rc=$4
+            echo "$name rc=$rc" | tee -a "$REPORT"
+            if (( rc != 0 || log_rc != 0 )) || [[ ! -f "$output" || ! -s "$output" ]]; then
+              echo "::error title=$name failed::rc=$rc log_rc=$log_rc; expected nonempty $output" | tee -a "$REPORT"
+              exit 1
+            fi
+          }
           REPORT="out/cn-bt/cn_build_report.txt"
           echo "=== CN HNav_CN_K0377 LITE-BT COMPILE REPORT ===" > "$REPORT"
 
           echo "--- [1/3] Building PSSBSSProcess ---" | tee -a "$REPORT"
+          set +e
           nix develop -c make -j4 PSSBSSProcess hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_pssbss.log
-          RC_PSS=${PIPESTATUS[0]}
-          echo "PSSBSSProcess rc=$RC_PSS" | tee -a "$REPORT"
+          result=("${PIPESTATUS[@]}")
+          set -e
+          check_result PSSBSSProcess out/build-hnav/PSSBSSProcess/PSSBSSProcess "${result[@]}"
 
           echo "--- [2/3] Building mme-becker (pinned) ---" | tee -a "$REPORT"
+          set +e
           nix develop -c make -j4 mme-becker hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_mme.log
-          RC_MME=${PIPESTATUS[0]}
-          echo "mme-becker rc=$RC_MME" | tee -a "$REPORT"
+          result=("${PIPESTATUS[@]}")
+          set -e
+          check_result mme-becker out/build-hnav/mme-becker/mme-becker "${result[@]}"
 
           echo "--- [3/3] Building io-media-nvidia (pinned) ---" | tee -a "$REPORT"
+          set +e
           nix develop -c make -j4 io-media-nvidia hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_iomedia.log
-          RC_IO=${PIPESTATUS[0]}
-          echo "io-media-nvidia rc=$RC_IO" | tee -a "$REPORT"
+          result=("${PIPESTATUS[@]}")
+          set -e
+          check_result io-media-nvidia out/build-hnav/io-media-nvidia/io-media-nvidia "${result[@]}"
 
           PACK_ARGS=(
             "ifs:mnt/ifs-root/usr/bin/PSSBSSProcess.sh=out/cn-bt/PSSBSSProcess.sh"
@@ -142,23 +156,23 @@ jobs:
             "efs+:etc/pss.cfg=out/cn-bt/pss.cfg"
             "efs+:etc/pss_aac.cfg=out/cn-bt/pss_aac.cfg"
           )
-          [ "$RC_PSS" -eq 0 ] && [ -f out/build-hnav/PSSBSSProcess/PSSBSSProcess ] && \
-            PACK_ARGS+=("ifs:mnt/ifs-root/usr/bin/PSSBSSProcess=out/build-hnav/PSSBSSProcess/PSSBSSProcess")
-          [ "$RC_MME" -eq 0 ] && [ -f out/build-hnav/mme-becker/mme-becker ] && \
-            PACK_ARGS+=("ifs:mnt/ifs-root/sbin/mme-becker=out/build-hnav/mme-becker/mme-becker")
-          [ "$RC_IO" -eq 0 ] && [ -f out/build-hnav/io-media-nvidia/io-media-nvidia ] && \
-            PACK_ARGS+=("ifs:mnt/ifs-root/sbin/io-media-nvidia=out/build-hnav/io-media-nvidia/io-media-nvidia")
+          PACK_ARGS+=("ifs:mnt/ifs-root/usr/bin/PSSBSSProcess=out/build-hnav/PSSBSSProcess/PSSBSSProcess")
+          PACK_ARGS+=("ifs:mnt/ifs-root/sbin/mme-becker=out/build-hnav/mme-becker/mme-becker")
+          PACK_ARGS+=("ifs:mnt/ifs-root/sbin/io-media-nvidia=out/build-hnav/io-media-nvidia/io-media-nvidia")
 
           ls -lh out/build-hnav/PSSBSSProcess/PSSBSSProcess out/build-hnav/mme-becker/mme-becker out/build-hnav/io-media-nvidia/io-media-nvidia 2>&1 | tee -a "$REPORT"
           echo "PACK_ARGS: ${PACK_ARGS[*]}" | tee -a "$REPORT"
+          set +e
           nix develop -c tools/pack_fw.sh "$RUNNER_TEMP/cn-stock" "$PWD/out/cn-bt/fw" hnav "${PACK_ARGS[@]}" 2>&1 | tee out/cn-bt/pack.log
-          RC_PACK=${PIPESTATUS[0]}
-          echo "pack_fw rc=$RC_PACK" | tee -a "$REPORT"
+          result=("${PIPESTATUS[@]}")
+          set -e
+          check_result pack_fw out/cn-bt/fw/card/metainfo2.txt "${result[@]}"
 
       - name: Boot patched CN K0377 in cached QEMU & capture Chinese UI
         run: |
-          if [ ! -f out/cn-bt/fw/card/metainfo2.txt ]; then
-            echo "No packed card to boot" && exit 0
+          if [ ! -s out/cn-bt/fw/card/metainfo2.txt ]; then
+            echo "::error::No packed card to boot"
+            exit 1
           fi
           mkdir -p out/cn-bt/emu
           nix develop -c python3 emu/mkflash.py \
