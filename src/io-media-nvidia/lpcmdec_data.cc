@@ -10,12 +10,12 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("d_08380c34");
+extern char nv_trace_guard __asm__("d_08380c24");
 
 extern "C" void *_Znaj(unsigned int n);
-void lpcmdec_trace_tcf(void) __asm__("FUN_080d8700");
-void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
+void lpcmdec_trace_tcf(void) __asm__("FUN_080d8ae0");
+void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2d40");
 
 static inline nv_trace *nv_trace_get(void)
 {
@@ -32,8 +32,8 @@ static inline nv_trace *nv_trace_get(void)
     return &nv_trace_obj;
 }
 
-extern const char s_css_failed[] __asm__("s_082ac09c");
-extern const char s_invalid[] __asm__("s_082ac0bc");
+extern const char s_css_failed[] __asm__("s_082ac524");
+extern const char s_invalid[] __asm__("s_082ac544");
 
 struct NvNotify;
 struct NvNotifyVt {
@@ -82,20 +82,20 @@ struct NvCss {
     int Decrypt(unsigned char *buf) { return vt->decrypt(this, buf); }
 };
 
-extern const long long nv_time_invalid __asm__("d_082a6a18");
+extern const long long nv_time_invalid __asm__("d_082a6ea0");
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 static inline bool NV_SUCCEEDED(int r) { return r >= 0; }
 
-int media_c_base_data(NvMedia *m, NvDataReq *r) __asm__("FUN_0818f560");
-NvStreamInfo *media_c_stream_info(NvMedia *m) __asm__("FUN_080dfac0");
-NvCss *nv_css_get(void) __asm__("FUN_080c6f60");
-int nv_lpcm_parse(char *sub, unsigned char *buf, unsigned int *len, unsigned int *off, int *valid, int *t, int n) __asm__("FUN_080dcb00");
-int sink_time(NvSink *s, unsigned char *buf, unsigned int len, int valid, int t) __asm__("FUN_08143a60");
+int media_c_base_data(NvMedia *m, NvDataReq *r) __asm__("FUN_0818f940");
+NvStreamInfo *media_c_stream_info(NvMedia *m) __asm__("FUN_080dfea0");
+NvCss *nv_css_get(void) __asm__("FUN_080c7340");
+int nv_lpcm_parse(char *sub, unsigned char *buf, unsigned int *len, unsigned int *off, int *valid, int *t, int n) __asm__("FUN_080dcee0");
+int sink_time(NvSink *s, unsigned char *buf, unsigned int len, int valid, int t) __asm__("FUN_08143e40");
 
 extern "C" void iom_dbg_line(const char *line, int len);
 
-int lpcmdec_data(NvMedia *m, NvDataReq *r) __asm__("FUN_080d83a0");
+int lpcmdec_data(NvMedia *m, NvDataReq *r) __asm__("FUN_080d8780");
 int lpcmdec_data(NvMedia *m, NvDataReq *r)
 {
     NvMediaPriv *p = &m->priv;

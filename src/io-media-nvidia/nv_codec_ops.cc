@@ -8,18 +8,18 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
-extern char nv_mutex_obj __asm__("d_08380ee0");
+extern nv_trace nv_trace_obj __asm__("d_08380c34");
+extern char nv_trace_guard __asm__("d_08380c24");
+extern char nv_mutex_obj __asm__("d_08381368");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void _ZdaPv(void *p);
-void nv_codec_trace_tcf(void) __asm__("FUN_080d3d00");
-void nv_mutex_destroy(void *m) __asm__("FUN_08165400");
-void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
+void nv_codec_trace_tcf(void) __asm__("FUN_080d40e0");
+void nv_mutex_destroy(void *m) __asm__("FUN_081657e0");
+void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2d40");
 
-extern const char s_unsupported_res[] __asm__("s_082aa9e4");
+extern const char s_unsupported_res[] __asm__("s_082aae6c");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -70,10 +70,10 @@ struct nv_fmt {
     unsigned int h;
 };
 
-int nv_codec_start_base(nv_codec *self) __asm__("FUN_080dd8c0");
-int nv_codec_stop_base(nv_codec *self) __asm__("FUN_080dd8e0");
-int nv_codec_open_base(nv_codec *self, nv_fmt *f) __asm__("FUN_080ddc00");
-int nv_codec_x_base(nv_codec *self, void *a) __asm__("FUN_080de1c0");
+int nv_codec_start_base(nv_codec *self) __asm__("FUN_080ddca0");
+int nv_codec_stop_base(nv_codec *self) __asm__("FUN_080ddcc0");
+int nv_codec_open_base(nv_codec *self, nv_fmt *f) __asm__("FUN_080ddfe0");
+int nv_codec_x_base(nv_codec *self, void *a) __asm__("FUN_080de5a0");
 
 static inline void nv_codec_notify(nv_codec *self, int what)
 {
@@ -82,7 +82,7 @@ static inline void nv_codec_notify(nv_codec *self, int what)
         n->obj->notify(n->id, what);
 }
 
-int nv_codec_start(nv_codec *self) __asm__("FUN_080d3ae0");
+int nv_codec_start(nv_codec *self) __asm__("FUN_080d3ec0");
 int nv_codec_start(nv_codec *self)
 {
     nv_codec_notify(self, 3);
@@ -94,7 +94,7 @@ int nv_codec_start(nv_codec *self)
     return nv_codec_start_base(self);
 }
 
-int nv_codec_stop(nv_codec *self) __asm__("FUN_080d3b40");
+int nv_codec_stop(nv_codec *self) __asm__("FUN_080d3f20");
 int nv_codec_stop(nv_codec *self)
 {
     nv_codec_notify(self, 4);
@@ -106,7 +106,7 @@ int nv_codec_stop(nv_codec *self)
     return nv_codec_stop_base(self);
 }
 
-int nv_codec_open(nv_codec *self, nv_fmt *f) __asm__("FUN_080d3ba0");
+int nv_codec_open(nv_codec *self, nv_fmt *f) __asm__("FUN_080d3f80");
 int nv_codec_open(nv_codec *self, nv_fmt *f)
 {
     nv_codec_notify(self, 5);
@@ -120,14 +120,14 @@ int nv_codec_open(nv_codec *self, nv_fmt *f)
     return r;
 }
 
-int nv_codec_check(nv_codec *self, void *a) __asm__("FUN_080d3c80");
+int nv_codec_check(nv_codec *self, void *a) __asm__("FUN_080d4060");
 int nv_codec_check(nv_codec *self, void *a)
 {
     nv_codec_notify(self, 6);
     return a ? 0 : 0x8000000e;
 }
 
-int nv_codec_x(nv_codec *self, void *a) __asm__("FUN_080d3cc0");
+int nv_codec_x(nv_codec *self, void *a) __asm__("FUN_080d40a0");
 int nv_codec_x(nv_codec *self, void *a)
 {
     nv_codec_notify(self, 0);
@@ -140,7 +140,7 @@ void nv_codec_trace_tcf(void)
         _ZdaPv(nv_trace_obj.buf);
 }
 
-void nv_codec_mutex_tcf(void) __asm__("FUN_080d3d40");
+void nv_codec_mutex_tcf(void) __asm__("FUN_080d4120");
 void nv_codec_mutex_tcf(void)
 {
     nv_mutex_destroy(&nv_mutex_obj);

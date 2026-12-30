@@ -46,8 +46,8 @@ struct nvma_vip_ops {
     int (*enable)(struct nvma_vip *v, int on);
 };
 
-extern struct nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
-extern int nvma_error __asm__("d_0838215c");
+extern struct nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c58fc");
+extern int nvma_error __asm__("d_083825e4");
 extern unsigned aa_vearly_n;
 
 struct nvma_vip_buf *aa_vprev_src = 0;

@@ -137,33 +137,33 @@ struct nv_cap {
     unsigned frames;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
-extern const char s_render_failed[] __asm__("s_082a58b4");
+extern nv_trace nv_trace_obj __asm__("d_08380c34");
+extern char nv_trace_guard __asm__("d_08380c24");
+extern const char s_render_failed[] __asm__("s_082a5d3c");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
 extern "C" void *memcpy(void *d, const void *s, unsigned n);
-void nv_trace_tcf(void) __asm__("FUN_080a0d20");
-void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
-int nv_get_error(void) __asm__("FUN_08150aa0");
-const char *nv_error_str(int err) __asm__("FUN_081506a0");
-int nvma_layer_show(nvma_surf *s, nvma_layer *l) __asm__("FUN_0814d2c0");
-int nvma_layer_surf_done(nvma_surf *s, nvma_layer *l, unsigned long long *out) __asm__("FUN_0814cfc0");
-int nvma_layer_surf_poll(nvma_surf *s, nvma_layer *l, int *busy, unsigned long long *out) __asm__("FUN_0814d0a0");
+void nv_trace_tcf(void) __asm__("FUN_080a1100");
+void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2d40");
+int nv_get_error(void) __asm__("FUN_08150e80");
+const char *nv_error_str(int err) __asm__("FUN_08150a80");
+int nvma_layer_show(nvma_surf *s, nvma_layer *l) __asm__("FUN_0814d6a0");
+int nvma_layer_surf_done(nvma_surf *s, nvma_layer *l, unsigned long long *out) __asm__("FUN_0814d3a0");
+int nvma_layer_surf_poll(nvma_surf *s, nvma_layer *l, int *busy, unsigned long long *out) __asm__("FUN_0814d480");
 int nvma_mixer_render(nvma_mixer *m, nvma_surf *src, const nv_rect *srect, nvma_surf *dst, const nv_rect *drect,
-                      nvma_surf *sub, const nv_rect *subrect) __asm__("FUN_08148a40");
-int nv_iqueue_put(void *q, void *const *v, int timeout) __asm__("FUN_080a2160");
-void nv_rect_state_set_mode(nv_rect_state *s, int mode) __asm__("FUN_080a0b20");
-int nv_rect_state_mode(const nv_rect_state *s) __asm__("FUN_080a0b40");
-void nv_rect_state_set_a(nv_rect_state *s, int x, int y, int w, int h) __asm__("FUN_080a0ba0");
-void nv_rect_state_set_b(nv_rect_state *s, int x, int y, int w, int h) __asm__("FUN_080a0be0");
-const nv_rect *nv_rect_state_a(nv_rect_state *s) __asm__("FUN_080a0c20");
-const nv_rect *nv_rect_state_b(nv_rect_state *s) __asm__("FUN_080a0c40");
-int nv_rect_state_pending(nv_rect_state *s) __asm__("FUN_080a0c80");
+                      nvma_surf *sub, const nv_rect *subrect) __asm__("FUN_08148e20");
+int nv_iqueue_put(void *q, void *const *v, int timeout) __asm__("FUN_080a2540");
+void nv_rect_state_set_mode(nv_rect_state *s, int mode) __asm__("FUN_080a0f00");
+int nv_rect_state_mode(const nv_rect_state *s) __asm__("FUN_080a0f20");
+void nv_rect_state_set_a(nv_rect_state *s, int x, int y, int w, int h) __asm__("FUN_080a0f80");
+void nv_rect_state_set_b(nv_rect_state *s, int x, int y, int w, int h) __asm__("FUN_080a0fc0");
+const nv_rect *nv_rect_state_a(nv_rect_state *s) __asm__("FUN_080a1000");
+const nv_rect *nv_rect_state_b(nv_rect_state *s) __asm__("FUN_080a1020");
+int nv_rect_state_pending(nv_rect_state *s) __asm__("FUN_080a1060");
 int nedl_aspect_fit(nv_cap *self, nvma_surf *s, nv_rect *src, nv_rect *dst, float out_aspect, float aspect, urect a,
-                    urect b, int m0, int m1) __asm__("FUN_0809e420");
-void nedl_render_black_bar(nv_cap *self, nvma_surf *s, const nv_rect *r) __asm__("FUN_0809e8e0");
+                    urect b, int m0, int m1) __asm__("FUN_0809e800");
+void nedl_render_black_bar(nv_cap *self, nvma_surf *s, const nv_rect *r) __asm__("FUN_0809ecc0");
 
 extern "C" int aa_weave(void *cap);
 extern "C" void aa_capstat(void *cap);
@@ -171,7 +171,7 @@ extern "C" int aa_single(int first);
 extern "C" int aa_early_skip(void *sink, void *surf);
 extern "C" void aa_wait_begin(void *sink);
 extern "C" void aa_wait_end(void);
-int nv_frame_done(nv_cap *self, nvma_surf *v, bool f) __asm__("FUN_0809d4c0");
+int nv_frame_done(nv_cap *self, nvma_surf *v, bool f) __asm__("FUN_0809d8a0");
 
 static inline nv_trace *nv_trace_get(void)
 {

@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("d_08380c34");
+extern char nv_trace_guard __asm__("d_08380c24");
 
 extern "C" int atexit(void (*fn)(void));
 extern "C" void *_Znaj(unsigned int n);
@@ -22,8 +22,8 @@ extern "C" int strcmp(const char *a, const char *b);
 extern "C" int sprintf(char *s, const char *fmt, ...);
 extern "C" int pthread_getschedparam(int tid, int *policy, void *param);
 extern "C" int pthread_setschedparam(int tid, int policy, const void *param);
-void nv_bt_trace_tcf(void) __asm__("FUN_080f63a0");
-void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
+void nv_bt_trace_tcf(void) __asm__("FUN_080f6780");
+void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2d40");
 extern "C" void nv_bt_latm_reset(int rate);
 extern "C" void nv_bt_src_clear_stop(void *dev);
 extern "C" void iom_dbg_line(const char *line, int len);
@@ -34,18 +34,18 @@ struct nv_sched_param {
     int reserved[8];
 };
 
-extern const char s_bt_prefix[] __asm__("s_082afb48");
-extern const char s_bt_bad_format[] __asm__("s_082afb4c");
-extern const char s_bt_pcm[] __asm__("s_082afb74");
-extern const char s_bt_sbc[] __asm__("s_082afb78");
-extern const char s_bt_opening[] __asm__("s_082afb7c");
-extern const char s_bt_invalid_format[] __asm__("s_082afbd0");
-extern const char s_bt_no_format[] __asm__("s_082afc08");
-extern const char s_bt_no_channels[] __asm__("s_082afc3c");
-extern const char s_bt_no_bits[] __asm__("s_082afc70");
-extern const char s_bt_no_sf[] __asm__("s_082afca0");
-extern const char s_bt_no_prefix[] __asm__("s_082afcd0");
-extern const char s_bt_bad_name[] __asm__("s_082afcf0");
+extern const char s_bt_prefix[] __asm__("s_082affd0");
+extern const char s_bt_bad_format[] __asm__("s_082affd4");
+extern const char s_bt_pcm[] __asm__("s_082afffc");
+extern const char s_bt_sbc[] __asm__("s_082b0000");
+extern const char s_bt_opening[] __asm__("s_082b0004");
+extern const char s_bt_invalid_format[] __asm__("s_082b0058");
+extern const char s_bt_no_format[] __asm__("s_082b0090");
+extern const char s_bt_no_channels[] __asm__("s_082b00c4");
+extern const char s_bt_no_bits[] __asm__("s_082b00f8");
+extern const char s_bt_no_sf[] __asm__("s_082b0128");
+extern const char s_bt_no_prefix[] __asm__("s_082b0158");
+extern const char s_bt_bad_name[] __asm__("s_082b0178");
 
 static inline nv_trace *nv_trace_get()
 {
@@ -88,7 +88,7 @@ struct NvBtSrc {
     NvBtFmt f;
 };
 
-int nv_bt_src_parse(NvBtSrc *s, const char *name) __asm__("FUN_080f5400");
+int nv_bt_src_parse(NvBtSrc *s, const char *name) __asm__("FUN_080f57e0");
 int nv_bt_src_parse(NvBtSrc *const s, const char *p)
 {
     char buf[80];

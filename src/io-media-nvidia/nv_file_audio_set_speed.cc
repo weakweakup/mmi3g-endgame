@@ -2,13 +2,13 @@
 /* asmtree-syms: fprintf=0x0804557c _Znaj=0x08044fdc atexit=0x08045b1c __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Unregister=0x082952a0 _Unwind_SjLj_Resume=0x082958a0 */
 #include "nv_file_audio.h"
 
-extern const char s_fa_info_failed[] __asm__("s_082a99d4");
-extern const char s_fa_start_failed[] __asm__("s_082a9a00");
-extern const char s_fa_seek_failed[] __asm__("s_082a9a28");
-extern const char s_fa_speed_failed[] __asm__("s_082a9a58");
+extern const char s_fa_info_failed[] __asm__("s_082a9e5c");
+extern const char s_fa_start_failed[] __asm__("s_082a9e88");
+extern const char s_fa_seek_failed[] __asm__("s_082a9eb0");
+extern const char s_fa_speed_failed[] __asm__("s_082a9ee0");
 
 extern "C" void iom_dbg_line(const char *line, int len);
-int nv_file_audio_set_speed(NvFileAudio *f, float speed) __asm__("FUN_080cda00");
+int nv_file_audio_set_speed(NvFileAudio *f, float speed) __asm__("FUN_080cdde0");
 int nv_file_audio_set_speed(NvFileAudio *const f, float speed)
 {
     long long t = 0;

@@ -4,8 +4,8 @@ struct dbg {
     int verbose;
 };
 
-#define DBG ((volatile struct dbg *)0x08380734)
-#define DBG_TIME ((long *)0x083807c4)
+#define DBG ((volatile struct dbg *)0x08380bbc)
+#define DBG_TIME ((long *)0x08380c4c)
 
 #define TRACE(level, fmt, ...)                                                                     \
     do {                                                                                           \

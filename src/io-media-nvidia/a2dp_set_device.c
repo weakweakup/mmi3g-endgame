@@ -4,9 +4,9 @@ struct dbg {
     int verbose;
 };
 
-#define DBG ((volatile struct dbg *)0x08380734)
+#define DBG ((volatile struct dbg *)0x08380bbc)
 #define alloca(n) ((((n) + 3) & ~3) < __stackavail() ? __builtin_alloca(n) : 0)
-#define DBG_TIME ((long *)0x083807c4)
+#define DBG_TIME ((long *)0x08380c4c)
 
 #define TRACE(fmt, msg)                                                                    \
     do {                                                                                   \

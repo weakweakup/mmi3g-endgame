@@ -113,26 +113,26 @@ struct NvGraph {
     float aspect;
 };
 
-int nv_avsync_create(NvClock **c) __asm__("FUN_08179f40");
-void nv_demux_init(NvDemux *d) __asm__("FUN_08105880");
-void nv_demux_free(NvDemux *d) __asm__("FUN_081058e0");
-int nv_demux_attach(NvDemux *d, void *cb) __asm__("FUN_08105920");
-int nv_demux_detach(NvDemux *d) __asm__("FUN_08105940");
-int nv_demux_open(NvDemux *d, const char *url, int type) __asm__("FUN_08105980");
-int nv_demux_info(NvDemux *d, NvInfo *i) __asm__("FUN_081059e0");
-int nv_demux_start(NvDemux *d) __asm__("FUN_08105a20");
-int nv_demux_stop(NvDemux *d) __asm__("FUN_08105aa0");
-int nv_demux_kick(NvDemux *d) __asm__("FUN_08105b20");
-int nv_demux_vinfo(NvDemux *d, NvVReq *r) __asm__("FUN_08105be0");
-int nv_demux_ainfo(NvDemux *d, void *conf) __asm__("FUN_08105c20");
-void nv_vreq_init(NvVReq *r) __asm__("FUN_080de5a0");
-void nv_holder_init(NvHolder *h) __asm__("FUN_080de7a0");
-void nv_holder_free(NvHolder *h) __asm__("FUN_080de800");
-int nv_holder_set(NvHolder *h, void *cb, void *clock) __asm__("FUN_080de840");
-int nv_holder_close(NvHolder *h) __asm__("FUN_080de880");
-int nv_holder_eos(NvHolder *h) __asm__("FUN_080de940");
-int nv_holder_push(NvHolder *h, void *buf) __asm__("FUN_080de980");
-int nv_holder_configure(NvHolder *h, NvVReq *r) __asm__("FUN_080dea00");
+int nv_avsync_create(NvClock **c) __asm__("FUN_0817a320");
+void nv_demux_init(NvDemux *d) __asm__("FUN_08105c60");
+void nv_demux_free(NvDemux *d) __asm__("FUN_08105cc0");
+int nv_demux_attach(NvDemux *d, void *cb) __asm__("FUN_08105d00");
+int nv_demux_detach(NvDemux *d) __asm__("FUN_08105d20");
+int nv_demux_open(NvDemux *d, const char *url, int type) __asm__("FUN_08105d60");
+int nv_demux_info(NvDemux *d, NvInfo *i) __asm__("FUN_08105dc0");
+int nv_demux_start(NvDemux *d) __asm__("FUN_08105e00");
+int nv_demux_stop(NvDemux *d) __asm__("FUN_08105e80");
+int nv_demux_kick(NvDemux *d) __asm__("FUN_08105f00");
+int nv_demux_vinfo(NvDemux *d, NvVReq *r) __asm__("FUN_08105fc0");
+int nv_demux_ainfo(NvDemux *d, void *conf) __asm__("FUN_08106000");
+void nv_vreq_init(NvVReq *r) __asm__("FUN_080de980");
+void nv_holder_init(NvHolder *h) __asm__("FUN_080deb80");
+void nv_holder_free(NvHolder *h) __asm__("FUN_080debe0");
+int nv_holder_set(NvHolder *h, void *cb, void *clock) __asm__("FUN_080dec20");
+int nv_holder_close(NvHolder *h) __asm__("FUN_080dec60");
+int nv_holder_eos(NvHolder *h) __asm__("FUN_080ded20");
+int nv_holder_push(NvHolder *h, void *buf) __asm__("FUN_080ded60");
+int nv_holder_configure(NvHolder *h, NvVReq *r) __asm__("FUN_080dede0");
 
 struct VidBuf {
     virtual int AddRef();

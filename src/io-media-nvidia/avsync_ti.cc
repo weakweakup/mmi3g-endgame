@@ -56,28 +56,28 @@ struct gt_clock {
     gt_map *map;
 };
 
-extern const char gt_s_no_clock[] __asm__("s_082bc4fc");
-extern const char gt_s_no_map[] __asm__("s_082bc520");
-extern const char gt_s_create_failed[] __asm__("s_082bc548");
-extern const char gt_s_attach_failed[] __asm__("s_082bc574");
-extern const char gt_s_detach_failed[] __asm__("s_082bc5a0");
-extern const char gt_s_start_failed[] __asm__("s_082bc5cc");
-extern const char gt_s_speed_failed[] __asm__("s_082bc5f0");
-extern const char gt_s_abort_failed[] __asm__("s_082bc618");
-extern const char gt_s_destroy_failed[] __asm__("s_082bc63c");
+extern const char gt_s_no_clock[] __asm__("s_082bc984");
+extern const char gt_s_no_map[] __asm__("s_082bc9a8");
+extern const char gt_s_create_failed[] __asm__("s_082bc9d0");
+extern const char gt_s_attach_failed[] __asm__("s_082bc9fc");
+extern const char gt_s_detach_failed[] __asm__("s_082bca28");
+extern const char gt_s_start_failed[] __asm__("s_082bca54");
+extern const char gt_s_speed_failed[] __asm__("s_082bca78");
+extern const char gt_s_abort_failed[] __asm__("s_082bcaa0");
+extern const char gt_s_destroy_failed[] __asm__("s_082bcac4");
 
-int gt_mem_alloc(int dev, int client) __asm__("FUN_08159000");
-int gt_ctx_alloc(gt_dsp *d, int mem, int *id) __asm__("FUN_081598a0");
-int gt_mem_map(int dev, int client, int ctx, int addr, int size, gt_map *m) __asm__("FUN_08159300");
-void gt_event_free(int dev, int client, int mem) __asm__("FUN_08159600");
-int gt_mem_unmap(int dev, int client, int ctx) __asm__("FUN_08159560");
-int gt_ctx_free(gt_dsp *d, int id) __asm__("FUN_08159920");
-void gt_cache_inval(void *p, unsigned int n) __asm__("FUN_08159860");
-int gt_msg_send(gt_dsp *d, int id, gt_msg *m, int b) __asm__("FUN_081596e0");
+int gt_mem_alloc(int dev, int client) __asm__("FUN_081593e0");
+int gt_ctx_alloc(gt_dsp *d, int mem, int *id) __asm__("FUN_08159c80");
+int gt_mem_map(int dev, int client, int ctx, int addr, int size, gt_map *m) __asm__("FUN_081596e0");
+void gt_event_free(int dev, int client, int mem) __asm__("FUN_081599e0");
+int gt_mem_unmap(int dev, int client, int ctx) __asm__("FUN_08159940");
+int gt_ctx_free(gt_dsp *d, int id) __asm__("FUN_08159d00");
+void gt_cache_inval(void *p, unsigned int n) __asm__("FUN_08159c40");
+int gt_msg_send(gt_dsp *d, int id, gt_msg *m, int b) __asm__("FUN_08159ac0");
 
-int gt_clock_cmd(gt_dsp *d, gt_clock *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_08226a40");
+int gt_clock_cmd(gt_dsp *d, gt_clock *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_08226e20");
 
-int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out) __asm__("FUN_08226840");
+int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out) __asm__("FUN_08226c20");
 int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out)
 {
     *out = (gt_clock *)malloc(sizeof(gt_clock));
@@ -109,7 +109,7 @@ int nvTiAVSyncCreateClock(gt_dsp *d, gt_clock **out)
     return 0;
 }
 
-int nvTiAVSyncAttachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec) __asm__("FUN_08226980");
+int nvTiAVSyncAttachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec) __asm__("FUN_08226d60");
 int nvTiAVSyncAttachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec)
 {
     int video = codec->ci->kind == 2;
@@ -120,7 +120,7 @@ int nvTiAVSyncAttachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec)
     return 0;
 }
 
-int nvTiAVSyncDetachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec) __asm__("FUN_082269e0");
+int nvTiAVSyncDetachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec) __asm__("FUN_08226dc0");
 int nvTiAVSyncDetachCodec(gt_dsp *d, gt_clock *c, gt_codec *codec)
 {
     int video = codec->ci->kind == 2;
@@ -146,7 +146,7 @@ int gt_clock_cmd(gt_dsp *d, gt_clock *c, unsigned short cmd, unsigned short flag
     return r;
 }
 
-int nvTiAVSyncStart(gt_dsp *d, gt_clock *c) __asm__("FUN_08226a80");
+int nvTiAVSyncStart(gt_dsp *d, gt_clock *c) __asm__("FUN_08226e60");
 int nvTiAVSyncStart(gt_dsp *d, gt_clock *c)
 {
     c->speed = 1.0f;
@@ -159,7 +159,7 @@ int nvTiAVSyncStart(gt_dsp *d, gt_clock *c)
     return 0;
 }
 
-int nvTiAVSyncSetSpeed(gt_dsp *d, gt_clock *c, float speed) __asm__("FUN_08226b40");
+int nvTiAVSyncSetSpeed(gt_dsp *d, gt_clock *c, float speed) __asm__("FUN_08226f20");
 int nvTiAVSyncSetSpeed(gt_dsp *d, gt_clock *c, float speed)
 {
     c->speed = speed;
@@ -170,20 +170,20 @@ int nvTiAVSyncSetSpeed(gt_dsp *d, gt_clock *c, float speed)
     return 0;
 }
 
-int nvTiAVSyncGetSpeed(gt_dsp *d, gt_clock *c, float *speed) __asm__("FUN_08226c00");
+int nvTiAVSyncGetSpeed(gt_dsp *d, gt_clock *c, float *speed) __asm__("FUN_08226fe0");
 int nvTiAVSyncGetSpeed(gt_dsp *d, gt_clock *c, float *speed)
 {
     *speed = c->speed;
     return 0;
 }
 
-int nvTiAVSyncSetClock(gt_dsp *d, gt_clock *c, long long t) __asm__("FUN_08226c20");
+int nvTiAVSyncSetClock(gt_dsp *d, gt_clock *c, long long t) __asm__("FUN_08227000");
 int nvTiAVSyncSetClock(gt_dsp *d, gt_clock *c, long long t)
 {
     return 0;
 }
 
-int nvTiAVSyncGetClock(gt_dsp *d, gt_clock *c, long long *t) __asm__("FUN_08226c40");
+int nvTiAVSyncGetClock(gt_dsp *d, gt_clock *c, long long *t) __asm__("FUN_08227020");
 int nvTiAVSyncGetClock(gt_dsp *d, gt_clock *c, long long *t)
 {
     gt_cache_inval(c->map->time, 8);
@@ -198,7 +198,7 @@ int nvTiAVSyncGetClock(gt_dsp *d, gt_clock *c, long long *t)
     return 0;
 }
 
-int nvTiAVSyncAbort(gt_dsp *d, gt_clock *c) __asm__("FUN_08226ca0");
+int nvTiAVSyncAbort(gt_dsp *d, gt_clock *c) __asm__("FUN_08227080");
 int nvTiAVSyncAbort(gt_dsp *d, gt_clock *c)
 {
     if (gt_clock_cmd(d, c, 0x4000, 7, 0, 0) < 0) {
@@ -208,7 +208,7 @@ int nvTiAVSyncAbort(gt_dsp *d, gt_clock *c)
     return 0;
 }
 
-int nvTiAVSyncDestroyClock(gt_dsp *d, gt_clock *c) __asm__("FUN_08226d00");
+int nvTiAVSyncDestroyClock(gt_dsp *d, gt_clock *c) __asm__("FUN_082270e0");
 int nvTiAVSyncDestroyClock(gt_dsp *d, gt_clock *c)
 {
     if (gt_clock_cmd(d, c, 0x4000, 1, 0, 0) < 0) {

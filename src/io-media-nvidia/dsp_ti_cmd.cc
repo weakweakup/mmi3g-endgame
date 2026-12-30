@@ -58,28 +58,28 @@ struct DspCodec {
 
 struct DspWatch;
 
-int dsp_msg_send(DspWatch *w, int id, DspMsg *m, int b) __asm__("FUN_081596e0");
+int dsp_msg_send(DspWatch *w, int id, DspMsg *m, int b) __asm__("FUN_08159ac0");
 
-extern const char s_mp2v[] __asm__("s_082b40f8");
-extern const char s_mpg4[] __asm__("s_082b4100");
-extern const char s_pcm[] __asm__("s_082b4108");
-extern const char s_mp3dec[] __asm__("s_082b410c");
-extern const char s_mp3enc[] __asm__("s_082b4114");
-extern const char s_ac3dec[] __asm__("s_082b411c");
-extern const char s_wmadec[] __asm__("s_082b4124");
-extern const char s_div3[] __asm__("s_082b412c");
-extern const char s_dtsdec[] __asm__("s_082b4134");
-extern const char s_aacdec[] __asm__("s_082b413c");
-extern const char s_sbcenc[] __asm__("s_082b4144");
-extern const char s_wmvdec[] __asm__("s_082b414c");
-extern const char s_h264bp[] __asm__("s_082b4154");
-extern const char s_h264mp[] __asm__("s_082b4160");
-extern const char s_sbcdec[] __asm__("s_082b416c");
-extern const char s_unsupported[] __asm__("s_082b4174");
-extern const char s_start_failed[] __asm__("s_082b41b4");
-extern const char s_abort_failed[] __asm__("s_082b41d4");
+extern const char s_mp2v[] __asm__("s_082b4580");
+extern const char s_mpg4[] __asm__("s_082b4588");
+extern const char s_pcm[] __asm__("s_082b4590");
+extern const char s_mp3dec[] __asm__("s_082b4594");
+extern const char s_mp3enc[] __asm__("s_082b459c");
+extern const char s_ac3dec[] __asm__("s_082b45a4");
+extern const char s_wmadec[] __asm__("s_082b45ac");
+extern const char s_div3[] __asm__("s_082b45b4");
+extern const char s_dtsdec[] __asm__("s_082b45bc");
+extern const char s_aacdec[] __asm__("s_082b45c4");
+extern const char s_sbcenc[] __asm__("s_082b45cc");
+extern const char s_wmvdec[] __asm__("s_082b45d4");
+extern const char s_h264bp[] __asm__("s_082b45dc");
+extern const char s_h264mp[] __asm__("s_082b45e8");
+extern const char s_sbcdec[] __asm__("s_082b45f4");
+extern const char s_unsupported[] __asm__("s_082b45fc");
+extern const char s_start_failed[] __asm__("s_082b463c");
+extern const char s_abort_failed[] __asm__("s_082b465c");
 
-int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_081469a0");
+int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_08146d80");
 int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b)
 {
     DspMsg *m = &c->msg;
@@ -95,7 +95,7 @@ int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short f
     return r;
 }
 
-void dsp_codec_reset(DspCodec *c) __asm__("FUN_08146a00");
+void dsp_codec_reset(DspCodec *c) __asm__("FUN_08146de0");
 void dsp_codec_reset(DspCodec *c)
 {
     c->x98 = 1;
@@ -106,7 +106,7 @@ void dsp_codec_reset(DspCodec *c)
     c->xa8 = 0;
 }
 
-int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci) __asm__("FUN_08146a40");
+int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci) __asm__("FUN_08146e20");
 int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci)
 {
     unsigned short t;
@@ -175,7 +175,7 @@ int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci)
     return 0;
 }
 
-int dsp_codec_start(DspWatch *w, DspCodec *c) __asm__("FUN_08146c40");
+int dsp_codec_start(DspWatch *w, DspCodec *c) __asm__("FUN_08147020");
 int dsp_codec_start(DspWatch *w, DspCodec *c)
 {
     if (dsp_codec_cmd(w, c, 0x4000, 4, 0, 0) < 0) {
@@ -185,7 +185,7 @@ int dsp_codec_start(DspWatch *w, DspCodec *c)
     return 0;
 }
 
-void dsp_codec_fill(DspCodec *c, unsigned int *n) __asm__("FUN_08146ca0");
+void dsp_codec_fill(DspCodec *c, unsigned int *n) __asm__("FUN_08147080");
 void dsp_codec_fill(DspCodec *c, unsigned int *n)
 {
     unsigned int size = c->size;
@@ -197,7 +197,7 @@ void dsp_codec_fill(DspCodec *c, unsigned int *n)
         *n = wr + (size - rd);
 }
 
-int dsp_codec_abort(DspWatch *w, DspCodec *c) __asm__("FUN_08146ce0");
+int dsp_codec_abort(DspWatch *w, DspCodec *c) __asm__("FUN_081470c0");
 int dsp_codec_abort(DspWatch *w, DspCodec *c)
 {
     unsigned int used;

@@ -8,8 +8,8 @@ struct nv_trace {
     char *buf;
 };
 
-extern nv_trace nv_trace_obj __asm__("d_083807ac");
-extern char nv_trace_guard __asm__("d_0838079c");
+extern nv_trace nv_trace_obj __asm__("d_08380c34");
+extern char nv_trace_guard __asm__("d_08380c24");
 
 extern "C" {
 int atexit(void (*fn)(void));
@@ -20,15 +20,15 @@ int devctl(int fd, int dcmd, void *data, unsigned nbytes, int *info);
 int *__get_errno_ptr(void);
 }
 
-void nv_bt_trace_tcf(void) __asm__("FUN_080f63a0");
-void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2960");
+void nv_bt_trace_tcf(void) __asm__("FUN_080f6780");
+void nv_trace_print(nv_trace *t, int level, const char *fmt, ...) __asm__("FUN_080a2d40");
 
-extern const char s_assert[] __asm__("s_082afb04");
-extern const char s_bt_read_failed[] __asm__("s_082afd8c");
-extern const char s_bt_stopped[] __asm__("s_082afdb8");
-extern const char s_m_pt[] __asm__("s_082afde0");
-extern const char s_nvptr_h[] __asm__("s_082afde8");
-extern const char s_not_m_pt[] __asm__("s_082afe00");
+extern const char s_assert[] __asm__("s_082aff8c");
+extern const char s_bt_read_failed[] __asm__("s_082b0214");
+extern const char s_bt_stopped[] __asm__("s_082b0240");
+extern const char s_m_pt[] __asm__("s_082b0268");
+extern const char s_nvptr_h[] __asm__("s_082b0270");
+extern const char s_not_m_pt[] __asm__("s_082b0288");
 #define NV_STDERR ((void *)0x08380678)
 
 static inline nv_trace *nv_trace_get()
@@ -147,8 +147,8 @@ struct NvBtSrc {
     char queue[4];
 };
 
-int nv_bq_get(void *q, NvBuf **out) __asm__("FUN_08106bc0");
-void nv_src_notify(NvBtSrc *s, int x) __asm__("FUN_080f77a0");
+int nv_bq_get(void *q, NvBuf **out) __asm__("FUN_08106fa0");
+void nv_src_notify(NvBtSrc *s, int x) __asm__("FUN_080f7b80");
 extern "C" int nv_bt_latm_read(void *src, void *fp, unsigned char *buf, unsigned cap, unsigned *len);
 extern "C" int a2dp_count_rd(const unsigned char *data, unsigned len, int codec);
 extern "C" void a2dp_read_begin(void);
@@ -190,7 +190,7 @@ extern "C" void nv_bt_src_clear_stop(void *dev)
         bt_stop_src = 0;
 }
 
-bool nv_bt_src_read(NvBtSrc *s) __asm__("FUN_080f5d20");
+bool nv_bt_src_read(NvBtSrc *s) __asm__("FUN_080f6100");
 bool nv_bt_src_read(NvBtSrc *s)
 {
     bool ret;

@@ -129,33 +129,33 @@ struct DspWait {
     int d[2];
 };
 
-extern const char s_chaninfo[] __asm__("s_082b3f2c");
-extern const char s_context[] __asm__("s_082b3f58");
-extern const char s_wrong_id[] __asm__("s_082b3f84");
-extern const char s_load_failed[] __asm__("s_082b3fb8");
-extern const char s_get_info[] __asm__("s_082b3fdc");
-extern const char s_init_failed[] __asm__("s_082b400c");
-extern const char s_memmap[] __asm__("s_082b402c");
-extern const char s_config_failed[] __asm__("s_082b4054");
-extern const char s_block[] __asm__("s_082b4078");
+extern const char s_chaninfo[] __asm__("s_082b43b4");
+extern const char s_context[] __asm__("s_082b43e0");
+extern const char s_wrong_id[] __asm__("s_082b440c");
+extern const char s_load_failed[] __asm__("s_082b4440");
+extern const char s_get_info[] __asm__("s_082b4464");
+extern const char s_init_failed[] __asm__("s_082b4494");
+extern const char s_memmap[] __asm__("s_082b44b4");
+extern const char s_config_failed[] __asm__("s_082b44dc");
+extern const char s_block[] __asm__("s_082b4500");
 
-int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_081469a0");
-void dsp_codec_reset(DspCodec *c) __asm__("FUN_08146a00");
-int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci) __asm__("FUN_08146a40");
-int dsp_mem_alloc(int id, int client) __asm__("FUN_08159000");
-void dsp_ctx_alloc(DspWatch *w, int mem) __asm__("FUN_081598a0");
-void dsp_mem_free(int id, int client, int mem) __asm__("FUN_08159600");
-void dsp_ctx_free(DspWatch *w, int id) __asm__("FUN_08159920");
-int dsp_ring_attach(DspRing *r, int x, DspChanInfo *ci) __asm__("FUN_08159060");
-void dsp_mem_map(int id, int client, int a, int addr, int size, DspMemMap *m) __asm__("FUN_08159300");
-void dsp_cache_flush(void *p, unsigned int n) __asm__("FUN_08159840");
-void dsp_cache_inval(void *p, unsigned int n) __asm__("FUN_08159860");
-void dsp_wait_init(DspWait *t, int a, unsigned int n) __asm__("FUN_08159880");
-int dsp_msg_wait(DspWatch *w, int id, int ctx, DspWait *t) __asm__("FUN_08159640");
-void dsp_sum(const void *p, unsigned int n, char *sum) __asm__("FUN_08159ba0");
+int dsp_codec_cmd(DspWatch *w, DspCodec *c, unsigned short cmd, unsigned short flags, int a, int b) __asm__("FUN_08146d80");
+void dsp_codec_reset(DspCodec *c) __asm__("FUN_08146de0");
+int dsp_codec_info(const char *name, unsigned short *type, DspChanInfo *ci) __asm__("FUN_08146e20");
+int dsp_mem_alloc(int id, int client) __asm__("FUN_081593e0");
+void dsp_ctx_alloc(DspWatch *w, int mem) __asm__("FUN_08159c80");
+void dsp_mem_free(int id, int client, int mem) __asm__("FUN_081599e0");
+void dsp_ctx_free(DspWatch *w, int id) __asm__("FUN_08159d00");
+int dsp_ring_attach(DspRing *r, int x, DspChanInfo *ci) __asm__("FUN_08159440");
+void dsp_mem_map(int id, int client, int a, int addr, int size, DspMemMap *m) __asm__("FUN_081596e0");
+void dsp_cache_flush(void *p, unsigned int n) __asm__("FUN_08159c20");
+void dsp_cache_inval(void *p, unsigned int n) __asm__("FUN_08159c40");
+void dsp_wait_init(DspWait *t, int a, unsigned int n) __asm__("FUN_08159c60");
+int dsp_msg_wait(DspWatch *w, int id, int ctx, DspWait *t) __asm__("FUN_08159a20");
+void dsp_sum(const void *p, unsigned int n, char *sum) __asm__("FUN_08159f80");
 
-int dsp_ring_write(DspWatch *w, DspCodec *c, unsigned int *pos, const char *src, unsigned int len) __asm__("FUN_081461e0");
-int dsp_send_data(DspWatch *w, DspCodec *c, const void *src, unsigned int len, bool valid, int ts) __asm__("FUN_08146320");
+int dsp_ring_write(DspWatch *w, DspCodec *c, unsigned int *pos, const char *src, unsigned int len) __asm__("FUN_081465c0");
+int dsp_send_data(DspWatch *w, DspCodec *c, const void *src, unsigned int len, bool valid, int ts) __asm__("FUN_08146700");
 int dsp_send_data(DspWatch *w, DspCodec *c, const void *src, unsigned int len, bool valid, int ts)
 {
     int rc = 0;

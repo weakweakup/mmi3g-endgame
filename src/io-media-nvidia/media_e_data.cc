@@ -31,12 +31,12 @@ struct NvDataReq {
 
 static inline bool NV_FAILED(int r) { return r < 0; }
 
-int media_e_base_data(NvMedia *m, NvDataReq *r) __asm__("FUN_0818f560");
-int media_e_sink_time(NvSink *s, unsigned char *buf, unsigned int len, int valid, int t) __asm__("FUN_08143a60");
+int media_e_base_data(NvMedia *m, NvDataReq *r) __asm__("FUN_0818f940");
+int media_e_sink_time(NvSink *s, unsigned char *buf, unsigned int len, int valid, int t) __asm__("FUN_08143e40");
 
 extern "C" void iom_dbg_line(const char *line, int len);
 
-int media_e_data(NvMedia *m, NvDataReq *r) __asm__("FUN_080dc3a0");
+int media_e_data(NvMedia *m, NvDataReq *r) __asm__("FUN_080dc780");
 int media_e_data(NvMedia *m, NvDataReq *r)
 {
     NvMediaPriv *p = &m->priv;

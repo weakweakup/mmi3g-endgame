@@ -15,11 +15,11 @@ struct nv_sched_param {
     int reserved[8];
 };
 
-extern const char s_fa_demux_failed[] __asm__("s_082a9950");
-extern const char s_fa_conf_failed[] __asm__("s_082a997c");
-extern const char s_fa_audio_failed[] __asm__("s_082a99a8");
+extern const char s_fa_demux_failed[] __asm__("s_082a9dd8");
+extern const char s_fa_conf_failed[] __asm__("s_082a9e04");
+extern const char s_fa_audio_failed[] __asm__("s_082a9e30");
 
-__asm__(".set _ZN8NvFaConfC1Ev, FUN_080e0280");
+__asm__(".set _ZN8NvFaConfC1Ev, FUN_080e0660");
 
 inline void *operator new(unsigned int, void *p) { return p; }
 
@@ -42,7 +42,7 @@ static inline struct nv_trace *nv_trace_init(void)
     return &nv_trace_obj;
 }
 
-int nv_file_audio_configure(NvFileAudio *const f, const char *url, int arg) __asm__("FUN_080ccee0");
+int nv_file_audio_configure(NvFileAudio *const f, const char *url, int arg) __asm__("FUN_080cd2c0");
 int nv_file_audio_configure(NvFileAudio *const f, const char *url, int arg)
 {
     NvFaScope s(f->notify, f->id, 3);

@@ -45,8 +45,8 @@ struct wms {
     int pad2[2];
 };
 
-extern int wms_count __asm__("d_082c47d0");
-extern const struct wms_attrs wms_attr_template __asm__("d_082a27a0");
+extern int wms_count __asm__("d_082c4c58");
+extern const struct wms_attrs wms_attr_template __asm__("d_082a2c28");
 extern const char fmt_name[] __asm__("s_082a2f58");
 extern const char msg_open_failed[] __asm__("s_082a2f68");
 extern const char msg_opened[] __asm__("s_082a2f94");

@@ -25,24 +25,24 @@ struct nv_dev_slot {
     nv_sdev *dev;
 };
 
-int nv_sdev_create(int type, nv_sdev **out) __asm__("FUN_08113620");
-int nv_dev_slot_set_type(nv_dev_slot *s, int type) __asm__("FUN_08105c60");
+int nv_sdev_create(int type, nv_sdev **out) __asm__("FUN_08113a00");
+int nv_dev_slot_set_type(nv_dev_slot *s, int type) __asm__("FUN_08106040");
 extern "C" void nv_bt_src_stop_begin(void *dev);
 extern "C" void nv_bt_src_start_begin(void *dev);
 
-void nv_dev_slot_reset(nv_dev_slot *s) __asm__("FUN_08105860");
+void nv_dev_slot_reset(nv_dev_slot *s) __asm__("FUN_08105c40");
 void nv_dev_slot_reset(nv_dev_slot *s)
 {
     s->dev = 0;
 }
 
-void nv_dev_slot_init(nv_dev_slot *s) __asm__("FUN_08105880");
+void nv_dev_slot_init(nv_dev_slot *s) __asm__("FUN_08105c60");
 void nv_dev_slot_init(nv_dev_slot *s)
 {
     s->dev = 0;
 }
 
-void nv_dev_slot_free(nv_dev_slot *s) __asm__("FUN_081058a0");
+void nv_dev_slot_free(nv_dev_slot *s) __asm__("FUN_08105c80");
 void nv_dev_slot_free(nv_dev_slot *s)
 {
     if (s->dev) {
@@ -53,7 +53,7 @@ void nv_dev_slot_free(nv_dev_slot *s)
     }
 }
 
-void nv_dev_slot_free2(nv_dev_slot *s) __asm__("FUN_081058e0");
+void nv_dev_slot_free2(nv_dev_slot *s) __asm__("FUN_08105cc0");
 void nv_dev_slot_free2(nv_dev_slot *s)
 {
     if (s->dev) {
@@ -64,14 +64,14 @@ void nv_dev_slot_free2(nv_dev_slot *s)
     }
 }
 
-int nv_dev_slot_set_a(nv_dev_slot *s, int a) __asm__("FUN_08105920");
+int nv_dev_slot_set_a(nv_dev_slot *s, int a) __asm__("FUN_08105d00");
 int nv_dev_slot_set_a(nv_dev_slot *s, int a)
 {
     s->a = a;
     return 0;
 }
 
-int nv_dev_slot_close(nv_dev_slot *s) __asm__("FUN_08105940");
+int nv_dev_slot_close(nv_dev_slot *s) __asm__("FUN_08105d20");
 int nv_dev_slot_close(nv_dev_slot *s)
 {
     int r = 0;
@@ -88,7 +88,7 @@ int nv_dev_slot_close(nv_dev_slot *s)
     return r;
 }
 
-int nv_dev_slot_f6(nv_dev_slot *s, int a, int type) __asm__("FUN_08105980");
+int nv_dev_slot_f6(nv_dev_slot *s, int a, int type) __asm__("FUN_08105d60");
 int nv_dev_slot_f6(nv_dev_slot *s, int a, int type)
 {
     int r = nv_dev_slot_set_type(s, type);
@@ -97,7 +97,7 @@ int nv_dev_slot_f6(nv_dev_slot *s, int a, int type)
     return s->dev->f6(a, type);
 }
 
-int nv_dev_slot_f7(nv_dev_slot *s) __asm__("FUN_081059e0");
+int nv_dev_slot_f7(nv_dev_slot *s) __asm__("FUN_08105dc0");
 int nv_dev_slot_f7(nv_dev_slot *s)
 {
     if (s->dev)
@@ -105,7 +105,7 @@ int nv_dev_slot_f7(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f8(nv_dev_slot *s) __asm__("FUN_08105a20");
+int nv_dev_slot_f8(nv_dev_slot *s) __asm__("FUN_08105e00");
 int nv_dev_slot_f8(nv_dev_slot *s)
 {
     if (s->dev) {
@@ -116,7 +116,7 @@ int nv_dev_slot_f8(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f9(nv_dev_slot *s) __asm__("FUN_08105a60");
+int nv_dev_slot_f9(nv_dev_slot *s) __asm__("FUN_08105e40");
 int nv_dev_slot_f9(nv_dev_slot *s)
 {
     if (s->dev)
@@ -124,7 +124,7 @@ int nv_dev_slot_f9(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f10(nv_dev_slot *s) __asm__("FUN_08105aa0");
+int nv_dev_slot_f10(nv_dev_slot *s) __asm__("FUN_08105e80");
 int nv_dev_slot_f10(nv_dev_slot *s)
 {
     if (s->dev) {
@@ -135,7 +135,7 @@ int nv_dev_slot_f10(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f11(nv_dev_slot *s) __asm__("FUN_08105ae0");
+int nv_dev_slot_f11(nv_dev_slot *s) __asm__("FUN_08105ec0");
 int nv_dev_slot_f11(nv_dev_slot *s)
 {
     if (s->dev)
@@ -143,7 +143,7 @@ int nv_dev_slot_f11(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f12(nv_dev_slot *s) __asm__("FUN_08105b20");
+int nv_dev_slot_f12(nv_dev_slot *s) __asm__("FUN_08105f00");
 int nv_dev_slot_f12(nv_dev_slot *s)
 {
     if (s->dev)
@@ -151,7 +151,7 @@ int nv_dev_slot_f12(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f13(nv_dev_slot *s, int a, int b, int c, long long d) __asm__("FUN_08105b60");
+int nv_dev_slot_f13(nv_dev_slot *s, int a, int b, int c, long long d) __asm__("FUN_08105f40");
 int nv_dev_slot_f13(nv_dev_slot *s, int a, int b, int c, long long d)
 {
     if (s->dev)
@@ -159,7 +159,7 @@ int nv_dev_slot_f13(nv_dev_slot *s, int a, int b, int c, long long d)
     return 0;
 }
 
-int nv_dev_slot_f14(nv_dev_slot *s) __asm__("FUN_08105ba0");
+int nv_dev_slot_f14(nv_dev_slot *s) __asm__("FUN_08105f80");
 int nv_dev_slot_f14(nv_dev_slot *s)
 {
     if (s->dev)
@@ -167,7 +167,7 @@ int nv_dev_slot_f14(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f15(nv_dev_slot *s) __asm__("FUN_08105be0");
+int nv_dev_slot_f15(nv_dev_slot *s) __asm__("FUN_08105fc0");
 int nv_dev_slot_f15(nv_dev_slot *s)
 {
     if (s->dev)
@@ -175,7 +175,7 @@ int nv_dev_slot_f15(nv_dev_slot *s)
     return 0;
 }
 
-int nv_dev_slot_f16(nv_dev_slot *s) __asm__("FUN_08105c20");
+int nv_dev_slot_f16(nv_dev_slot *s) __asm__("FUN_08106000");
 int nv_dev_slot_f16(nv_dev_slot *s)
 {
     if (s->dev)

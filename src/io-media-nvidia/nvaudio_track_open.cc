@@ -5,8 +5,8 @@ struct dbg {
     int verbose;
 };
 
-#define DBG ((volatile struct dbg *)0x08380734)
-#define DBG_TIME ((long *)0x083807c4)
+#define DBG ((volatile struct dbg *)0x08380bbc)
+#define DBG_TIME ((long *)0x08380c4c)
 
 #define TRACE(lvl, fmt, ...) \
     if (DBG->verbose > (lvl)) \
@@ -159,43 +159,43 @@ struct nv_track {
     unsigned ev_flags;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_bt_mutex[] __asm__("s_082985f8");
-extern const char msg_gr_mutex[] __asm__("s_08298f58");
-extern const char msg_meta[] __asm__("s_082995c0");
-extern const char msg_play[] __asm__("s_08299c54");
-extern const char msg_playing[] __asm__("s_08299c64");
-extern const char msg_no_input[] __asm__("s_08299c74");
-extern const char msg_copying[] __asm__("s_08299ca4");
-extern const char msg_need_targets[] __asm__("s_08299cb4");
-extern const char msg_no_copier[] __asm__("s_08299cdc");
-extern const char msg_copy_launched[] __asm__("s_08299cf4");
-extern const char msg_no_output[] __asm__("s_08299d48");
-extern const char msg_play4[] __asm__("s_08299d64");
-extern const char msg_bt_start[] __asm__("s_08299d6c");
-extern const char msg_mmstart_failed[] __asm__("s_08299d80");
-extern const char msg_mmstart[] __asm__("s_08299d90");
-extern const char msg_play41[] __asm__("s_08299da8");
-extern const char msg_protected[] __asm__("s_08299df0");
-extern const char msg_play_protected[] __asm__("s_08299e04");
-extern const char msg_play5[] __asm__("s_08299e2c");
-extern const char msg_play6[] __asm__("s_08299e34");
-extern const char msg_play_failed[] __asm__("s_08299e4c");
-extern const char msg_eof[] __asm__("s_08299e58");
-extern const char msg_play7[] __asm__("s_08299eac");
-extern const char msg_video_start[] __asm__("s_08299eb4");
-extern const char msg_speed_neg[] __asm__("s_08299ed4");
-extern const char msg_wrap[] __asm__("s_08299f10");
-extern const char msg_wrap_failed[] __asm__("s_08299f4c");
-extern const char msg_seek[] __asm__("s_08299f88");
-extern const char msg_audio_start[] __asm__("s_08299fa0");
-extern const char msg_wrap_ok[] __asm__("s_08299fc0");
-extern const char msg_cdda_start[] __asm__("s_08299ff8");
-extern const char msg_wrap_ok2[] __asm__("s_0829a010");
-extern const char msg_start_failed[] __asm__("s_0829a048");
-extern const char msg_bad_type[] __asm__("s_0829a064");
-extern const char msg_play_end[] __asm__("s_0829a08c");
+extern const char fmt_s[] __asm__("s_0829857c");
+extern const char src_file[] __asm__("s_082985b4");
+extern const char msg_bt_mutex[] __asm__("s_082989d8");
+extern const char msg_gr_mutex[] __asm__("s_08299338");
+extern const char msg_meta[] __asm__("s_082999a0");
+extern const char msg_play[] __asm__("s_0829a020");
+extern const char msg_playing[] __asm__("s_0829a030");
+extern const char msg_no_input[] __asm__("s_0829a040");
+extern const char msg_copying[] __asm__("s_0829a070");
+extern const char msg_need_targets[] __asm__("s_0829a080");
+extern const char msg_no_copier[] __asm__("s_0829a0a8");
+extern const char msg_copy_launched[] __asm__("s_0829a0c0");
+extern const char msg_no_output[] __asm__("s_0829a114");
+extern const char msg_play4[] __asm__("s_0829a130");
+extern const char msg_bt_start[] __asm__("s_0829a138");
+extern const char msg_mmstart_failed[] __asm__("s_0829a14c");
+extern const char msg_mmstart[] __asm__("s_0829a15c");
+extern const char msg_play41[] __asm__("s_0829a174");
+extern const char msg_protected[] __asm__("s_0829a1bc");
+extern const char msg_play_protected[] __asm__("s_0829a1d0");
+extern const char msg_play5[] __asm__("s_0829a1f8");
+extern const char msg_play6[] __asm__("s_0829a200");
+extern const char msg_play_failed[] __asm__("s_0829a218");
+extern const char msg_eof[] __asm__("s_0829a224");
+extern const char msg_play7[] __asm__("s_0829a278");
+extern const char msg_video_start[] __asm__("s_0829a280");
+extern const char msg_speed_neg[] __asm__("s_0829a2ec");
+extern const char msg_wrap[] __asm__("s_0829a328");
+extern const char msg_wrap_failed[] __asm__("s_0829a364");
+extern const char msg_seek[] __asm__("s_0829a3a0");
+extern const char msg_audio_start[] __asm__("s_0829a3b8");
+extern const char msg_wrap_ok[] __asm__("s_0829a40c");
+extern const char msg_cdda_start[] __asm__("s_0829a444");
+extern const char msg_wrap_ok2[] __asm__("s_0829a49c");
+extern const char msg_start_failed[] __asm__("s_0829a4d4");
+extern const char msg_bad_type[] __asm__("s_0829a4f0");
+extern const char msg_play_end[] __asm__("s_0829a518");
 
 extern "C" {
 long time(long *t);
@@ -209,29 +209,29 @@ int pthread_create(int *t, const void *attr, void *(*fn)(void *), void *arg);
 int pthread_cond_signal(void *c);
 int MmStart(void *mm, int a, int b);
 }
-int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062710");
-int nv_unlock(void *m, const char *name) __asm__("FUN_08062830");
+int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062ae4");
+int nv_unlock(void *m, const char *name) __asm__("FUN_08062c04");
 void nv_io_enable(struct mixer_io *io, int update) __asm__("FUN_0804c6f8");
 void nv_io_disable(struct mixer_io *io, int update) __asm__("FUN_0804c878");
 void graph_set_error(void *c, int err, const char *msg) __asm__("FUN_08056080");
-void nv_track_next(struct nv_track *t) __asm__("FUN_08058a44");
+void nv_track_next(struct nv_track *t) __asm__("FUN_08058950");
 void nv_dsp_wait_idle(void) __asm__("FUN_0804fce8");
-int nv_track_load_info(struct nv_track *t, const char *path, void *m, void *f, void *cc) __asm__("FUN_08061afc");
+int nv_track_load_info(struct nv_track *t, const char *path, void *m, void *f, void *cc) __asm__("FUN_08061ed0");
 int nv_check_path(struct nv_track *t, int err) __asm__("FUN_08054394");
-int nv_track_video_status(struct nv_track *t, struct video_status *out, int report) __asm__("FUN_08061298");
+int nv_track_video_status(struct nv_track *t, struct video_status *out, int report) __asm__("FUN_0806166c");
 int nv_failed(int r) throw() __asm__("FUN_0804f7ec");
 int nv_succeeded(int r) __asm__("FUN_0804f7d4");
-int nv_set_speed(void *x, int speed) __asm__("FUN_08058908");
+int nv_set_speed(void *x, int speed) __asm__("FUN_08058814");
 int nv_map_error(struct nv_track *t, int err) __asm__("FUN_08054744");
-void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b580");
+void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b960");
 void nvaudio_emit_status(struct nv_track *t) __asm__("FUN_08050a24");
-int nv_track_flush(struct nv_track *t, int all) __asm__("FUN_0805b6d0");
+int nv_track_flush(struct nv_track *t, int all) __asm__("FUN_0805baa4");
 void *nv_copier(void *arg) __asm__("FUN_08056620");
-void *nv_track_thread(void *arg) __asm__("FUN_0805c98c");
-int nv_track_prepare(struct nv_track *t, int x) __asm__("FUN_0805eaf8");
-int nv_track_route(struct nv_track *t, int x) __asm__("FUN_08058e10");
+void *nv_track_thread(void *arg) __asm__("FUN_0805cd60");
+int nv_track_prepare(struct nv_track *t, int x) __asm__("FUN_0805eecc");
+int nv_track_route(struct nv_track *t, int x) __asm__("FUN_08058d1c");
 
-int nv_track_open(struct nv_track *t, int x) __asm__("FUN_08059164");
+int nv_track_open(struct nv_track *t, int x) __asm__("FUN_08059070");
 
 int nv_track_open(struct nv_track *t, int x)
 {
@@ -502,4 +502,4 @@ int nv_track_open(struct nv_track *t, int x)
     return 0;
 }
 
-__asm__(".set _ZN7nv_syncC1Ev, FUN_080634b0\n.set _ZN7nv_syncD1Ev, FUN_08063508");
+__asm__(".set _ZN7nv_syncC1Ev, FUN_08063884\n.set _ZN7nv_syncD1Ev, FUN_080638dc");

@@ -13,7 +13,7 @@ extern "C" void *memcpy(void *d, const void *s, unsigned int n);
     } while (0)
 #define NV_OUT(f, v) ((f)->buf[(f)->put++] = (v))
 
-extern int nvma_error __asm__("d_0838215c");
+extern int nvma_error __asm__("d_083825e4");
 
 struct nvma_dev;
 struct nvma_vip;
@@ -121,7 +121,7 @@ struct nvma_vip_ops {
     void (*teardown)(nvma_vip *v);
     int (*enable)(nvma_vip *v, int on);
 };
-extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c5474");
+extern nvma_vip_ops nvma_vip_ops_obj __asm__("d_082c58fc");
 
 struct nvma_mem_ops {
     void *pad0[6];
@@ -129,34 +129,34 @@ struct nvma_mem_ops {
     void *pad1c;
     void (*release)(nvma_dev *dev, nvma_vip_buf *b);
 };
-extern nvma_mem_ops nvma_mem_ops_obj __asm__("d_082c53f8");
+extern nvma_mem_ops nvma_mem_ops_obj __asm__("d_082c5880");
 
 struct nv_fifo_ops {
     void *pad0[6];
     void (*close)(nv_fifo *f);
 };
-extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c5438");
+extern nv_fifo_ops nv_fifo_ops_obj __asm__("d_082c58c0");
 
-void nvma_object_init(void *o) __asm__("FUN_08151fc0");
-void nvma_object_term(void *o) __asm__("FUN_08151fe0");
-int nvma_poll(int fd, unsigned long long ns) __asm__("FUN_08151e60");
-void nv_fifo_wait(nv_fifo *f, int n) __asm__("FUN_081518e0");
-void nv_fifo_kick(nv_fifo *f) __asm__("FUN_081519a0");
-unsigned long long nv_fifo_fence(nv_fifo *f) __asm__("FUN_0814b960");
-void nv_fifo_finish(nv_fifo *f) __asm__("FUN_0814bd40");
-nv_fifo *nv_fifo_open(nvma_dev *dev, int size) __asm__("FUN_0814b2c0");
-unsigned long long nv_parity64(unsigned long long x) __asm__("FUN_0814bde0");
+void nvma_object_init(void *o) __asm__("FUN_081523a0");
+void nvma_object_term(void *o) __asm__("FUN_081523c0");
+int nvma_poll(int fd, unsigned long long ns) __asm__("FUN_08152240");
+void nv_fifo_wait(nv_fifo *f, int n) __asm__("FUN_08151cc0");
+void nv_fifo_kick(nv_fifo *f) __asm__("FUN_08151d80");
+unsigned long long nv_fifo_fence(nv_fifo *f) __asm__("FUN_0814bd40");
+void nv_fifo_finish(nv_fifo *f) __asm__("FUN_0814c120");
+nv_fifo *nv_fifo_open(nvma_dev *dev, int size) __asm__("FUN_0814b6a0");
+unsigned long long nv_parity64(unsigned long long x) __asm__("FUN_0814c1c0");
 
-int nvma_vip_alloc(nvma_vip *v) __asm__("FUN_081565e0");
-int nvma_vip_free(nvma_vip *v) __asm__("FUN_08156500");
-int nvma_vip_start(nvma_vip *v) __asm__("FUN_08156740");
-int nvma_vip_next(nvma_vip *v, unsigned long long *ts) __asm__("FUN_081567c0");
-int nvma_vip_capture(nvma_vip *v, nvma_surf *s, unsigned long long timeout, unsigned long long *ts, void *dst, unsigned int len) __asm__("FUN_08156860");
-void nvma_vip_retire(nvma_vip *v) __asm__("FUN_08156a00");
-void nvma_vip_blit(nvma_vip *v, nvma_surf *s, void *dst, unsigned int len) __asm__("FUN_08156ac0");
+int nvma_vip_alloc(nvma_vip *v) __asm__("FUN_081569c0");
+int nvma_vip_free(nvma_vip *v) __asm__("FUN_081568e0");
+int nvma_vip_start(nvma_vip *v) __asm__("FUN_08156b20");
+int nvma_vip_next(nvma_vip *v, unsigned long long *ts) __asm__("FUN_08156ba0");
+int nvma_vip_capture(nvma_vip *v, nvma_surf *s, unsigned long long timeout, unsigned long long *ts, void *dst, unsigned int len) __asm__("FUN_08156c40");
+void nvma_vip_retire(nvma_vip *v) __asm__("FUN_08156de0");
+void nvma_vip_blit(nvma_vip *v, nvma_surf *s, void *dst, unsigned int len) __asm__("FUN_08156ea0");
 
 nvma_vip *nvma_vip_create(nvma_dev *dev, unsigned int sel, unsigned int fourcc, unsigned int mask)
-    __asm__("FUN_081561a0");
+    __asm__("FUN_08156580");
 extern "C" int aa_vip_width;
 nvma_vip *nvma_vip_create(nvma_dev *dev, unsigned int sel, unsigned int fourcc, unsigned int mask)
 {

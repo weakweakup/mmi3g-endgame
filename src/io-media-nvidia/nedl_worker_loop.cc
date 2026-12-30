@@ -41,11 +41,11 @@ struct nedl_worker {
     struct nedl_sched sched;
 };
 
-int nedl_queue_wait(void *q, struct nedl_wcmd *c, unsigned int timeout) __asm__("FUN_080a2360");
-void nedl_done_post(void *d) __asm__("FUN_08165a80");
-int nedl_worker_idle(struct nedl_worker *self) __asm__("FUN_0809fba0");
+int nedl_queue_wait(void *q, struct nedl_wcmd *c, unsigned int timeout) __asm__("FUN_080a2740");
+void nedl_done_post(void *d) __asm__("FUN_08165e60");
+int nedl_worker_idle(struct nedl_worker *self) __asm__("FUN_0809ff80");
 
-int nedl_worker_loop(struct nedl_worker *self) __asm__("FUN_0809f660");
+int nedl_worker_loop(struct nedl_worker *self) __asm__("FUN_0809fa40");
 
 extern "C" {
 extern int aa_vstock;

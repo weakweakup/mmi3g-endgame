@@ -1,12 +1,12 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: __fpscr_values=0x0837ab3c */
 struct dbg {
     char pad[0x38];
     int verbose;
 };
 
-#define DBG ((volatile struct dbg *)0x08380734)
-#define DBG_TIME ((long *)0x083807c4)
+#define DBG ((volatile struct dbg *)0x08380bbc)
+#define DBG_TIME ((long *)0x08380c4c)
 
 #define TRACE(lvl, fmt, ...) \
     if (DBG->verbose > (lvl)) \
@@ -112,20 +112,20 @@ struct nv_track {
     struct track_info a;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_ptm_mutex[] __asm__("s_082985e8");
-extern const char msg_file_mutex[] __asm__("s_08298f58");
-extern const char msg_speed[] __asm__("s_0829ae94");
-extern const char msg_speed_apply[] __asm__("s_0829aec4");
-extern const char msg_speed_video[] __asm__("s_0829aed8");
-extern const char msg_speed_audio[] __asm__("s_0829aef8");
-extern const char msg_speed_seek[] __asm__("s_0829af18");
-extern const char msg_speed_seek_failed[] __asm__("s_0829af34");
-extern const char msg_speed_cdda[] __asm__("s_0829af68");
-extern const char msg_speed_same[] __asm__("s_0829af80");
-extern const char msg_speed_set[] __asm__("s_0829afb4");
-extern const char msg_speed_end[] __asm__("s_0829afe4");
+extern const char fmt_s[] __asm__("s_0829857c");
+extern const char src_file[] __asm__("s_082985b4");
+extern const char msg_ptm_mutex[] __asm__("s_082989c8");
+extern const char msg_file_mutex[] __asm__("s_08299338");
+extern const char msg_speed[] __asm__("s_0829b320");
+extern const char msg_speed_apply[] __asm__("s_0829b350");
+extern const char msg_speed_video[] __asm__("s_0829b364");
+extern const char msg_speed_audio[] __asm__("s_0829b384");
+extern const char msg_speed_seek[] __asm__("s_0829b3a4");
+extern const char msg_speed_seek_failed[] __asm__("s_0829b3c0");
+extern const char msg_speed_cdda[] __asm__("s_0829b3f4");
+extern const char msg_speed_same[] __asm__("s_0829b40c");
+extern const char msg_speed_set[] __asm__("s_0829b440");
+extern const char msg_speed_end[] __asm__("s_0829b470");
 
 extern "C" {
 long time(long *t);
@@ -134,20 +134,20 @@ int pthread_self(void);
 int printf(const char *fmt, ...);
 void *memset(void *d, int c, unsigned n);
 }
-int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062710");
-int nv_unlock(void *m, const char *name) __asm__("FUN_08062830");
+int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062ae4");
+int nv_unlock(void *m, const char *name) __asm__("FUN_08062c04");
 int nv_failed(int r) __asm__("FUN_0804f7ec");
-int nv_set_speed(void *x, int speed) __asm__("FUN_08058908");
-int nv_track_open(struct nv_track *t, int x) __asm__("FUN_08059164");
-int wms_cmd_510(void *filter) __asm__("FUN_080895a0");
-int wms_cmd_511(void *filter) __asm__("FUN_08089660");
-const char *nv_error_string(int hr) __asm__("FUN_080bbbc0");
+int nv_set_speed(void *x, int speed) __asm__("FUN_08058814");
+int nv_track_open(struct nv_track *t, int x) __asm__("FUN_08059070");
+int wms_cmd_510(void *filter) __asm__("FUN_08089980");
+int wms_cmd_511(void *filter) __asm__("FUN_08089a40");
+const char *nv_error_string(int hr) __asm__("FUN_080bbfa0");
 int nv_map_error(struct nv_track *t, int err) __asm__("FUN_08054744");
-void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b580");
-void nv_track_close(struct nv_track *t) __asm__("FUN_0805d2b8");
+void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b960");
+void nv_track_close(struct nv_track *t) __asm__("FUN_0805d68c");
 void nvaudio_emit_status(struct nv_track *t) __asm__("FUN_08050a24");
 
-int nv_track_set_speed(struct nv_track *t, int speed, int apply) __asm__("FUN_0805fc80");
+int nv_track_set_speed(struct nv_track *t, int speed, int apply) __asm__("FUN_08060054");
 
 int nv_track_set_speed(struct nv_track *t, int speed, int apply)
 {

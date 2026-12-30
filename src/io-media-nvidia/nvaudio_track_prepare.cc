@@ -4,8 +4,8 @@ struct dbg {
     int verbose;
 };
 
-#define DBG ((volatile struct dbg *)0x08380734)
-#define DBG_TIME ((long *)0x083807c4)
+#define DBG ((volatile struct dbg *)0x08380bbc)
+#define DBG_TIME ((long *)0x08380c4c)
 
 #define TRACE(lvl, fmt, ...) \
     if (DBG->verbose > (lvl)) \
@@ -15,7 +15,7 @@ struct dbg {
 
 #define alloca(n) ((((n) + 3) & ~3) < __stackavail() ? __builtin_alloca(n) : 0)
 
-extern const char *bt_codecs[] __asm__("d_082c4378");
+extern const char *bt_codecs[] __asm__("d_082c4800");
 
 struct nv_conf {
     nv_conf();
@@ -111,21 +111,21 @@ struct nv_track {
     struct track_cfg b;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char msg_prep[] __asm__("s_0829abb4");
-extern const char fmt_bt_url[] __asm__("s_0829abc0");
-extern const char fmt_source[] __asm__("s_0829abd4");
-extern const char str_cdda[] __asm__("s_0829ac00");
-extern const char str_file[] __asm__("s_0829ac08");
-extern const char msg_cdda_open[] __asm__("s_0829ac10");
-extern const char fmt_conf[] __asm__("s_0829ac28");
-extern const char fmt_configuring[] __asm__("s_0829ac68");
-extern const char str_cd0[] __asm__("s_082994bc");
-extern const char msg_configured[] __asm__("s_0829aca0");
-extern const char fmt_conf_failed[] __asm__("s_0829acac");
-extern const char msg_file_open[] __asm__("s_0829acd8");
-extern const char msg_duration[] __asm__("s_0829acf8");
-extern const char msg_attached[] __asm__("s_0829ad0c");
+extern const char fmt_s[] __asm__("s_0829857c");
+extern const char msg_prep[] __asm__("s_0829b040");
+extern const char fmt_bt_url[] __asm__("s_0829b04c");
+extern const char fmt_source[] __asm__("s_0829b060");
+extern const char str_cdda[] __asm__("s_0829b08c");
+extern const char str_file[] __asm__("s_0829b094");
+extern const char msg_cdda_open[] __asm__("s_0829b09c");
+extern const char fmt_conf[] __asm__("s_0829b0b4");
+extern const char fmt_configuring[] __asm__("s_0829b0f4");
+extern const char str_cd0[] __asm__("s_0829989c");
+extern const char msg_configured[] __asm__("s_0829b12c");
+extern const char fmt_conf_failed[] __asm__("s_0829b138");
+extern const char msg_file_open[] __asm__("s_0829b164");
+extern const char msg_duration[] __asm__("s_0829b184");
+extern const char msg_attached[] __asm__("s_0829b198");
 
 extern "C" {
 long time(long *t);
@@ -143,18 +143,18 @@ unsigned wms_rate_gen(void);
 int wms_rate_wait(unsigned gen, long deadline_ms);
 void a2dp_prepare_log(int rate, long ms, int waits);
 }
-int wms_bt_rate(const char *url, int *mode) __asm__("FUN_0805e828");
-int nv_set_format(int fmt, int a, int b) __asm__("FUN_080bc600");
+int wms_bt_rate(const char *url, int *mode) __asm__("FUN_0805ebfc");
+int nv_set_format(int fmt, int a, int b) __asm__("FUN_080bc9e0");
 void nv_cdda_lock(void) __asm__("FUN_08056144");
-int nv_cdda_create(struct nv_cdda_src **sp) __asm__("FUN_0810d840");
-int nv_file_create(struct nv_file_src **sp) __asm__("FUN_080ced40");
+int nv_cdda_create(struct nv_cdda_src **sp) __asm__("FUN_0810dc20");
+int nv_file_create(struct nv_file_src **sp) __asm__("FUN_080cf120");
 int nv_failed(int r) __asm__("FUN_0804f7ec");
-char *nv_strrchr(char *s, int c) __asm__("FUN_08062de0");
-const char *nv_error_string(unsigned hr) __asm__("FUN_080bbbc0");
-unsigned vec_size(struct vec *v) __asm__("FUN_08062d28");
-unsigned *vec_at(struct vec *v, unsigned i) __asm__("FUN_08062d6c");
+char *nv_strrchr(char *s, int c) __asm__("FUN_080631b4");
+const char *nv_error_string(unsigned hr) __asm__("FUN_080bbfa0");
+unsigned vec_size(struct vec *v) __asm__("FUN_080630fc");
+unsigned *vec_at(struct vec *v, unsigned i) __asm__("FUN_08063140");
 
-int nv_track_prepare(struct nv_track *t, int x) __asm__("FUN_0805eaf8");
+int nv_track_prepare(struct nv_track *t, int x) __asm__("FUN_0805eecc");
 extern "C" int nv_video_prepare(void *graph, const char *url, int fmt, unsigned long long *dur);
 
 int nv_track_prepare(struct nv_track *t, int x)
@@ -259,4 +259,4 @@ done:
     return 0;
 }
 
-__asm__(".set _ZN7nv_confC1Ev, FUN_08063008");
+__asm__(".set _ZN7nv_confC1Ev, FUN_080633dc");

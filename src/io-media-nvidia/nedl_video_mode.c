@@ -1,5 +1,5 @@
 /* asmtree-cflags: -gcc=q3.3 -O2 -fomit-frame-pointer -frename-registers */
-/* asmtree-syms: __fpscr_values=0x0837a6b4 */
+/* asmtree-syms: __fpscr_values=0x0837ab3c */
 struct nedl_msg {
     int cmd;
     int arg[18];

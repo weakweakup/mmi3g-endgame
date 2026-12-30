@@ -5,8 +5,8 @@ struct dbg {
     int verbose;
 };
 
-#define DBG ((volatile struct dbg *)0x08380734)
-#define DBG_TIME ((long *)0x083807c4)
+#define DBG ((volatile struct dbg *)0x08380bbc)
+#define DBG_TIME ((long *)0x08380c4c)
 
 #define TRACE(lvl, fmt, ...) \
     if (DBG->verbose > (lvl)) \
@@ -103,24 +103,24 @@ struct nv_track {
     unsigned ev_flags;
 };
 
-extern const char fmt_s[] __asm__("s_0829819c");
-extern const char src_file[] __asm__("s_082981d4");
-extern const char msg_ptm_mutex[] __asm__("s_082985e8");
-extern const char msg_drv_mutex[] __asm__("s_08299824");
-extern const char msg_drv_free[] __asm__("s_082999ec");
-extern const char msg_drv_busy[] __asm__("s_082999fc");
-extern const char msg_drv_free_end[] __asm__("s_08299a4c");
-extern const char msg_track_free[] __asm__("s_08299a60");
-extern const char msg_track_free_mid[] __asm__("s_08299a90");
-extern const char msg_track_free_end[] __asm__("s_08299ab4");
-extern const char msg_track_mutex[] __asm__("s_08298474");
-extern const char msg_speed[] __asm__("s_08299ae4");
-extern const char msg_next[] __asm__("s_08299b04");
-extern const char msg_next_state[] __asm__("s_08299b48");
-extern const char str_yes[] __asm__("s_08299b68");
-extern const char str_no[] __asm__("s_08299b6c");
-extern const char msg_next_start[] __asm__("s_08299b70");
-extern const char msg_next_meta[] __asm__("s_08299b9c");
+extern const char fmt_s[] __asm__("s_0829857c");
+extern const char src_file[] __asm__("s_082985b4");
+extern const char msg_ptm_mutex[] __asm__("s_082989c8");
+extern const char msg_drv_mutex[] __asm__("s_08299c04");
+extern const char msg_drv_free[] __asm__("s_08299db8");
+extern const char msg_drv_busy[] __asm__("s_08299dc8");
+extern const char msg_drv_free_end[] __asm__("s_08299e18");
+extern const char msg_track_free[] __asm__("s_08299e2c");
+extern const char msg_track_free_mid[] __asm__("s_08299e5c");
+extern const char msg_track_free_end[] __asm__("s_08299e80");
+extern const char msg_track_mutex[] __asm__("s_08298854");
+extern const char msg_speed[] __asm__("s_08299eb0");
+extern const char msg_next[] __asm__("s_08299ed0");
+extern const char msg_next_state[] __asm__("s_08299f14");
+extern const char str_yes[] __asm__("s_08299f34");
+extern const char str_no[] __asm__("s_08299f38");
+extern const char msg_next_start[] __asm__("s_08299f3c");
+extern const char msg_next_meta[] __asm__("s_08299f68");
 
 extern "C" {
 long time(long *t);
@@ -141,24 +141,24 @@ int MmResume(void *x);
 int MmScanBackward(void *x, int speed, int flags);
 int MmScanForward(void *x, int speed, int flags);
 }
-int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062710");
-int nv_unlock(void *m, const char *name) __asm__("FUN_08062830");
-struct nv_node *nv_node_new(void *x) __asm__("FUN_08058104");
-void nv_track_flush(struct nv_track *t, int all) __asm__("FUN_0805b6d0");
+int nv_lock(void *m, const char *name, const char *file, int line) __asm__("FUN_08062ae4");
+int nv_unlock(void *m, const char *name) __asm__("FUN_08062c04");
+struct nv_node *nv_node_new(void *x) __asm__("FUN_08058054");
+void nv_track_flush(struct nv_track *t, int all) __asm__("FUN_0805baa4");
 void nv_io_release(struct nv_io *io) __asm__("FUN_0804f240");
 void nv_io_deregister(struct nv_io *io) __asm__("FUN_0804ca04");
-void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b580");
-void nv_dummy(void) __asm__("FUN_08057bc0");
+void nv_emit(void *owner, int what, void *data, int len) __asm__("FUN_0807b960");
+void nv_dummy(void) __asm__("FUN_08057b10");
 void nv_tracks_update(void) __asm__("FUN_08056448");
 
-struct nv_node *nv_node_new0(void *x) __asm__("FUN_08058400");
-struct nv_node *nv_node_new2(void *x) __asm__("FUN_08058428");
-void nv_drv_free(struct nv_drv *d) __asm__("FUN_08058450");
-void nv_track_free(struct nv_track *t) __asm__("FUN_080585cc");
-int nv_set_speed(void *x, int speed) __asm__("FUN_08058908");
-void nv_track_next(struct nv_track *t) __asm__("FUN_08058a44");
-int nv_track_set_span(struct nv_track *t, struct nv_span *s) __asm__("FUN_08058dbc");
-int nv_track_get_span(struct nv_track *t, struct nv_span *s) __asm__("FUN_08058de6");
+struct nv_node *nv_node_new0(void *x) __asm__("FUN_0805830c");
+struct nv_node *nv_node_new2(void *x) __asm__("FUN_08058334");
+void nv_drv_free(struct nv_drv *d) __asm__("FUN_0805835c");
+void nv_track_free(struct nv_track *t) __asm__("FUN_080584d8");
+int nv_set_speed(void *x, int speed) __asm__("FUN_08058814");
+void nv_track_next(struct nv_track *t) __asm__("FUN_08058950");
+int nv_track_set_span(struct nv_track *t, struct nv_span *s) __asm__("FUN_08058cc8");
+int nv_track_get_span(struct nv_track *t, struct nv_span *s) __asm__("FUN_08058cf2");
 
 struct nv_node *nv_node_new0(void *x)
 {
