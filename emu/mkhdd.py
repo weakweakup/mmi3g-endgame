@@ -90,6 +90,17 @@ def first_boot(cmd, flash, disk):
         proc.wait()
 
 
+def cn_check(log):
+    lines = {line.strip() for line in log.splitlines()}
+    for marker in (b'CN-PERSIST-WRITE', b'CN-PHONE-WRITE'):
+        print('Readback:', marker.decode(), 'OK' if marker in lines else 'NOT CONFIRMED')
+    rows = [line.split() for line in lines if line.startswith(b'-') and line.endswith(b'/addr_ul/oadb_simuCS.dbf')]
+    if not any(len(row)>5 and row[4].isdigit() and int(row[4])>0 for row in rows):
+        sys.exit('CN warmup failed: no nonempty database at configured /addr_ul path')
+    if not {b'CN-PERSIST-WRITE', b'CN-PHONE-WRITE'} <= lines:
+        sys.exit('CN warmup: write/read check inconclusive')
+
+
 def cn_warmup(qemu, flash, path):
     # First pass can race HDD formatting. Let the guest create its own DB
     # on a fresh boot with the already formatted disposable virtual disk.
@@ -108,10 +119,15 @@ def cn_warmup(qemu, flash, path):
                   'waitfor /HBpersistence 60', '/usr/bin/adb_prep.sh',
                   'waitfor /addr_ul 60', 'waitfor /mnt/phonedb 60',
                   'ls -ld /addr_ul /HBpersistence /mnt/efs-persist /mnt/phonedb',
-                  'ls -l /mnt/efs-extended/sss/general/', 'mount',
+                  'ls -l /mnt/efs-extended/sss/general/', 'ls -l /mnt/sss/general/',
+                  'ls -l /addr_ul/sss/general/', 'mount',
+                  'echo CN-PERSIST-WRITE > /addr_ul/.cn-emu-test',
+                  'cat /mnt/efs-persist/.cn-emu-test',
+                  'echo CN-PHONE-WRITE > /mnt/phonedb/.cn-emu-test',
+                  'cat /mnt/phonedb/.cn-emu-test', 'pidin ar',
                   'waitfor /addr_ul/oadb_simuCS.dbf 90', 'sleep 10',
                   'pidin ar', 'ls -l /mnt/phonedb/', 'sloginfo',
-                  'slay -f PSSBSSProcess', 'sleep 5', 'sync',
+                  'slay -f PSSBSSProcess', 'sleep 5',
                   'mount -ur /mnt/efs-persist',
                   'ls -l /addr_ul/oadb_simuCS.dbf /HBpersistence/oadb_simuCS.dbf /mnt/efs-persist/oadb_simuCS.dbf',
                   'ls -ln /addr_ul/oadb_simuCS.dbf',
@@ -119,9 +135,7 @@ def cn_warmup(qemu, flash, path):
         proc.stdin.write(('\n'.join(script)+'\n').encode())
         proc.stdin.flush()
         wait(proc,out,b'\ncn-warmup-done',900)
-        rows = [line.split() for line in out[0].splitlines() if line.startswith(b'-') and line.rstrip().endswith(b'/addr_ul/oadb_simuCS.dbf')]
-        if not any(len(row)>5 and row[4].isdigit() and int(row[4])>0 for row in rows):
-            sys.exit('CN warmup failed: no nonempty database at configured /addr_ul path')
+        cn_check(out[0])
     finally:
         proc.kill()
         proc.wait()

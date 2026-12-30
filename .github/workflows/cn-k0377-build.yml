@@ -174,12 +174,25 @@ jobs:
             echo "::error::No packed card to boot"
             exit 1
           fi
+          set -euo pipefail
           mkdir -p out/cn-bt/emu
+          extra=()
+          # Only use a pre-provisioned, private runner directory. Never publish its files.
+          if [[ -n ${CN_SSS_DIR:-} ]]; then
+            stage=$(mktemp -d "$RUNNER_TEMP/sss.XXXXXX")
+            for f in default.cfg AudiMMI3G.gdd AudiMMI3G_sse_hf.bsd AudiMMI3G_sse_hf_BTHS.bsd AudiMMI3G_sse_vr.bsd provcode.tab pss.cfg pss_hci.cfg; do
+              [[ -f "$CN_SSS_DIR/$f" && -s "$CN_SSS_DIR/$f" && ! -L "$CN_SSS_DIR/$f" ]] || exit 1
+              cp "$CN_SSS_DIR/$f" "$stage/$f"
+            done
+            extra+=("efs-extended/sss/general=$stage")
+            echo 'SSS: private fixture' >> out/cn-bt/cn_build_report.txt
+          else
+            echo 'SSS: control, no private fixture' >> out/cn-bt/cn_build_report.txt
+          fi
           nix develop -c python3 emu/mkflash.py \
             out/cn-bt/fw/card/metainfo2.txt \
             out/cn-bt/fw/card/MU9308 \
-            out/cn-bt/emu/flash.bin
-          set -o pipefail
+            out/cn-bt/emu/flash.bin "${extra[@]}"
           nix develop -c env CN_BT_WARMUP=1 python3 -u emu/mkhdd.py \
             .cache/qemu-mmi3g/bin/qemu-system-sh4 \
             out/cn-bt/fw/card/MU9308/ifs-root/41/default/ifs-root.ifs \
