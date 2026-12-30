@@ -128,6 +128,38 @@ jobs:
           REPORT="out/cn-bt/cn_build_report.txt"
           echo "=== CN HNav_CN_K0377 LITE-BT COMPILE REPORT ===" > "$REPORT"
 
+          # Diagnostic build only. Log component and stage, never DB records or credentials.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/PSSBSSProcess/DataBase_Init.c')
+          text = p.read_bytes().decode('latin1')
+          def insert(anchor, line):
+              global text
+              if text.count(anchor) != 1:
+                  raise SystemExit('Unexpected database diagnostic anchor: ' + anchor)
+              text = text.replace(anchor, line + '\n' + anchor)
+          insert('int StarRec_PAL_sprintf(', 'int StarRec_PAL_printf(const char *fmt, ...) __asm__("StarRec_PAL_printf");')
+          insert('    CDispatcher_SendInfo2Router(owner, "Database service component', r'    StarRec_PAL_printf("CN_DB begin component=%s\n", info->component);')
+          insert('                if (sDataBase_OpenDB(m) != 0)', r'                StarRec_PAL_printf("CN_DB open component=%s persistent=%d\n", info->component, (int)m->persistent);')
+          insert('    *pp = m;', r'    StarRec_PAL_printf("CN_DB end component=%s rc=%d opened=%d\n", info->component, ret, m ? (int)m->opened : -1);')
+          p.write_bytes(text.encode('latin1'))
+          PY
+          # Virtual guest experiment only: leave stock files and real phone DB settings intact.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('pss.cfg','pss_aac.cfg'):
+              cfg = Path('out/cn-bt') / name
+              data = cfg.read_bytes()
+              if re.search(rb'(?im)^\s*ObjectAccessSimuCS\.Persistent\s*=', data):
+                  raise SystemExit('Unexpected existing SimuCS setting')
+              pattern = rb'(?m)^(ObjectAccessSimuCS\.Filename[ \t]*=[ \t]*/addr_ul/oadb_simuCS\.dbf[ \t]*)(\r?\n)'
+              data, count = re.subn(pattern, rb'\1\2ObjectAccessSimuCS.Persistent = 1\2', data)
+              if count != 1:
+                  raise SystemExit('Missing or duplicate SimuCS path')
+              cfg.write_bytes(data)
+          PY
+          echo 'EMU ONLY: ObjectAccessSimuCS.Persistent=1; see CN_DB in warmup log' | tee -a "$REPORT"
           echo "--- [1/3] Building PSSBSSProcess ---" | tee -a "$REPORT"
           set +e
           nix develop -c make -j4 PSSBSSProcess hnav FW_PKG="$RUNNER_TEMP/cn-stock" 2>&1 | tee out/cn-bt/build_pssbss.log
@@ -184,7 +216,7 @@ jobs:
               [[ -f "$CN_SSS_DIR/$f" && -s "$CN_SSS_DIR/$f" && ! -L "$CN_SSS_DIR/$f" ]] || exit 1
               cp "$CN_SSS_DIR/$f" "$stage/$f"
             done
-            extra+=("efs-extended/sss/general=$stage")
+            extra+=("efs-extended/sss/general=$stage" "efs-persist/sss/general=$stage")
             echo 'SSS: private fixture' >> out/cn-bt/cn_build_report.txt
           else
             echo 'SSS: control, no private fixture' >> out/cn-bt/cn_build_report.txt
