@@ -62,7 +62,7 @@ b.main()''')
         start([py,'-u','-c',sim,'-s','/tmp/cnserfpga1','-c','/tmp/cnctl','--pcm','/tmp/cnbtpcm','--no-stdin','--pin','0000'], 'phone.log',env={**os.environ,'PYTHONPATH':str(P('emu').resolve()),'PATH':'/nonexistent','PYTHONUTF8':'1'})
         time.sleep(185)
         def diag():
-            vm.stdin.write(b'\nls -l /HBpersistence/oadb_simuCS.dbf\nls -l /mnt/sss/general\npidin ar\nsloginfo\n');vm.stdin.flush()
+            vm.stdin.write(b'\nls -l /HBpersistence/oadb_simuCS.dbf\nls -l /addr_ul/oadb_simuCS.dbf\nls -l /mnt/sss/general/\npidin ar\nsloginfo\n');vm.stdin.flush()
         diag();phone('visible','on');shot('01-tel','tel');shot('02-discovery','push','wait:8')
         phone('pair');st=shot('03-pair','wait:5')
         if 'paired True' not in st and 'scan 0\n' not in st:
@@ -81,6 +81,8 @@ b.main()''')
     for file in wav.glob('amp-sink6-*.wav'):
         tones.update(detect(file))
     checks={'paired_link':linked,'streaming':'a2dp streaming' in states,'SBC_source':'SBC frames' in log,'sink6_tones':tones=={440,660},'metadata_requested':'car reads track info' in log,'SAM_clean':'ERROR running SAM' not in serial}
+    checks['database_after_reboot']=bool(re.search(r'(?m)^-\S+\s+\d+\s+\S+\s+\S+\s+[1-9]\d*\s+.*?/addr_ul/oadb_simuCS\.dbf',serial))
+    checks['pss_running']=bool(re.search(r'(?m)^\s*\d+\s+(?:\S*/)?PSSBSSProcess\s',serial))
     checks['inquiry_response']='probe: inquiry response to car' in log
     for key in ['PLAY','PAUSE','FORWARD','BACKWARD']:checks[key]='car presses '+key in log
     result=str(checks)+'\nDetected test tones: '+str(sorted(tones))+'\nDiscovery, source selection and Chinese UI require screenshot review.\n'

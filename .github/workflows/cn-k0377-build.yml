@@ -179,11 +179,12 @@ jobs:
             out/cn-bt/fw/card/metainfo2.txt \
             out/cn-bt/fw/card/MU9308 \
             out/cn-bt/emu/flash.bin
-          nix develop -c python3 emu/mkhdd.py \
+          set -o pipefail
+          nix develop -c env CN_BT_WARMUP=1 python3 -u emu/mkhdd.py \
             .cache/qemu-mmi3g/bin/qemu-system-sh4 \
             out/cn-bt/fw/card/MU9308/ifs-root/41/default/ifs-root.ifs \
             out/cn-bt/emu/flash.bin \
-            out/cn-bt/emu/hdd.img
+            out/cn-bt/emu/hdd.img 2>&1 | tee out/cn-bt/emu/db-warmup.log
 
           python3 - << 'EOF'
           import os, socket, subprocess, time, pathlib
@@ -265,4 +266,5 @@ jobs:
             out/cn-bt/emu/cn_bt_boot_summary.txt
             out/cn-bt/emu/cn_bt_screen.ppm
             out/cn-bt/emu/probe/
+            out/cn-bt/emu/db-warmup.log
           retention-days: 30

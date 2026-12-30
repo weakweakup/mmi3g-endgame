@@ -90,6 +90,43 @@ def first_boot(cmd, flash, disk):
         proc.wait()
 
 
+def cn_warmup(qemu, flash, path):
+    # First pass can race HDD formatting. Let the guest create its own DB
+    # on a fresh boot with the already formatted disposable virtual disk.
+    secsi = os.path.splitext(flash)[0] + '.secsi'
+    cmd = [qemu, '-M', 'mmi3g', '-drive', f'if=pflash,format=raw,file={flash}',
+           '-global', f'mmi3g-pflash.secsi={secsi}',
+           '-drive', 'if=ide,bus=0,unit=0,media=cdrom',
+           '-drive', f'if=ide,bus=1,unit=1,format=raw,file={path}',
+           '-display','none','-monitor','none','-serial','null','-serial','stdio',
+           '-icount','shift=2,sleep=on']
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    out = [b'']
+    try:
+        wait(proc, out, b'# ', 300)
+        script = ['waitfor /mnt/efs-persist 60', 'mount -u /mnt/efs-persist',
+                  'waitfor /HBpersistence 60', '/usr/bin/adb_prep.sh',
+                  'waitfor /addr_ul 60', 'waitfor /mnt/phonedb 60',
+                  'ls -ld /addr_ul /HBpersistence /mnt/efs-persist /mnt/phonedb',
+                  'ls -l /mnt/efs-extended/sss/general/', 'mount',
+                  'waitfor /addr_ul/oadb_simuCS.dbf 90', 'sleep 10',
+                  'pidin ar', 'ls -l /mnt/phonedb/', 'sloginfo',
+                  'slay -f PSSBSSProcess', 'sleep 5', 'sync',
+                  'mount -ur /mnt/efs-persist',
+                  'ls -l /addr_ul/oadb_simuCS.dbf /HBpersistence/oadb_simuCS.dbf /mnt/efs-persist/oadb_simuCS.dbf',
+                  'ls -ln /addr_ul/oadb_simuCS.dbf',
+                  'echo cn-warmup-done']
+        proc.stdin.write(('\n'.join(script)+'\n').encode())
+        proc.stdin.flush()
+        wait(proc,out,b'\ncn-warmup-done',900)
+        rows = [line.split() for line in out[0].splitlines() if line.startswith(b'-') and line.rstrip().endswith(b'/addr_ul/oadb_simuCS.dbf')]
+        if not any(len(row)>5 and row[4].isdigit() and int(row[4])>0 for row in rows):
+            sys.exit('CN warmup failed: no nonempty database at configured /addr_ul path')
+    finally:
+        proc.kill()
+        proc.wait()
+
+
 def format_partitions(qemu, ifs, flash, path):
     secsi = os.path.splitext(flash)[0] + ".secsi"
     first_boot([qemu, "-M", "mmi3g",
@@ -136,6 +173,8 @@ def main():
     qemu, ifs, flash, path = sys.argv[1:5]
     partition(path + ".tmp")
     format_partitions(qemu, ifs, flash, path + ".tmp")
+    if os.environ.get('CN_BT_WARMUP') == '1':
+        cn_warmup(qemu, flash, path + '.tmp')
     if len(sys.argv) > 5:
         copy_speech(qemu, ifs, flash, path + ".tmp", sys.argv[5])
     os.rename(path + ".tmp", path)
