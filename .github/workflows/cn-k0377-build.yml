@@ -21,7 +21,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  diagnostic-summary:
+    needs: cn-bt-compile-and-emu
+    if: always()
+    name: Diagnostic counters ${{ needs.cn-bt-compile-and-emu.outputs.counts }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Counters only; refer to the build job for pass/fail.'
   cn-bt-compile-and-emu:
+    outputs:
+      counts: ${{ steps.evidence.outputs.counts }}
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:
@@ -128,6 +137,22 @@ jobs:
           REPORT="out/cn-bt/cn_build_report.txt"
           echo "=== CN HNav_CN_K0377 LITE-BT COMPILE REPORT ===" > "$REPORT"
 
+          # Identify this process unambiguously: SSS and PSS can print the same SAM message.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/PSSBSSProcess/main.c')
+          data = p.read_bytes()
+          anchor = b'if (SAM_Run(sam) != 0) {'
+          if data.count(anchor) != 1: raise ValueError('unexpected SAM call')
+          data = data.replace(anchor, br'''StarRec_PAL_printf("CN_PSS before SAM\n");
+                      if (SAM_Run(sam) != 0) {
+                          StarRec_PAL_printf("CN_PSS SAM failed\n");''')
+          anchor = b'StarRec_PAL_printf("--> SAM is running.'
+          if data.count(anchor) != 1: raise ValueError('unexpected SAM success')
+          data = data.replace(anchor, br'''StarRec_PAL_printf("CN_PSS SAM active\n");
+                          ''' + anchor)
+          p.write_bytes(data)
+          PY
           # Diagnostic build only. Log component and stage, never DB records or credentials.
           python3 - <<'PY'
           from pathlib import Path
@@ -297,6 +322,24 @@ jobs:
       - name: Probe simulated Bluetooth phone and virtual amplifier (no real devices)
         timeout-minutes: 22
         run: python3 -u emu/cn_probe.py
+
+      - name: Record virtual guest diagnostic counters even on failure
+        id: evidence
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          root = pathlib.Path('out/cn-bt')
+          log = root/'emu/db-warmup.log'
+          text = log.read_bytes().decode(errors='replace') if log.exists() else ''
+          exe = pathlib.Path('out/build-hnav/PSSBSSProcess/PSSBSSProcess')
+          binary = exe.read_bytes() if exe.exists() else b''
+          flags = {'dbCompiled':int(b'CN_DB begin' in binary), 'mainCompiled':int(b'CN_PSS before' in binary)}
+          for key, word in [('pssStart','CN_PSS before'),('pssFail','CN_PSS SAM failed'),('pssOK','CN_PSS SAM active'),('dbInit','CN_DB begin'),('dbOpen','CN_DB open'),('dbFail','CN warmup failed'),('genericFail','ERROR running SAM'),('genericOK','SAM is running')]:
+              flags[key]=text.count(word)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('counts='+' '.join(f'{k}={v}' for k,v in flags.items()),file=out)
+          PY
 
       - name: Upload CN K0377 build report, logs and Chinese UI screenshot
         if: always()
