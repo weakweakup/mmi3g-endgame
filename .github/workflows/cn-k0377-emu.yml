@@ -3,6 +3,7 @@ name: cn-k0377-emu
 on:
   push:
     branches: [lite-bt-cn]
+    paths-ignore: ['.github/workflows/cn-evidence.yml', '.github/workflows/cn-k0377-emu.yml']
   workflow_dispatch:
     inputs:
       boot_seconds:

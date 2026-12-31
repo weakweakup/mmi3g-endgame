@@ -1,0 +1,48 @@
+name: cn-evidence
+on:
+  push:
+    branches: [lite-bt-cn]
+    paths: ['.github/workflows/cn-evidence.yml']
+permissions:
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      a: ${{ steps.report.outputs.a }}
+      b: ${{ steps.report.outputs.b }}
+    steps:
+      - id: report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, os, re, subprocess, zipfile
+          for key, aid, expected in [('a',18230688705,'4fd1788d9c1e089e6b876e84533972573075e2b9d25e2d8b34c5a64a8c8828b4'), ('b',18232033376,'ab979892c357e7580bd98004a6955fac0270188037cfd137fed898734052ad83')]:
+              data = subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{aid}/zip'])
+              if hashlib.sha256(data).hexdigest()!=expected: raise ValueError('digest mismatch')
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  text=z.read('emu/db-warmup.log').decode(errors='replace')
+              def count(pattern): return len(re.findall(pattern,text,re.M))
+              flags={'persist':count(r'^CN-PERSIST-WRITE\s*$'),'phone':count(r'^CN-PHONE-WRITE\s*$'),'dbMissing':count(r'No such file or directory \(/addr_ul/oadb_simuCS.dbf\)'), 'samErr':count('ERROR running SAM'),'samOK':count('SAM is running'),'pss':count(r'^\s*\d+\s+/usr/bin/PSSBSSProcess\s'),'sssMissing':count(r'No such file or directory \(/mnt/efs-extended/sss/general'), 'dbStart':count('CN_DB begin'), 'dbOpen':count('CN_DB open'), 'dbEnd':count('CN_DB end'), 'dbFail':count('CN warmup failed'), 'readonly':count('(?i:read.only file system)')}
+              for component in ['ObjectAccess','ObjectAccessSimuCS','ObjectAccessSMS']:
+                  for stage in ['open','end']:
+                      rows=re.findall('CN_DB '+stage+' component='+component+r' ((?:persistent=[01]|rc=[01] opened=-?[01]))(?:\s|$)',text)
+                      if rows: flags[component+stage]=rows[-1]
+              line=' '.join(f'{k}:{v}' for k,v in flags.items())
+              print(key,line)
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out: print(key+'='+line,file=out)
+          PY
+  control:
+    needs: inspect
+    name: A ${{ needs.inspect.outputs.a }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Control counters only'
+  experiment:
+    needs: inspect
+    name: B ${{ needs.inspect.outputs.b }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Experiment counters only'
