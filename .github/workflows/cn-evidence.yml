@@ -24,12 +24,18 @@ jobs:
               if hashlib.sha256(data).hexdigest()!=expected: raise ValueError('digest mismatch')
               with zipfile.ZipFile(io.BytesIO(data)) as z:
                   text=z.read('emu/db-warmup.log').decode(errors='replace')
+                  build=z.read('build_pssbss.log').decode(errors='replace')
+              boots=text.split('Welcome QNX')[1:]
               def count(pattern): return len(re.findall(pattern,text,re.M))
               flags={'persist':count(r'^CN-PERSIST-WRITE\s*$'),'phone':count(r'^CN-PHONE-WRITE\s*$'),'dbMissing':count(r'No such file or directory \(/addr_ul/oadb_simuCS.dbf\)'), 'samErr':count('ERROR running SAM'),'samOK':count('SAM is running'),'pss':count(r'^\s*\d+\s+/usr/bin/PSSBSSProcess\s'),'sssMissing':count(r'No such file or directory \(/mnt/efs-extended/sss/general'), 'dbStart':count('CN_DB begin'), 'dbOpen':count('CN_DB open'), 'dbEnd':count('CN_DB end'), 'dbFail':count('CN warmup failed'), 'readonly':count('(?i:read.only file system)')}
               for component in ['ObjectAccess','ObjectAccessSimuCS','ObjectAccessSMS']:
                   for stage in ['open','end']:
                       rows=re.findall('CN_DB '+stage+' component='+component+r' ((?:persistent=[01]|rc=[01] opened=-?[01]))(?:\s|$)',text)
                       if rows: flags[component+stage]=rows[-1]
+              flags={'compiledDB':int('DataBase_Init' in build),'boots':len(boots),**flags}
+              for n,boot in enumerate(boots,1):
+                  for tag,pat in [('pss','start PSSBSSProcess'), ('sss','start SSSProcess'),('err','ERROR running SAM'),('ok','SAM is running'),('db','CN_DB'),('noDB','Unable to access /.*?oadb_simuCS'),('aac','pss_aac.cfg'),('irc','dev-irc: error')]:
+                      flags[f'{n}{tag}']=len(re.findall(pat,boot))
               line=' '.join(f'{k}:{v}' for k,v in flags.items())
               print(key,line)
               with open(os.environ['GITHUB_OUTPUT'],'a') as out: print(key+'='+line,file=out)
